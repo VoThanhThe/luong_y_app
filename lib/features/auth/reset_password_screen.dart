@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
 import '../../shared/widgets/app_text.dart';
-import 'login_screen.dart'; // Quay về màn đăng nhập sau khi đổi thành công
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -54,10 +54,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: _unFocusAll,
       child: AppScaffold(
-        title: 'Đặt lại mật khẩu',
+        title: l10n.resetPassword,
         isShowBackButton: true,
         backgroundColor: AppColors.whiteColor,
         body: SingleChildScrollView(
@@ -67,7 +68,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText('app_text_156',
+                AppText(l10n.resetPasswordSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
@@ -75,8 +76,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                 // Ô nhập Mật khẩu mới
                 CustomTextField(
-                  label: 'Mật khẩu mới',
-                  hintText: 'Tạo mật khẩu bảo mật',
+                  label: l10n.newPassword,
+                  hintText: l10n.passwordCreateHint,
                   controller: _passwordController,
                   focusNode: _passwordFocusNode,
                   obscureText: _obscurePassword,
@@ -89,13 +90,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   onChanged: _validatePasswordCriteria,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập mật khẩu mới';
+                      return l10n.newPasswordRequired;
                     }
                     if (!_hasLength ||
                         !_hasUpperCase ||
                         !_hasLowerCase ||
                         !_hasSpecialChar) {
-                      return 'Mật khẩu chưa đáp ứng đủ tiêu chí bảo mật';
+                      return l10n.passwordTooWeak;
                     }
                     return null;
                   },
@@ -104,8 +105,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                 // Ô nhập Xác nhận mật khẩu mới
                 CustomTextField(
-                  label: 'Xác nhận mật khẩu',
-                  hintText: 'Nhập lại mật khẩu mới',
+                  label: l10n.confirmPassword,
+                  hintText: l10n.confirmNewPasswordHint,
                   controller: _confirmPasswordController,
                   focusNode: _confirmPasswordFocusNode,
                   obscureText: _obscureConfirmPassword,
@@ -117,10 +118,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng xác nhận lại mật khẩu';
+                      return l10n.confirmPasswordRequired;
                     }
                     if (value.trim() != _passwordController.text.trim()) {
-                      return 'Mật khẩu xác nhận chưa khớp';
+                      return l10n.confirmPasswordMismatch;
                     }
                     return null;
                   },
@@ -131,7 +132,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const AppText('app_text_165',
+                    AppText(l10n.passwordRequirements,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -140,19 +141,19 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     ),
                     const SizedBox(height: 6),
                     _buildRequirementRow(
-                      'Độ dài từ 6 đến 19 ký tự',
+                      l10n.passwordRuleLength,
                       _hasLength,
                     ),
                     _buildRequirementRow(
-                      'Có chứa ít nhất 1 chữ hoa (A-Z)',
+                      l10n.passwordRuleUppercase,
                       _hasUpperCase,
                     ),
                     _buildRequirementRow(
-                      'Có chứa ít nhất 1 chữ thường (a-z)',
+                      l10n.passwordRuleLowercase,
                       _hasLowerCase,
                     ),
                     _buildRequirementRow(
-                      'Có chứa ít nhất 1 ký tự đặc biệt (!@#\$...)',
+                      l10n.passwordRuleSpecial,
                       _hasSpecialChar,
                     ),
                   ],
@@ -173,20 +174,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       if (_formKey.currentState!.validate()) {
                         // Thông báo thành công và quay về màn hình Login
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Đổi mật khẩu thành công!'),
+                          SnackBar(
+                            content: Text(l10n.changePasswordSuccess),
                           ),
                         );
-                        Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
-                          ),
-                          (route) => false,
-                        );
+                        // Màn gốc là AuthGate đang hiện LoginScreen
+                        Navigator.popUntil(context, (route) => route.isFirst);
                       }
                     },
-                    child: const AppText('done',
+                    child: AppText(l10n.done,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

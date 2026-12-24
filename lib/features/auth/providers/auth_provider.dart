@@ -15,12 +15,12 @@ class AuthProvider extends ChangeNotifier {
   AuthStatus _status = AuthStatus.initializing;
   bool _isLoading = false;
   AuthUser? _user;
-  String? _error;
+  AuthException? _error;
   AuthStatus get status => _status;
   bool get isLoggedIn => _status == AuthStatus.authenticated;
   bool get isLoading => _isLoading;
   AuthUser? get user => _user;
-  String? get error => _error;
+  AuthException? get error => _error;
 
   Future<void> restoreSession() async {
     try {
@@ -53,8 +53,8 @@ class AuthProvider extends ChangeNotifier {
       return true;
     } catch (e) {
       _error = e is AuthException
-          ? e.message
-          : 'Không thể kết nối. Vui lòng thử lại.';
+          ? e
+          : const AuthException(AuthErrorType.network);
       return false;
     } finally {
       _isLoading = false;

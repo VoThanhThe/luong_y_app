@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:luong_y_app/shared/widgets/custom_text_field.dart';
+import 'data/datasources/auth_remote_data_source.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_images.dart';
 import '../../shared/widgets/app_scaffold.dart';
@@ -42,12 +44,23 @@ class _LoginScreenState extends State<LoginScreen> {
     _passwordFocusNode.unfocus();
   }
 
+  String _errorText(AppLocalizations l10n, AuthException? error) {
+    final message = error?.message;
+    if (message != null && message.isNotEmpty) return message;
+    return switch (error?.type) {
+      AuthErrorType.network => l10n.connectionFailed,
+      AuthErrorType.invalidResponse => l10n.invalidServerResponse,
+      AuthErrorType.rejected || null => l10n.signInFailed,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () => _onFocusAll(),
       child: AppScaffold(
-        title: 'Đăng nhập',
+        title: l10n.signIn,
         isShowBackButton: true,
         backgroundColor: AppColors.grayLightColor,
         body: SingleChildScrollView(
@@ -60,7 +73,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 FCoreImage(AppImages.imgMedicine, height: 200),
                 const SizedBox(height: 10),
                 AppText(
-                  'welcome_back',
+                  l10n.welcomeBack,
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -69,24 +82,24 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 6),
                 AppText(
-                  'sign_in_to_manage_your_appointments_and',
+                  l10n.signInSubtitle,
                   style: TextStyle(fontSize: 14, color: Colors.grey),
                 ),
                 const SizedBox(height: 24),
 
                 // Ô nhập Số điện thoại
                 CustomTextField(
-                  label: 'Số điện thoại',
-                  hintText: 'Nhập số điện thoại của bạn',
+                  label: l10n.phoneNumber,
+                  hintText: l10n.phoneNumberHint,
                   controller: _phoneController,
                   focusNode: _phoneFocusNode,
                   keyboardType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập số điện thoại';
+                      return l10n.phoneNumberRequired;
                     }
                     if (value.length < 10) {
-                      return 'Số điện thoại không hợp lệ';
+                      return l10n.phoneNumberInvalid;
                     }
                     return null;
                   },
@@ -98,8 +111,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 // Ô nhập Mật khẩu
                 CustomTextField(
-                  label: 'Mật khẩu',
-                  hintText: 'Nhập mật khẩu của bạn',
+                  label: l10n.password,
+                  hintText: l10n.passwordHint,
                   controller: _passwordController,
                   focusNode: _passwordFocusNode,
                   obscureText: _obscurePassword,
@@ -111,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập mật khẩu';
+                      return l10n.passwordRequired;
                     }
                     return null;
                   },
@@ -151,7 +164,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        auth.error ?? 'Đăng nhập thất bại',
+                                        _errorText(l10n, auth.error),
                                       ),
                                       behavior: SnackBarBehavior.floating,
                                     ),
@@ -169,8 +182,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 color: Colors.white,
                               ),
                             )
-                          : const AppText(
-                              'sign_in',
+                          : AppText(
+                              l10n.signIn,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
@@ -191,7 +204,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   },
                   child: AppText(
-                    'forgot_password',
+                    l10n.forgotPassword,
                     style: TextStyle(
                       fontSize: 14,
                       color: AppColors.primaryColor,
@@ -209,7 +222,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     );
                   },
                   child: AppText(
-                    'sign_up',
+                    l10n.signUp,
                     style: TextStyle(
                       fontSize: 16,
                       color: AppColors.blackColor,

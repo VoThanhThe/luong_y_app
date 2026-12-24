@@ -1,10 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:luong_y_app/features/auth/change_password_screen.dart';
 
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
-import '../../core/lang/app_language.dart';
+import '../../core/constants/sample_data.dart';
+import '../../shared/cubit/locale_cubit.dart';
 import '../../core/utils/toast_enums.dart';
 import '../../core/utils/toast_utils.dart';
 import '../../shared/widgets/app_popup.dart';
@@ -15,47 +18,15 @@ import 'app_info_screen.dart';
 import 'f_a_q_screen.dart';
 import 'widgets/custom_list_tile.dart';
 
-class UtilitiesScreen extends StatefulWidget {
+class UtilitiesScreen extends StatelessWidget {
   const UtilitiesScreen({super.key});
 
   @override
-  State<UtilitiesScreen> createState() => _UtilitiesScreenState();
-}
-
-class _UtilitiesScreenState extends State<UtilitiesScreen> {
-  String _languageCode = 'vi';
-
-  @override
-  void initState() {
-    super.initState();
-    _loadLanguage();
-  }
-
-  Future<void> _loadLanguage() async {
-    if (mounted) {
-      setState(() => _languageCode = AppLanguage.code.value);
-    }
-  }
-
-  Future<void> _changeLanguage(String languageCode) async {
-    await AppLanguage.change(languageCode);
-    if (mounted) {
-      setState(() => _languageCode = languageCode);
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final languageCode = context.watch<LocaleCubit>().state.languageCode;
     return AppScaffold(
-      title: 'Tiện ích',
-      titleWidget: AppText('utilities',
-        languageCode: _languageCode,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
+      title: l10n.utilities,
       body: Column(
         children: [
           Container(
@@ -82,7 +53,8 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              AppText('profile_name',
+                              AppText(
+                                SampleData.userName,
                                 uppercase: true,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -92,7 +64,8 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                   color: AppColors.blackColor,
                                 ),
                               ),
-                              AppText('0384234234'.toUpperCase(),
+                              AppText(
+                                SampleData.userPhone,
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
@@ -107,8 +80,8 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                AppText('utilities',
-                  languageCode: _languageCode,
+                AppText(
+                  l10n.utilities,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -126,45 +99,26 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                 CustomListTile(
                   leadingIcon: Icons.language,
                   iconColor: AppColors.blueColor,
-                  title: 'Ngôn ngữ',
-                  titleWidget: _menuText('Ngôn ngữ'),
-                  trailingWidget: _menuText(
-                    _languageCode == 'en'
-                        ? 'english'
-                        : _languageCode == 'zh'
-                        ? 'chinese'
-                        : 'vietnamese',
-                  ),
+                  title: l10n.language,
+                  trailingWidget: _menuText(switch (languageCode) {
+                    'en' => l10n.english,
+                    'zh' => l10n.chinese,
+                    _ => l10n.vietnamese,
+                  }),
                   onTap: () {
-                    String selectedLanguage = _languageCode;
+                    String selectedLanguage = languageCode;
 
                     AppModal.showSelectionModal(
                       context: context,
-                      title: 'Chọn ngôn ngữ',
-                      titleWidget: AppText('choose_language',
-                        languageCode: _languageCode,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
-                        ),
-                      ),
-                      confirmText: 'XÁC NHẬN',
-                      confirmWidget: AppText('confirm_2',
-                        languageCode: _languageCode,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
+                      title: l10n.chooseLanguage,
+                      confirmText: l10n.confirm,
                       children: [
                         StatefulBuilder(
                           builder: (context, setModalState) {
                             return Column(
                               children: [
                                 _buildLanguageOptionItem(
-                                  title: 'vietnamese',
+                                  title: l10n.vietnamese,
                                   isSelected: selectedLanguage == 'vi',
                                   onTap: () {
                                     setModalState(() {
@@ -174,7 +128,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                 ),
                                 const SizedBox(height: 12),
                                 _buildLanguageOptionItem(
-                                  title: 'english',
+                                  title: l10n.english,
                                   isSelected: selectedLanguage == 'en',
                                   onTap: () {
                                     setModalState(() {
@@ -184,7 +138,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                 ),
                                 const SizedBox(height: 12),
                                 _buildLanguageOptionItem(
-                                  title: 'chinese',
+                                  title: l10n.chinese,
                                   isSelected: selectedLanguage == 'zh',
                                   onTap: () {
                                     setModalState(() {
@@ -198,10 +152,9 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                         ),
                       ],
                       onConfirm: () async {
-                        if (context.mounted) {
-                          Navigator.pop(context);
-                        }
-                        await _changeLanguage(selectedLanguage);
+                        final localeCubit = context.read<LocaleCubit>();
+                        Navigator.pop(context);
+                        await localeCubit.change(selectedLanguage);
                       },
                     );
                   },
@@ -209,8 +162,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                 CustomListTile(
                   leadingIcon: Icons.verified_user,
                   iconColor: AppColors.primaryColor,
-                  title: 'Đăng nhập và bảo mật',
-                  titleWidget: _menuText('Đăng nhập và bảo mật'),
+                  title: l10n.loginSecurity,
                   onTap: () {
                     // Xử lý đổi ngôn ngữ
                     Navigator.push(
@@ -224,8 +176,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                 CustomListTile(
                   leadingIcon: Icons.help,
                   iconColor: AppColors.orangeColor,
-                  title: 'Các vấn đề thường gặp',
-                  titleWidget: _menuText('Các vấn đề thường gặp'),
+                  title: l10n.faq,
                   onTap: () {
                     Navigator.push(
                       context,
@@ -238,8 +189,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                 CustomListTile(
                   leadingIcon: Icons.sentiment_satisfied_alt,
                   iconColor: AppColors.greenColor,
-                  title: 'Góp ý dịch vụ',
-                  titleWidget: _menuText('Góp ý dịch vụ'),
+                  title: l10n.serviceFeedback,
                   onTap: () {
                     AppModal.showNormallyModal(
                       context: context,
@@ -249,14 +199,16 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            AppText('app_text_019',
+                            AppText(
+                              l10n.feedbackIntro,
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.blackColor,
                               ),
                             ),
-                            AppText('app_text_045',
+                            AppText(
+                              l10n.feedbackChooseHospital,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
@@ -273,23 +225,22 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                   onPressed: () {
                                     AppPopup.showRatingDialog(
                                       context: context,
-                                      title:
-                                          'Bạn có hài lòng về dịch vụ của Bệnh viện Hoàn Mỹ Sài Gòn?',
-                                      child: AppText('your_feedback_helps_us_improve_our_service',
+                                      title: l10n.feedbackQuestion,
+                                      child: AppText(
+                                        l10n.feedbackHelpsUs,
                                         style: TextStyle(
                                           fontSize: 14,
                                           color: AppColors.blackColor,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
-                                      textNegativePressed: 'Không hài lòng',
-                                      textPositivePressed: 'Hài lòng',
+                                      textNegativePressed: l10n.notSatisfied,
+                                      textPositivePressed: l10n.satisfied,
                                       onNegativePressed: () {
                                         Navigator.pop(context);
                                         AppPopup.showRatingDialog(
                                           context: context,
-                                          title:
-                                              'Bạn không hài lòng điều gì ở Bệnh viện Hoàn Mỹ Sài Gòn?',
+                                          title: l10n.feedbackDisliked,
                                           child: Container(
                                             decoration: BoxDecoration(
                                               color: AppColors.grayLightColor
@@ -305,7 +256,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                               maxLines: 5,
                                               decoration: InputDecoration(
                                                 hintText:
-                                                    'Bạn có thể chia sẽ thêm?',
+                                                    l10n.feedbackShareMore,
                                                 hintStyle: TextStyle(
                                                   color: AppColors.grayColor,
                                                   fontSize: 14,
@@ -319,16 +270,17 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                               ),
                                             ),
                                           ),
-                                          textNegativePressed: 'Bỏ qua',
-                                          textPositivePressed: 'Gửi',
+                                          textNegativePressed: l10n.skip,
+                                          textPositivePressed: l10n.send,
                                           onNegativePressed: () {
                                             Navigator.pop(context);
                                           },
                                           onPositivePressed: () {
                                             Navigator.pop(context);
                                             ToastUtils.show(
+                                              context: context,
                                               status: ToastStatus.success,
-                                              title: 'Góp ý thành công',
+                                              title: l10n.feedbackSent,
                                             );
                                           },
                                         );
@@ -337,8 +289,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                         Navigator.pop(context);
                                         AppPopup.showRatingDialog(
                                           context: context,
-                                          title:
-                                              'Bạn hài lòng điều gì ở Bệnh viện Hoàn Mỹ Sài Gòn?',
+                                          title: l10n.feedbackLiked,
                                           child: Container(
                                             decoration: BoxDecoration(
                                               color: AppColors.grayLightColor
@@ -354,7 +305,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                               maxLines: 5,
                                               decoration: InputDecoration(
                                                 hintText:
-                                                    'Bạn có thể chia sẽ thêm?',
+                                                    l10n.feedbackShareMore,
                                                 hintStyle: TextStyle(
                                                   color: AppColors.grayColor,
                                                   fontSize: 14,
@@ -368,16 +319,17 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                               ),
                                             ),
                                           ),
-                                          textNegativePressed: 'Bỏ qua',
-                                          textPositivePressed: 'Gửi',
+                                          textNegativePressed: l10n.skip,
+                                          textPositivePressed: l10n.send,
                                           onNegativePressed: () {
                                             Navigator.pop(context);
                                           },
                                           onPositivePressed: () {
                                             Navigator.pop(context);
                                             ToastUtils.show(
+                                              context: context,
                                               status: ToastStatus.success,
-                                              title: 'Góp ý thành công',
+                                              title: l10n.feedbackSent,
                                             );
                                           },
                                         );
@@ -396,7 +348,8 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                                       ),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
-                                    child: AppText('hoan_my_saigon_hospital',
+                                    child: AppText(
+                                      l10n.hoanMySaigonHospital,
                                       style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
@@ -419,8 +372,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
                 CustomListTile(
                   leadingIcon: Icons.info,
                   iconColor: AppColors.primaryColor,
-                  title: 'Thông tin ứng dụng',
-                  titleWidget: _menuText('Thông tin ứng dụng'),
+                  title: l10n.appInformation,
                   onTap: () {
                     Navigator.push(
                       context,
@@ -439,8 +391,7 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
             child: CustomListTile(
               leadingIcon: Icons.exit_to_app,
               iconColor: AppColors.redColor,
-              title: 'Đăng xuất',
-              titleWidget: _menuText('Đăng xuất'),
+              title: l10n.logOut,
               onTap: () {
                 // Xử lý đổi ngôn ngữ
               },
@@ -454,7 +405,6 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
   Widget _menuText(String text) {
     return AppText(
       text,
-      languageCode: _languageCode,
       style: TextStyle(fontSize: 14, color: AppColors.blackColor),
     );
   }
@@ -481,7 +431,6 @@ class _UtilitiesScreenState extends State<UtilitiesScreen> {
           children: [
             AppText(
               title,
-              languageCode: _languageCode,
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,

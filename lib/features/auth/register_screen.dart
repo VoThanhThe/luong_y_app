@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
@@ -59,10 +60,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () => _unFocusAll(),
       child: AppScaffold(
-        title: 'Tạo tài khoản mới',
+        title: l10n.createAccount,
         isShowBackButton: true,
         backgroundColor: AppColors.grayLightColor,
         body: SingleChildScrollView(
@@ -72,7 +74,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText('app_text_030',
+                AppText(
+                  l10n.registerSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
@@ -80,17 +83,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Ô nhập Số điện thoại
                 CustomTextField(
-                  label: 'Số điện thoại',
-                  hintText: 'Nhập số điện thoại của bạn',
+                  label: l10n.phoneNumber,
+                  hintText: l10n.phoneNumberHint,
                   controller: _phoneController,
                   focusNode: _phoneFocusNode,
                   keyboardType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập số điện thoại';
+                      return l10n.phoneNumberRequired;
                     }
                     if (value.length < 10) {
-                      return 'Số điện thoại không hợp lệ';
+                      return l10n.phoneNumberInvalid;
                     }
                     return null;
                   },
@@ -99,8 +102,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Ô nhập Mật khẩu
                 CustomTextField(
-                  label: 'Mật khẩu',
-                  hintText: 'Tạo mật khẩu bảo mật',
+                  label: l10n.password,
+                  hintText: l10n.passwordCreateHint,
                   controller: _passwordController,
                   focusNode: _passwordFocusNode,
                   obscureText: _obscurePassword,
@@ -113,13 +116,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onChanged: _validatePasswordCriteria,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập mật khẩu';
+                      return l10n.passwordRequired;
                     }
                     if (!_hasLength ||
                         !_hasUpperCase ||
                         !_hasLowerCase ||
                         !_hasSpecialChar) {
-                      return 'Mật khẩu chưa đáp ứng đủ tiêu chí bảo mật';
+                      return l10n.passwordTooWeak;
                     }
                     return null;
                   },
@@ -128,8 +131,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 // Ô nhập Lại Mật khẩu
                 CustomTextField(
-                  label: 'Xác Nhận Mật khẩu',
-                  hintText: 'Nhập lại mật khẩu',
+                  label: l10n.confirmPassword,
+                  hintText: l10n.confirmPasswordHint,
                   controller: _confirmPasswordController,
                   focusNode: _confirmPasswordFocusNode,
                   obscureText: _obscureConfirmPassword,
@@ -144,11 +147,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng xác nhận lại mật khẩu';
+                      return l10n.confirmPasswordRequired;
                     }
                     // Đã sửa: Kiểm tra nếu khác với mật khẩu chính thì báo lỗi
                     if (value.trim() != _passwordController.text.trim()) {
-                      return 'Mật khẩu xác nhận chưa chính xác';
+                      return l10n.confirmPasswordIncorrect;
                     }
                     return null;
                   },
@@ -163,7 +166,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.withOpacity(0.2),
+                        color: Colors.grey.withValues(alpha: 0.2),
                         spreadRadius: 1,
                         blurRadius: 5,
                         offset: const Offset(0, 3),
@@ -173,7 +176,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const AppText('app_text_165',
+                      AppText(
+                        l10n.passwordRequirements,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -182,20 +186,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
                       const SizedBox(height: 6),
+                      _buildRequirementRow(l10n.passwordRuleLength, _hasLength),
                       _buildRequirementRow(
-                        'Độ dài từ 6 đến 19 ký tự',
-                        _hasLength,
-                      ),
-                      _buildRequirementRow(
-                        'Có chứa ít nhất 1 chữ hoa (A-Z)',
+                        l10n.passwordRuleUppercase,
                         _hasUpperCase,
                       ),
                       _buildRequirementRow(
-                        'Có chứa ít nhất 1 chữ thường (a-z)',
+                        l10n.passwordRuleLowercase,
                         _hasLowerCase,
                       ),
                       _buildRequirementRow(
-                        'Có chứa ít nhất 1 ký tự đặc biệt (!@#\$...)',
+                        l10n.passwordRuleSpecial,
                         _hasSpecialChar,
                       ),
                     ],
@@ -208,31 +209,34 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
                     children: [
                       TextSpan(
-                        text:
-                            'Bằng cách nhấn nút Đăng Ký, tôi xác nhận đã đọc và đồng ý các ',
+                        text: l10n.termsPrefix,
                         style: TextStyle(color: AppColors.grayColor),
                       ),
                       TextSpan(
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
                             // Xử lý khi bấm vào Điều khoản
-                            debugPrint('Đã bấm Điều khoản');
                           },
-                        text: 'Điều khoản, Điều kiện',
-                        style: TextStyle(color: AppColors.blackColor, decoration: TextDecoration.underline,),
+                        text: l10n.termsAndConditions,
+                        style: TextStyle(
+                          color: AppColors.blackColor,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                       TextSpan(
-                        text: ' sử dụng và ',
+                        text: l10n.termsConjunction,
                         style: TextStyle(color: AppColors.grayColor),
                       ),
                       TextSpan(
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
                             // Xử lý khi bấm vào Điều khoản
-                            debugPrint('Đã bấm Điều khoản');
                           },
-                        text: 'Chính sách bảo mật',
-                        style: TextStyle(color: AppColors.blackColor, decoration: TextDecoration.underline,),
+                        text: l10n.privacyPolicy,
+                        style: TextStyle(
+                          color: AppColors.blackColor,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ],
                   ),
@@ -264,7 +268,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             }
                           }
                         : null,
-                    child: const AppText('sign_up',
+                    child: AppText(
+                      l10n.signUp,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

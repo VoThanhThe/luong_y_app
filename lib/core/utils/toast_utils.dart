@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../../shared/widgets/app_toast_widget.dart';
 import 'toast_enums.dart';
 
@@ -7,7 +6,7 @@ class ToastUtils {
   static OverlayEntry? _overlayEntry;
 
   static void show({
-    BuildContext? context,
+    required BuildContext context,
     required ToastStatus status,
     required String title,
     String? subtitle,
@@ -15,10 +14,7 @@ class ToastUtils {
   }) {
     dismiss();
 
-    final targetContext = context ?? Get.overlayContext;
-    if (targetContext == null) return;
-
-    final overlayState = Overlay.maybeOf(targetContext);
+    final overlayState = Overlay.maybeOf(context);
     if (overlayState == null) return;
 
     _overlayEntry = OverlayEntry(

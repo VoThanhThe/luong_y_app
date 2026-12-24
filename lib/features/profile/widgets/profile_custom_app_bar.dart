@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/sample_data.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_gradients.dart';
 import '../../../shared/widgets/app_text.dart';
@@ -68,7 +69,7 @@ class ProfileCustomAppBar extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   AppText(
-                    'Võ Thành Thế'.toUpperCase(),
+                    SampleData.userName.toUpperCase(),
                     style: TextStyle(
                       color: AppColors.whiteColor,
                       fontSize: 16,

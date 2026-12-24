@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/sample_data.dart';
+import '../../../core/localization/l10n_extension.dart';
 import '../../../core/constants/app_gradients.dart';
 import '../../../shared/widgets/app_text.dart';
 
@@ -9,6 +11,7 @@ class HomeCustomAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AnimatedPositioned(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
@@ -62,12 +65,12 @@ class HomeCustomAppBar extends StatelessWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const AppText(
-                              'good_morning',
+                            AppText(
+                              l10n.goodMorning,
                               style: TextStyle(color: Colors.white, fontSize: 16),
                             ),
                             const AppText(
-                              'profile_name',
+                              SampleData.userName,
                               uppercase: true,
                               style: TextStyle(
                                 color: Colors.white,

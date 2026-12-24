@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/sample_data.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_gradients.dart';
 import '../../../shared/widgets/app_text.dart';
@@ -57,7 +58,7 @@ class ProfileHeader extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   AppText(
-                    'Võ Thành Thế'.toUpperCase(),
+                    SampleData.userName.toUpperCase(),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

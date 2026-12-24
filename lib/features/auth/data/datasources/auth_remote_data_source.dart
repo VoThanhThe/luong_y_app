@@ -31,7 +31,7 @@ class AuthRemoteDataSource {
     try {
       body = jsonDecode(response.body) as Map<String, dynamic>;
     } catch (_) {
-      throw const AuthException('Máy chủ trả về dữ liệu không hợp lệ.');
+      throw const AuthException(AuthErrorType.invalidResponse);
     }
     final data = body['data'];
     final ok =
@@ -43,10 +43,8 @@ class AuthRemoteDataSource {
         data['token'] is! String ||
         data['user'] is! Map<String, dynamic>) {
       throw AuthException(
-        (body['message'] ??
-                body['msg'] ??
-                'Đăng nhập thất bại. Vui lòng kiểm tra thông tin.')
-            .toString(),
+        AuthErrorType.rejected,
+        (body['message'] ?? body['msg'])?.toString(),
       );
     }
     return AuthSession(
@@ -56,9 +54,14 @@ class AuthRemoteDataSource {
   }
 }
 
+enum AuthErrorType { rejected, invalidResponse, network }
+
 class AuthException implements Exception {
-  const AuthException(this.message);
-  final String message;
+  const AuthException(this.type, [this.message]);
+  final AuthErrorType type;
+
+  /// Câu lỗi do server trả về, nếu có. UI tự dịch theo [type] khi thiếu.
+  final String? message;
   @override
-  String toString() => message;
+  String toString() => 'AuthException(${type.name}): ${message ?? ''}';
 }

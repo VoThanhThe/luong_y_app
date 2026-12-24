@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../core/constants/sample_data.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_images.dart';
 import '../../core/utils/app_utils.dart';
@@ -11,8 +13,9 @@ class AppInfoScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AppScaffold(
-      title: 'Thông tin ứng dụng',
+      title: l10n.appInformation,
       isShowBackButton: true,
       backgroundColor: AppColors.grayLightColor,
       body: Padding(
@@ -21,7 +24,7 @@ class AppInfoScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Mục 1: Hỗ trợ trực tuyến
-            _buildSectionHeader('Hỗ trợ trực tuyến'),
+            _buildSectionHeader(l10n.onlineSupport),
             _buildCardGroup([
               _buildInfoTile(
                 Icons.phone_outlined,
@@ -38,16 +41,16 @@ class AppInfoScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Mục 2: Thông tin bảo mật
-            _buildSectionHeader('Thông tin bảo mật'),
+            _buildSectionHeader(l10n.securityInformation),
             _buildCardGroup([
-              _buildNavigationTile('Chính sách quyền riêng tư', () {}),
+              _buildNavigationTile(l10n.privacyRights, () {}),
               _buildDivider(),
-              _buildNavigationTile('Điều khoản sử dụng', () {}),
+              _buildNavigationTile(l10n.termsOfUse, () {}),
             ]),
             const SizedBox(height: 16),
 
             // Mục 3: Thông tin ứng dụng (Version)
-            _buildSectionHeader('Thông tin ứng dụng'),
+            _buildSectionHeader(l10n.appInformation),
             _buildCardGroup([
               Container(
                 width: double.infinity,
@@ -55,14 +58,14 @@ class AppInfoScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    AppText('app_version',
+                    AppText(l10n.appVersion(SampleData.appVersion),
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.blackColor,
                       ),
                     ),
                     SizedBox(height: 6),
-                    AppText('build_number',
+                    AppText(l10n.buildNumber(SampleData.buildNumber),
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.grayColor,
@@ -82,14 +85,14 @@ class AppInfoScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        AppText('app_text_136',
+                        AppText(l10n.appPrefix,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.blackColor,
                           ),
                         ),
-                        AppText('app_name',
+                        AppText(l10n.appName,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -99,7 +102,7 @@ class AppInfoScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    AppText('app_text_137',
+                    AppText(l10n.appTagline,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,

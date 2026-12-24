@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_images.dart';
 import '../../shared/widgets/app_scaffold.dart';
@@ -16,8 +17,9 @@ class NotificationScreen extends StatefulWidget {
 class _NotificationScreenState extends State<NotificationScreen> {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AppScaffold(
-      title: 'Thông báo',
+      title: l10n.notifications,
       backgroundColor: AppColors.whiteColor,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -26,7 +28,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           FCoreImage(AppImages.imgNoData, width: 200, height: 200),
           const SizedBox(height: 8),
           Center(
-            child: AppText('no_notifications_yet',
+            child: AppText(l10n.noNotificationsYet,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,

@@ -55,11 +55,9 @@ class AppModal {
   static Future<T?> showSelectionModal<T>({
     required BuildContext context,
     required String title,
-    Widget? titleWidget,
     required List<Widget> children,
     required VoidCallback onConfirm,
-    String confirmText = 'XÁC NHẬN',
-    Widget? confirmWidget,
+    required String confirmText,
   }) {
     return showModalBottomSheet<T>(
       context: context,
@@ -98,15 +96,14 @@ class AppModal {
                 ),
                 const SizedBox(height: 16),
                 // Tiêu đề
-                titleWidget ??
-                    AppText(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
-                      ),
-                    ),
+                AppText(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
                 const SizedBox(height: 16),
                 // Danh sách các lựa chọn
                 ...children,
@@ -123,16 +120,14 @@ class AppModal {
                       ),
                     ),
                     onPressed: onConfirm,
-                    child:
-                        confirmWidget ??
-                        AppText(
-                          confirmText,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
+                    child: AppText(
+                      confirmText,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
                 ),
               ],

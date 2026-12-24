@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_gradients.dart';
 import '../../core/constants/app_icons.dart';
-import 'package:get/get.dart';
 import '../../shared/widgets/f_core_image.dart';
 import '../appointment/appointment_screen.dart';
 import '../home/home_screen.dart';
@@ -31,10 +31,9 @@ class _MainNavigationState extends State<MainNavigation> {
     const UtilitiesScreen(), // Tab 4: Tiện ích
   ];
 
-  String _label(String key) => key.tr;
-
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       // IndexedStack giúp giữ nguyên trạng thái (State) của các màn hình khi chuyển tab
       body: IndexedStack(index: _selectedIndex, children: _screens),
@@ -55,11 +54,11 @@ class _MainNavigationState extends State<MainNavigation> {
         items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.folder_shared),
-            label: _label('profile'),
+            label: l10n.profile,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
-            label: _label('notifications'),
+            label: l10n.notifications,
           ),
           BottomNavigationBarItem(
             icon: Container(
@@ -74,15 +73,15 @@ class _MainNavigationState extends State<MainNavigation> {
               ),
               child: FCoreImage(AppIcons.icLogo, width: 28, height: 28),
             ),
-            label: _label('home'),
+            label: l10n.home,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.today),
-            label: _label('appointments'),
+            label: l10n.appointments,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.pending),
-            label: _label('utilities'),
+            label: l10n.utilities,
           ),
         ],
       ),

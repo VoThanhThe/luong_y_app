@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/localization/l10n_extension.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/app_text.dart';
 
@@ -13,8 +14,9 @@ class AppointmentScreen extends StatefulWidget {
 class _AppointmentScreenState extends State<AppointmentScreen> {
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AppScaffold(
-      title: 'Lịch hẹn',
+      title: l10n.appointments,
       action: IconButton(
         icon: const Icon(Icons.add_circle, color: Colors.white, size: 36),
         onPressed: () {
@@ -23,7 +25,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
           // Navigator.of(context).push(MaterialPageRoute(builder: (context) => CreateAppointmentScreen()));
         },
       ),
-      body: const Center(child: AppText('app_text_092')),
+      body: Center(child: AppText(l10n.appointmentsPlaceholder)),
     );
   }
 }

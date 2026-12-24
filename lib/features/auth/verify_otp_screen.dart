@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
@@ -33,17 +34,19 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   // Hàm tạo 6 số ngẫu nhiên và hiển thị Toast từ trên xuống
   void _sendNewOtpAndShowToast() {
+    if (!mounted) return;
     final random = Random();
     // Random 6 chữ số từ 100000 đến 999999
     _generatedOtp = (100000 + random.nextInt(900000)).toString();
 
     // Hiển thị Toast trượt từ trên xuống
-    _showTopToast(context, 'Mã OTP của bạn là: $_generatedOtp');
+    _showTopToast(context, context.l10n.otpYourCode(_generatedOtp));
   }
 
   // Widget hiển thị Toast từ trên xuống
   void _showTopToast(BuildContext context, String message) {
     OverlayEntry? overlayEntry;
+    final l10n = context.l10n;
     overlayEntry = OverlayEntry(
       builder: (context) => Positioned(
         top: MediaQuery.of(context).padding.top + 10,
@@ -86,7 +89,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const AppText('app_text_132',
+                        AppText(l10n.otpNewMessage,
                           style: TextStyle(color: Colors.white70, fontSize: 11),
                         ),
                         const SizedBox(height: 2),
@@ -115,7 +118,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                    child: AppText('quick_fill',
+                    child: AppText(l10n.quickFill,
                       style: TextStyle(
                         color: AppColors.primaryColor,
                         fontWeight: FontWeight.bold,
@@ -152,8 +155,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Mã OTP không chính xác. Vui lòng thử lại!'),
+          SnackBar(
+            content: Text(context.l10n.otpIncorrect),
             backgroundColor: Colors.red,
           ),
         );
@@ -170,10 +173,11 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: () => _otpFocusNode.unfocus(),
       child: AppScaffold(
-        title: 'Xác thực mã OTP',
+        title: l10n.verifyOtp,
         isShowBackButton: true,
         backgroundColor: AppColors.whiteColor,
         body: SingleChildScrollView(
@@ -183,8 +187,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText('otp_sent_to_phone_number',
-                  parameters: {'phoneNumber': widget.phoneNumber},
+                AppText(
+                  l10n.otpSentToPhone(widget.phoneNumber),
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
@@ -192,8 +196,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
                 // Ô nhập mã OTP
                 CustomTextField(
-                  label: 'Mã OTP',
-                  hintText: 'Nhập mã gồm 6 chữ số',
+                  label: l10n.otpCode,
+                  hintText: l10n.otpHint,
                   controller: _otpController,
                   focusNode: _otpFocusNode,
                   keyboardType: TextInputType.number,
@@ -205,10 +209,10 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập mã OTP';
+                      return l10n.otpRequired;
                     }
                     if (value.length < 6) {
-                      return 'Mã OTP phải gồm 6 chữ số';
+                      return l10n.otpLengthInvalid;
                     }
                     return null;
                   },
@@ -219,7 +223,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const AppText('app_text_080',
+                    AppText(l10n.otpNotReceived,
                       style: TextStyle(color: Colors.grey),
                     ),
                     GestureDetector(
@@ -227,7 +231,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                         // Tạo lại mã mới và hiển thị lại Toast
                         _sendNewOtpAndShowToast();
                       },
-                      child: AppText('resend',
+                      child: AppText(l10n.resend,
                         style: TextStyle(
                           color: AppColors.primaryColor,
                           fontWeight: FontWeight.bold,
@@ -249,7 +253,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                       ),
                     ),
                     onPressed: _verifyAndNavigate,
-                    child: const AppText('verify',
+                    child: AppText(l10n.verify,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

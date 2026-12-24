@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/app_text.dart';
@@ -15,8 +16,9 @@ class _FAQScreenState extends State<FAQScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AppScaffold(
-      title: 'Các vấn đề thường gặp',
+      title: l10n.faq,
       isShowBackButton: true,
       backgroundColor: AppColors.grayLightColor,
       // Tận dụng subHeader để làm thanh tìm kiếm đi kèm gradient của AppBar
@@ -29,7 +31,7 @@ class _FAQScreenState extends State<FAQScreen> {
         child: TextField(
           controller: _searchController,
           decoration: InputDecoration(
-            hintText: 'Tìm kiếm FAQs',
+            hintText: l10n.faqSearchHint,
             hintStyle: TextStyle(color: AppColors.grayColor, fontSize: 14),
             prefixIcon: Icon(Icons.search, color: AppColors.primaryDarkColor),
             suffixIcon: _searchController.text.isNotEmpty
@@ -54,45 +56,45 @@ class _FAQScreenState extends State<FAQScreen> {
         padding: const EdgeInsets.all(16.0),
         children: [
           _buildFAQCategory(
-            title: 'Đăng ký khám & đặt lịch',
+            title: l10n.faqBookingTitle,
             questions: [
-              '1. Làm thế nào để đăng ký khám qua ứng dụng Lương Y?',
-              '2. Tôi có thể thay đổi hoặc hủy lịch khám không?',
-              '3. Khi nào tôi nhận được xác nhận lịch khám?',
+              l10n.faqBookingHow,
+              l10n.faqBookingChange,
+              l10n.faqBookingConfirmation,
             ],
           ),
           const SizedBox(height: 12),
           _buildFAQCategory(
-            title: 'Thanh toán & bảo hiểm',
+            title: l10n.faqPaymentTitle,
             questions: [
-              '1. Lương Y có hỗ trợ thanh toán trực tuyến trên ứng dụng không?',
-              '2. Bệnh viện có hỗ trợ thanh toán qua bảo hiểm y tế không?',
+              l10n.faqPaymentOnline,
+              l10n.faqPaymentInsurance,
             ],
           ),
           const SizedBox(height: 12),
           _buildFAQCategory(
-            title: 'Sử dụng ứng dụng & hỗ trợ kỹ thuật',
+            title: l10n.faqSupportTitle,
             questions: [
-              '1. Tôi quên mật khẩu đăng nhập thì làm sao?',
-              '2. Cần hỗ trợ kỹ thuật thì liên hệ ai?',
+              l10n.faqSupportForgotPassword,
+              l10n.faqSupportContact,
             ],
           ),
           const SizedBox(height: 12),
           _buildFAQCategory(
-            title: 'Liên kết và xem hồ sơ y tế',
+            title: l10n.faqRecordsTitle,
             questions: [
-              '1. Mã bệnh nhân của tôi ở đâu?',
-              '2. Làm sao để liên kết hồ sơ y tế của tôi với ứng dụng Lương Y?',
-              '3. Tôi đã nhập mã bệnh nhân nhưng không liên kết được?',
+              l10n.faqRecordsPatientCode,
+              l10n.faqRecordsLink,
+              l10n.faqRecordsLinkFailed,
             ],
           ),
           const SizedBox(height: 12),
           _buildFAQCategory(
-            title: 'Tài khoản',
+            title: l10n.faqAccountTitle,
             questions: [
-              '1. Tôi quên mật khẩu thì phải làm sao?',
-              '2. Tôi có thể dùng cùng một tài khoản Lương Y để xem hồ sơ của người thân không?',
-              '3. Ứng dụng Lương Y có thu phí không?',
+              l10n.faqAccountForgotPassword,
+              l10n.faqAccountRelatives,
+              l10n.faqAccountFee,
             ],
           ),
         ],

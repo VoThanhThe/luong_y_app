@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
@@ -30,10 +31,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: _unFocusAll,
       child: AppScaffold(
-        title: 'Quên mật khẩu',
+        title: l10n.forgotPassword,
         isShowBackButton: true,
         backgroundColor: AppColors.whiteColor,
         body: SingleChildScrollView(
@@ -43,7 +45,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText('app_text_155',
+                AppText(l10n.forgotPasswordSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
@@ -51,17 +53,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                 // Ô nhập Số điện thoại
                 CustomTextField(
-                  label: 'Số điện thoại',
-                  hintText: 'Nhập số điện thoại của bạn',
+                  label: l10n.phoneNumber,
+                  hintText: l10n.phoneNumberHint,
                   controller: _phoneController,
                   focusNode: _phoneFocusNode,
                   keyboardType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập số điện thoại';
+                      return l10n.phoneNumberRequired;
                     }
                     if (value.length < 10) {
-                      return 'Số điện thoại không hợp lệ';
+                      return l10n.phoneNumberInvalid;
                     }
                     return null;
                   },
@@ -91,7 +93,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         );
                       }
                     },
-                    child: const AppText('continue',
+                    child: AppText(l10n.continueAction,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

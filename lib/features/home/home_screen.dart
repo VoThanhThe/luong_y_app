@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:luong_y_app/features/home/providers/home_provider.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/constants/sample_data.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart' show AppColors;
 import '../../core/constants/app_gradients.dart';
 import '../../core/constants/app_images.dart';
@@ -16,6 +18,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ChangeNotifierProvider(
       create: (_) => HomeProvider(),
       child: Scaffold(
@@ -65,8 +68,8 @@ class HomeScreen extends StatelessWidget {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const AppText(
-                                      'good_morning',
+                                    AppText(
+                                      l10n.goodMorning,
                                       style: TextStyle(
                                         color: Colors.white,
                                         fontSize: 16,
@@ -74,7 +77,7 @@ class HomeScreen extends StatelessWidget {
                                       ),
                                     ),
                                     const AppText(
-                                      'profile_name',
+                                      SampleData.userName,
                                       uppercase: true,
                                       style: TextStyle(
                                         color: Colors.white,
@@ -105,42 +108,42 @@ class HomeScreen extends StatelessWidget {
                               children: [
                                 _buildFeatureItem(
                                   Icons.calendar_month,
-                                  'Đặt hẹn khám',
+                                  l10n.bookAppointment,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.event_note,
-                                  'Lịch hẹn',
+                                  l10n.appointments,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.assignment,
-                                  'Kết quả khám\nbệnh',
+                                  l10n.examinationResults,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.person_pin,
-                                  'Hồ sơ',
+                                  l10n.profile,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.health_and_safety,
-                                  'Kết quả khám\nsức khỏe',
+                                  l10n.healthCheckResults,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.request_quote,
-                                  'Tra cứu giá\ndịch vụ',
+                                  l10n.servicePriceLookup,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.info,
-                                  'Hướng dẫn\nđặt khám',
+                                  l10n.bookingGuide,
                                   viewModel,
                                 ),
                                 _buildFeatureItem(
                                   Icons.alternate_email,
-                                  'Liên hệ',
+                                  l10n.contact,
                                   viewModel,
                                 ),
                               ],
@@ -162,14 +165,14 @@ class HomeScreen extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _buildPromotionBanner(viewModel),
+                                _buildPromotionBanner(l10n, viewModel),
                                 const SizedBox(height: 24),
                                 Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     AppText(
-                                      'network',
+                                      l10n.network,
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
@@ -179,7 +182,7 @@ class HomeScreen extends StatelessWidget {
                                     TextButton(
                                       onPressed: viewModel.onSeeMoreNetworkTap,
                                       child: AppText(
-                                        'see_more',
+                                        l10n.seeMore,
                                         style: TextStyle(
                                           color: AppColors.primaryDarkColor,
                                           fontWeight: FontWeight.w600,
@@ -193,7 +196,7 @@ class HomeScreen extends StatelessWidget {
                                   padding: EdgeInsets.zero,
                                   itemCount: 3,
                                   itemBuilder: (context, index) =>
-                                      _buildHospitalCard(),
+                                      _buildHospitalCard(l10n),
                                   separatorBuilder: (context, index) =>
                                       const SizedBox(height: 12),
                                   shrinkWrap: true,
@@ -205,7 +208,7 @@ class HomeScreen extends StatelessWidget {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     AppText(
-                                      'news_media',
+                                      l10n.newsMedia,
                                       style: TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.bold,
@@ -215,7 +218,7 @@ class HomeScreen extends StatelessWidget {
                                     TextButton(
                                       onPressed: viewModel.onSeeMoreNewsTap,
                                       child: AppText(
-                                        'see_more',
+                                        l10n.seeMore,
                                         style: TextStyle(
                                           color: AppColors.primaryDarkColor,
                                           fontWeight: FontWeight.w600,
@@ -229,7 +232,7 @@ class HomeScreen extends StatelessWidget {
                                   padding: EdgeInsets.zero,
                                   itemCount: 5,
                                   itemBuilder: (context, index) =>
-                                      _buildNewsCard(),
+                                      _buildNewsCard(l10n),
                                   separatorBuilder: (context, index) =>
                                       Divider(color: Colors.grey[300]),
                                   shrinkWrap: true,
@@ -246,7 +249,7 @@ class HomeScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 AppText(
-                                  'connect_with_us',
+                                  l10n.connectWithUs,
                                   style: TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
@@ -386,7 +389,10 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPromotionBanner(HomeProvider viewModel) {
+  Widget _buildPromotionBanner(
+    AppLocalizations l10n,
+    HomeProvider viewModel,
+  ) {
     return Container(
       width: double.infinity,
       height: 150,
@@ -406,8 +412,8 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const AppText(
-                  'schedule_a_health_checkup',
+                AppText(
+                  l10n.scheduleHealthCheckup,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -429,8 +435,8 @@ class HomeScreen extends StatelessWidget {
                       vertical: 8,
                     ),
                   ),
-                  child: const AppText(
-                    'book_an_appointment',
+                  child: AppText(
+                    l10n.bookAppointment,
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                   ),
                 ),
@@ -463,7 +469,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHospitalCard() {
+  Widget _buildHospitalCard(AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -502,8 +508,8 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppText(
-                  'hoan_my_saigon_hospital',
+                AppText(
+                  l10n.hoanMySaigonHospital,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -543,7 +549,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildNewsCard() {
+  Widget _buildNewsCard(AppLocalizations l10n) {
     return Container(
       height: 120,
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -575,7 +581,7 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppText(
-                  'community',
+                  l10n.community,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -584,7 +590,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 AppText(
-                  'app_text_011',
+                  SampleData.newsTitle,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
@@ -60,10 +61,11 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GestureDetector(
       onTap: _unFocusAll,
       child: AppScaffold(
-        title: 'Đổi mật khẩu',
+        title: l10n.changePassword,
         isShowBackButton: true,
         backgroundColor: AppColors.whiteColor,
         body: SingleChildScrollView(
@@ -73,7 +75,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText('app_text_152',
+                AppText(l10n.changePasswordSubtitle,
                   style: TextStyle(
                     fontSize: 14,
                     color: AppColors.grayColor,
@@ -83,8 +85,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
                 // 1. Mật khẩu hiện tại
                 CustomTextField(
-                  label: 'Mật khẩu hiện tại',
-                  hintText: 'Nhập mật khẩu hiện tại',
+                  label: l10n.currentPassword,
+                  hintText: l10n.currentPasswordHint,
                   controller: _oldPasswordController,
                   focusNode: _oldPasswordFocusNode,
                   obscureText: _obscureOldPassword,
@@ -96,7 +98,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập mật khẩu hiện tại';
+                      return l10n.currentPasswordRequired;
                     }
                     return null;
                   },
@@ -105,8 +107,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
                 // 2. Mật khẩu mới
                 CustomTextField(
-                  label: 'Mật khẩu mới',
-                  hintText: 'Nhập mật khẩu mới',
+                  label: l10n.newPassword,
+                  hintText: l10n.newPasswordHint,
                   controller: _newPasswordController,
                   focusNode: _newPasswordFocusNode,
                   obscureText: _obscureNewPassword,
@@ -119,16 +121,16 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   onChanged: _validatePasswordCriteria,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng nhập mật khẩu mới';
+                      return l10n.newPasswordRequired;
                     }
                     if (!_hasLength ||
                         !_hasUpperCase ||
                         !_hasLowerCase ||
                         !_hasSpecialChar) {
-                      return 'Mật khẩu mới chưa đáp ứng đủ tiêu chí bảo mật';
+                      return l10n.newPasswordTooWeak;
                     }
                     if (value == _oldPasswordController.text) {
-                      return 'Mật khẩu mới phải khác mật khẩu hiện tại';
+                      return l10n.newPasswordSameAsCurrent;
                     }
                     return null;
                   },
@@ -137,8 +139,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
                 // 3. Xác nhận mật khẩu mới
                 CustomTextField(
-                  label: 'Xác nhận mật khẩu mới',
-                  hintText: 'Nhập lại mật khẩu mới',
+                  label: l10n.confirmNewPassword,
+                  hintText: l10n.confirmNewPasswordHint,
                   controller: _confirmPasswordController,
                   focusNode: _confirmPasswordFocusNode,
                   obscureText: _obscureConfirmPassword,
@@ -150,10 +152,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Vui lòng xác nhận lại mật khẩu mới';
+                      return l10n.confirmNewPasswordRequired;
                     }
                     if (value.trim() != _newPasswordController.text.trim()) {
-                      return 'Mật khẩu xác nhận chưa khớp với mật khẩu mới';
+                      return l10n.confirmNewPasswordMismatch;
                     }
                     return null;
                   },
@@ -168,7 +170,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.withOpacity(0.2),
+                        color: Colors.grey.withValues(alpha: 0.2),
                         spreadRadius: 1,
                         blurRadius: 5,
                         offset: const Offset(0, 3),
@@ -178,7 +180,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const AppText('app_text_166',
+                      AppText(l10n.newPasswordRequirements,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -188,19 +190,19 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       ),
                       const SizedBox(height: 6),
                       _buildRequirementRow(
-                        'Độ dài từ 6 đến 19 ký tự',
+                        l10n.passwordRuleLength,
                         _hasLength,
                       ),
                       _buildRequirementRow(
-                        'Có chứa ít nhất 1 chữ hoa (A-Z)',
+                        l10n.passwordRuleUppercase,
                         _hasUpperCase,
                       ),
                       _buildRequirementRow(
-                        'Có chứa ít nhất 1 chữ thường (a-z)',
+                        l10n.passwordRuleLowercase,
                         _hasLowerCase,
                       ),
                       _buildRequirementRow(
-                        'Có chứa ít nhất 1 ký tự đặc biệt (!@#\$...)',
+                        l10n.passwordRuleSpecial,
                         _hasSpecialChar,
                       ),
                     ],
@@ -224,7 +226,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         Navigator.pop(context);
                       }
                     },
-                    child: const AppText('update_password',
+                    child: AppText(l10n.updatePassword,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

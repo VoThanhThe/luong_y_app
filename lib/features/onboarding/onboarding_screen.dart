@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
-import 'package:get/get.dart';
 
+import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_gradients.dart';
 import '../../core/constants/app_images.dart';
-import '../../core/lang/language_helper.dart';
 import '../../shared/widgets/app_text.dart';
-import '../auth/login_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, required this.onCompleted});
+
+  /// Lưu trạng thái đã xem; AuthGate tự chuyển sang màn kế tiếp.
+  final Future<void> Function() onCompleted;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -20,23 +20,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _isLoading = false; // Biến trạng thái hiển thị loading
 
   // Hàm lưu trạng thái đã xem Onboarding
-  void _completeOnboarding() async {
+  Future<void> _completeOnboarding() async {
     setState(() {
       _isLoading = true; // Bật trạng thái loading khi bấm
     });
 
-    await LanguageHelper.saveOnboardingCompleted();
-
-    // Đợi frame hiện tại render xong hiệu ứng loading rồi mới chuyển trang
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(const Duration(milliseconds: 50), () {
-        Get.offAll(() => const LoginScreen());
-      });
-    });
+    await widget.onCompleted();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -70,7 +64,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       const SizedBox(height: 12),
                       AppText(
-                        'healthcare_at_your_fingertips',
+                        l10n.onboardingTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 26,
@@ -81,7 +75,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       const SizedBox(height: 12),
                       AppText(
-                        'connect_to_care_anytime_anywhere',
+                        l10n.onboardingSubtitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 15,
@@ -108,7 +102,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                                 )
                               : AppText(
-                                  'get_started',
+                                  l10n.getStarted,
                                   style: TextStyle(
                                     color: AppColors.primaryColor,
                                     fontSize: 16,
