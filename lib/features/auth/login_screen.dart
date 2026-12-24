@@ -1,17 +1,18 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:luong_y_app/shared/widgets/custom_text_field.dart';
 import 'data/datasources/auth_remote_data_source.dart';
 import '../../core/localization/l10n_extension.dart';
+import '../../core/router/app_routes.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_images.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/f_core_image.dart';
 import '../../shared/widgets/app_text.dart';
-import 'forgot_password_screen.dart';
-import 'register_screen.dart';
 import 'providers/auth_provider.dart';
+import '../../shared/widgets/app_button.dart';
+import '../../shared/widgets/toast.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -61,7 +62,6 @@ class _LoginScreenState extends State<LoginScreen> {
       onTap: () => _onFocusAll(),
       child: AppScaffold(
         title: l10n.signIn,
-        isShowBackButton: true,
         backgroundColor: AppColors.grayLightColor,
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
@@ -136,99 +136,38 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 // Nút Đăng nhập
                 Consumer<AuthProvider>(
-                  builder: (context, auth, _) => SizedBox(
-                    height: 48,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            (_phoneController.text.trim().isNotEmpty &&
-                                _passwordController.text.trim().isNotEmpty)
-                            ? AppColors.primaryColor
-                            : AppColors.grayColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      onPressed: auth.isLoading
-                          ? null
-                          : (_phoneController.text.trim().isNotEmpty &&
-                                _passwordController.text.trim().isNotEmpty)
-                          ? () async {
-                              if (_formKey.currentState!.validate()) {
-                                final success = await auth.onLogin(
-                                  username: _phoneController.text,
-                                  password: _passwordController.text,
-                                );
-                                if (!context.mounted) return;
-                                if (!success) {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        _errorText(l10n, auth.error),
-                                      ),
-                                      behavior: SnackBarBehavior.floating,
-                                    ),
-                                  );
-                                }
-                              }
-                            }
-                          : null,
-                      child: auth.isLoading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : AppText(
-                              l10n.signIn,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
-                              ),
-                            ),
-                    ),
+                  builder: (context, auth, _) => AppButton(
+                    label: l10n.signIn,
+                    isLoading: auth.isLoading,
+                    onPressed:
+                        _phoneController.text.trim().isEmpty ||
+                            _passwordController.text.trim().isEmpty
+                        ? null
+                        : () async {
+                            if (!_formKey.currentState!.validate()) return;
+                            final success = await auth.onLogin(
+                              username: _phoneController.text,
+                              password: _passwordController.text,
+                            );
+                            if (!context.mounted || success) return;
+                            Toast.show.error(
+                              context,
+                              _errorText(l10n, auth.error),
+                            );
+                          },
                   ),
                 ),
-                CupertinoButton(
-                  padding: EdgeInsets.zero,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ForgotPasswordScreen(),
-                      ),
-                    );
-                  },
-                  child: AppText(
-                    l10n.forgotPassword,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.primaryColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                AppButton.text(
+                  label: l10n.forgotPassword,
+                  onPressed: () => context.push(AppRoutes.forgotPassword),
                 ),
-                CupertinoButton(
-                  padding: EdgeInsets.zero,
-                  minimumSize: Size.zero,
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => RegisterScreen()),
-                    );
-                  },
-                  child: AppText(
-                    l10n.signUp,
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: AppColors.blackColor,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                AppButton.text(
+                  label: l10n.signUp,
+                  onPressed: () => context.push(AppRoutes.register),
+                  color: AppColors.blackColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  height: 0,
                 ),
               ],
             ),

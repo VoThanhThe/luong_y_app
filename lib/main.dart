@@ -9,16 +9,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/app_colors.dart';
 import 'core/localization/l10n_extension.dart';
+import 'core/router/app_router.dart';
 import 'core/storage/app_preferences.dart';
 import 'features/auth/data/datasources/auth_local_data_source.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
-import 'features/auth/login_screen.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/home/providers/home_provider.dart';
-import 'features/navigation/main_navigation.dart';
-import 'features/onboarding/onboarding_screen.dart';
 import 'features/profile/providers/profile_provider.dart';
 import 'shared/cubit/locale_cubit.dart';
 
@@ -49,6 +47,12 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  late final _auth = AuthProvider(widget.authRepository);
+  late final _router = createAppRouter(
+    auth: _auth,
+    preferences: widget.preferences,
+  );
+
   @override
   void initState() {
     super.initState();
@@ -58,17 +62,22 @@ class _MyAppState extends State<MyApp> {
   }
 
   @override
+  void dispose() {
+    _router.dispose();
+    _auth.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       ChangeNotifierProvider(create: (_) => HomeProvider()),
       ChangeNotifierProvider(create: (_) => ProfileProvider()),
-      ChangeNotifierProvider(
-        create: (_) => AuthProvider(widget.authRepository),
-      ),
+      ChangeNotifierProvider.value(value: _auth),
       BlocProvider(create: (_) => LocaleCubit(widget.preferences)),
     ],
     child: BlocBuilder<LocaleCubit, Locale>(
-      builder: (context, locale) => MaterialApp(
+      builder: (context, locale) => MaterialApp.router(
         debugShowCheckedModeBanner: false,
         onGenerateTitle: (context) => context.l10n.appName,
         locale: locale,
@@ -84,49 +93,8 @@ class _MyAppState extends State<MyApp> {
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: AuthGate(preferences: widget.preferences),
+        routerConfig: _router,
       ),
     ),
   );
-}
-
-/// Màn gốc của app: chọn onboarding, đăng nhập hoặc trang chính.
-class AuthGate extends StatefulWidget {
-  const AuthGate({super.key, required this.preferences});
-
-  final AppPreferences preferences;
-
-  @override
-  State<AuthGate> createState() => _AuthGateState();
-}
-
-class _AuthGateState extends State<AuthGate> {
-  late bool _onboardingCompleted = widget.preferences.isOnboardingCompleted;
-
-  Future<void> _completeOnboarding() async {
-    await widget.preferences.saveOnboardingCompleted();
-    if (mounted) setState(() => _onboardingCompleted = true);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!_onboardingCompleted) {
-      return OnboardingScreen(onCompleted: _completeOnboarding);
-    }
-    return Consumer<AuthProvider>(
-      builder: (context, auth, _) {
-        if (auth.status == AuthStatus.initializing) {
-          return const _StartupLoading();
-        }
-        return auth.isLoggedIn ? const MainNavigation() : const LoginScreen();
-      },
-    );
-  }
-}
-
-class _StartupLoading extends StatelessWidget {
-  const _StartupLoading();
-  @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: CircularProgressIndicator()));
 }

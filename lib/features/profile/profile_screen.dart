@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +8,7 @@ import 'providers/profile_provider.dart';
 import 'widgets/profile_header.dart';
 import 'widgets/profile_menu_item.dart';
 import 'widgets/profile_custom_app_bar.dart';
+import '../../shared/widgets/app_button.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -162,26 +162,18 @@ class ProfileScreen extends StatelessWidget {
                                 ),
                               ),
                               Center(
-                                child: CupertinoButton(
-                                  onPressed: viewModel.onAddRelativeProfile,
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 8,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.primaryDarkColor,
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                    child: Text(
-                                      l10n.addProfile.toUpperCase(),
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        color: AppColors.whiteColor,
-                                        fontWeight: FontWeight.bold,
-                                        letterSpacing: 1.0,
-                                      ),
-                                    ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 14,
+                                  ),
+                                  child: AppButton(
+                                    label: l10n.addProfile,
+                                    onPressed: viewModel.onAddRelativeProfile,
+                                    uppercase: true,
+                                    color: AppColors.primaryDarkColor,
+                                    fontSize: 14,
+                                    height: 36,
+                                    radius: 8,
                                   ),
                                 ),
                               ),

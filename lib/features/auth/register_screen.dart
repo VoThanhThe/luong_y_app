@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
 import '../../shared/widgets/app_text.dart';
+import '../../shared/widgets/app_button.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -244,39 +245,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 24),
 
                 // Nút Đăng ký
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor:
-                          (_phoneController.text.trim().isNotEmpty &&
-                              _passwordController.text.trim().isNotEmpty &&
-                              _confirmPasswordController.text.trim().isNotEmpty)
-                          ? AppColors.primaryColor
-                          : AppColors.grayColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onPressed:
-                        (_phoneController.text.trim().isNotEmpty &&
-                            _passwordController.text.trim().isNotEmpty &&
-                            _confirmPasswordController.text.trim().isNotEmpty)
-                        ? () {
-                            if (_formKey.currentState!.validate()) {
-                              // Xử lý logic đăng ký tài khoản thành công
-                            }
+                AppButton(
+                  label: l10n.signUp,
+                  onPressed:
+                      _phoneController.text.trim().isEmpty ||
+                          _passwordController.text.trim().isEmpty ||
+                          _confirmPasswordController.text.trim().isEmpty
+                      ? null
+                      : () {
+                          if (_formKey.currentState!.validate()) {
+                            // Xử lý logic đăng ký tài khoản thành công
                           }
-                        : null,
-                    child: AppText(
-                      l10n.signUp,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                        },
                 ),
               ],
             ),

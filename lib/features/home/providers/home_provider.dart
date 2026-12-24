@@ -12,7 +12,8 @@ class HomeProvider extends ChangeNotifier {
       if (scrollInfo.metrics.pixels > scrollThreshold && !_showCustomAppBar) {
         _showCustomAppBar = true;
         notifyListeners();
-      } else if (scrollInfo.metrics.pixels <= scrollThreshold && _showCustomAppBar) {
+      } else if (scrollInfo.metrics.pixels <= scrollThreshold &&
+          _showCustomAppBar) {
         _showCustomAppBar = false;
         notifyListeners();
       }

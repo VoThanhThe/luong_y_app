@@ -39,7 +39,6 @@ dependencies:
   permission_handler: ^13.0.2
   flutter_launcher_icons: ^0.14.4
   logger: ^2.8.0
-  fluttertoast: ^9.0.0
   flutter_svg: ^2.3.0
   # 4.x requires Dart 3.12; keep this compatible with the project's Dart 3.10.4.
   cached_network_image: ^3.4.1
@@ -51,6 +50,8 @@ dependencies:
   http: ^1.3.0
   flutter_bloc: ^9.1.2
   intl: any
+  go_router: ^18.2.1
+  custom_refresh_indicator: ^4.1.0
 
 dev_dependencies:
   flutter_test:

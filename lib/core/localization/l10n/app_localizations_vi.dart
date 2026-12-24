@@ -67,6 +67,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get skip => 'Bỏ qua';
 
   @override
+  String get pressBackAgainToExit => 'Nhấn quay lại lần nữa để thoát';
+
+  @override
   String get verify => 'XÁC THỰC';
 
   @override

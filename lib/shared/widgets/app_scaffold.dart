@@ -66,7 +66,7 @@ class _AppScaffoldState extends State<AppScaffold> {
                                 size: 36,
                               ),
                               onPressed: () {
-                                Navigator.of(context).pop();
+                                Navigator.of(context).maybePop();
                               },
                             )
                           : const SizedBox(

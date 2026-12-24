@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/localization/l10n_extension.dart';
+import '../../core/router/app_routes.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
 import '../../shared/widgets/app_text.dart';
+import '../../shared/widgets/app_button.dart';
+import '../../shared/widgets/toast.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -68,7 +72,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText(l10n.resetPasswordSubtitle,
+                AppText(
+                  l10n.resetPasswordSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
@@ -132,7 +137,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    AppText(l10n.passwordRequirements,
+                    AppText(
+                      l10n.passwordRequirements,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -140,10 +146,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    _buildRequirementRow(
-                      l10n.passwordRuleLength,
-                      _hasLength,
-                    ),
+                    _buildRequirementRow(l10n.passwordRuleLength, _hasLength),
                     _buildRequirementRow(
                       l10n.passwordRuleUppercase,
                       _hasUpperCase,
@@ -161,36 +164,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 const SizedBox(height: 30),
 
                 // Nút Hoàn tất
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        // Thông báo thành công và quay về màn hình Login
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(l10n.changePasswordSuccess),
-                          ),
-                        );
-                        // Màn gốc là AuthGate đang hiện LoginScreen
-                        Navigator.popUntil(context, (route) => route.isFirst);
-                      }
-                    },
-                    child: AppText(l10n.done,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                AppButton(
+                  label: l10n.done,
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      // Thông báo thành công và quay về màn hình Login
+                      Toast.show.success(context, l10n.changePasswordSuccess);
+                      context.go(AppRoutes.login);
+                    }
+                  },
                 ),
               ],
             ),

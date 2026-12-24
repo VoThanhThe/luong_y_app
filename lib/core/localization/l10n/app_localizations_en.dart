@@ -67,6 +67,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skip => 'Skip';
 
   @override
+  String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
   String get verify => 'VERIFY';
 
   @override

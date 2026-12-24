@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_text.dart';
+import 'app_button.dart';
 
 class AppModal {
   static Future<T?> showNormallyModal<T>({
@@ -9,6 +10,7 @@ class AppModal {
   }) {
     return showModalBottomSheet<T>(
       context: context,
+      useRootNavigator: true, // Phủ lên cả thanh điều hướng dưới
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
@@ -52,6 +54,7 @@ class AppModal {
     );
   }
 
+  /// Tự đóng rồi mới gọi [onConfirm].
   static Future<T?> showSelectionModal<T>({
     required BuildContext context,
     required String title,
@@ -61,6 +64,7 @@ class AppModal {
   }) {
     return showModalBottomSheet<T>(
       context: context,
+      useRootNavigator: true, // Phủ lên cả thanh điều hướng dưới
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
@@ -109,26 +113,15 @@ class AppModal {
                 ...children,
                 const SizedBox(height: 24),
                 // Nút Xác nhận
-                SizedBox(
+                AppButton(
+                  label: confirmText,
+                  onPressed: () {
+                    Navigator.pop(context);
+                    onConfirm();
+                  },
+                  color: const Color(0xFF00796B),
                   width: double.infinity,
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF00796B),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: onConfirm,
-                    child: AppText(
-                      confirmText,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                  radius: 12,
                 ),
               ],
             ),

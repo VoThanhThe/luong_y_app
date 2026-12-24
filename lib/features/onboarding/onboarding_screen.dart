@@ -5,11 +5,12 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_gradients.dart';
 import '../../core/constants/app_images.dart';
 import '../../shared/widgets/app_text.dart';
+import '../../shared/widgets/app_button.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key, required this.onCompleted});
 
-  /// Lưu trạng thái đã xem; AuthGate tự chuyển sang màn kế tiếp.
+  /// Lưu trạng thái đã xem; router lo việc chuyển sang màn kế tiếp.
   final Future<void> Function() onCompleted;
 
   @override
@@ -86,30 +87,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      SizedBox(
-                        width:
-                            200, // Hoặc double.infinity nếu bạn muốn nút tràn viền ngang
-                        height: 48, // Cố định chiều cao chuẩn cho nút
-                        child: ElevatedButton(
-                          onPressed: _isLoading ? null : _completeOnboarding,
-                          child: _isLoading
-                              ? SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: AppColors.primaryColor,
-                                  ),
-                                )
-                              : AppText(
-                                  l10n.getStarted,
-                                  style: TextStyle(
-                                    color: AppColors.primaryColor,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                        ),
+                      AppButton(
+                        label: l10n.getStarted,
+                        onPressed: _completeOnboarding,
+                        isLoading: _isLoading,
+                        color: AppColors.whiteColor,
+                        textColor: AppColors.primaryColor,
+                        fontWeight: FontWeight.w600,
+                        width: 200,
+                        radius: 24,
                       ),
                       const SizedBox(height: 16),
                     ],

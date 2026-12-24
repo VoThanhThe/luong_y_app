@@ -36,13 +36,13 @@
 |---|---|---|
 | State management | `provider`, `flutter_bloc` (`LocaleCubit`) | `flutter_bloc` + `equatable` |
 | Đa ngôn ngữ | `flutter_localizations` + `intl` (`gen-l10n`) | Giữ nguyên |
-| Điều hướng | `Navigator` | `go_router` |
+| Điều hướng | `go_router` | Giữ nguyên |
 | Dependency injection | Khởi tạo tay | `get_it` |
 | REST client | `http` | `dio` |
 | Xử lý lỗi | `throw` | `dartz` (`Either`) |
 | Lưu phiên đăng nhập | `flutter_secure_storage` | Giữ nguyên |
 | Lưu ngôn ngữ, cờ onboarding | `shared_preferences` | Giữ nguyên |
-| Ảnh, toast, log, mở link | `cached_network_image`, `flutter_svg`, `ToastUtils`, `logger`, `url_launcher` | Giữ nguyên |
+| Ảnh, toast, log, mở link | `cached_network_image`, `flutter_svg`, `Toast`, `logger`, `url_launcher` | Giữ nguyên |
 
 Gỡ khi chuyển đổi xong: `provider`, `http`. Đã gỡ: `get`, `flutter_localization`.
 
@@ -77,7 +77,7 @@ lib/
 │   │   └── app_routes.dart            # hằng số path
 │   ├── storage/app_preferences.dart   # language, is_onboarding_completed
 │   ├── theme/                         # app_theme, app_colors, app_gradients
-│   └── utils/                         # app_utils, toast_utils, toast_enums, validators
+│   └── utils/                         # app_utils, validators
 │
 ├── features/
 │   ├── auth/                          # FEATURE MẪU
@@ -103,7 +103,7 @@ lib/
 │
 └── shared/
     ├── cubit/locale_cubit.dart        # ngôn ngữ hiện tại
-    └── widgets/                       # AppScaffold, AppText, CustomTextField, FCoreImage...
+    └── widgets/                       # AppScaffold, AppText, Toast, DoubleBackToExit...
 ```
 
 Các feature đang chỉ có UI sẽ được thêm `domain/` và `data/` khi có API thật.
@@ -249,14 +249,14 @@ Quy tắc đã dùng khi đổi từ bộ key cũ:
 
 ### 4.5. Điều hướng
 
-`go_router` thay cho `AuthGate` và `Navigator.push(MaterialPageRoute)`. Một hàm `redirect` quyết định theo thứ tự:
+Dùng `go_router`. Hàm `resolveRedirect` trong `core/router/app_router.dart` quyết định theo thứ tự (hiện đọc `AuthProvider`, giai đoạn 4 đổi sang `AuthCubit`):
 
-1. `AuthCubit` đang khôi phục phiên → màn chờ.
-2. Chưa xem onboarding → `/onboarding`.
+1. Chưa xem onboarding → `/onboarding`.
+2. Đang khôi phục phiên → `/splash`.
 3. Chưa đăng nhập → `/login` (trừ đăng ký, quên mật khẩu, OTP).
 4. Đã đăng nhập mà đang ở màn auth → `/home`.
 
-Năm tab dùng `StatefulShellRoute.indexedStack` để giữ trạng thái từng tab như `IndexedStack` hiện tại. Dialog và bottom sheet vẫn đóng bằng `Navigator.pop`.
+Năm tab dùng `StatefulShellRoute.indexedStack` để giữ trạng thái từng tab; tab chỉ được dựng khi mở lần đầu. Dialog và bottom sheet vẫn đóng bằng `Navigator.pop`.
 
 ### 4.6. Dependency injection
 
@@ -319,11 +319,11 @@ Mỗi giai đoạn là một thay đổi riêng, app vẫn chạy được và t
 | # | Giai đoạn | Nội dung | Hoàn tất khi |
 |---|---|---|---|
 | 1 ✅ | l10n + `LocaleCubit` | Tạo `.arb`, thay `.tr` và chuỗi viết cứng, viết lại `AppText`, bỏ `core/lang/`, gỡ `get`, thêm unit test | Không còn GetX; đổi được cả 3 ngôn ngữ |
-| 2 | Điều hướng | `go_router`, bỏ `AuthGate` và `MaterialPageRoute` | Mọi màn đi qua router |
+| 2 ✅ | Điều hướng | `go_router`, bỏ `AuthGate` và `MaterialPageRoute` | Mọi màn đi qua router |
 | 3 | Nền tảng auth | `get_it`, `dio`, `Failure`, `Either`, tách model khỏi entity | Gỡ được `http` |
 | 4 | Cubit | Thay 3 provider bằng cubit, nối nút Đăng xuất | Gỡ được `provider` |
 | 5 | Dọn dẹp | Xếp file vào `presentation/`, chuyển theme, gỡ package thừa, cập nhật `README.md` | Analyze sạch, test qua |
 
-Ở giai đoạn 2 và 3, router và DI tạm làm việc với `AuthProvider`; giai đoạn 4 mới thay bằng `AuthCubit`.
+Đến hết giai đoạn 3, router và DI tạm làm việc với `AuthProvider`; giai đoạn 4 mới thay bằng `AuthCubit`.
 
 Ngoài phạm vi chuyển đổi, làm riêng khi có API: OTP thật, đăng ký, quên/đổi mật khẩu, đặt lịch, thông báo.

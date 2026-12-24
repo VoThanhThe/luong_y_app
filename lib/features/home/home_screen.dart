@@ -12,6 +12,7 @@ import '../../core/constants/app_images.dart';
 import '../../shared/widgets/app_text.dart';
 import '../../shared/widgets/f_core_image.dart';
 import 'widgets/home_custom_app_bar.dart';
+import '../../shared/widgets/app_button.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -179,15 +180,12 @@ class HomeScreen extends StatelessWidget {
                                         color: AppColors.primaryDarkColor,
                                       ),
                                     ),
-                                    TextButton(
+                                    AppButton.text(
+                                      label: l10n.seeMore,
                                       onPressed: viewModel.onSeeMoreNetworkTap,
-                                      child: AppText(
-                                        l10n.seeMore,
-                                        style: TextStyle(
-                                          color: AppColors.primaryDarkColor,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
+                                      color: AppColors.primaryDarkColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ],
                                 ),
@@ -215,15 +213,12 @@ class HomeScreen extends StatelessWidget {
                                         color: AppColors.primaryDarkColor,
                                       ),
                                     ),
-                                    TextButton(
+                                    AppButton.text(
+                                      label: l10n.seeMore,
                                       onPressed: viewModel.onSeeMoreNewsTap,
-                                      child: AppText(
-                                        l10n.seeMore,
-                                        style: TextStyle(
-                                          color: AppColors.primaryDarkColor,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
+                                      color: AppColors.primaryDarkColor,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ],
                                 ),
@@ -260,8 +255,7 @@ class HomeScreen extends StatelessWidget {
                                 GridView.count(
                                   padding: EdgeInsets.zero,
                                   shrinkWrap: true,
-                                  physics:
-                                      const NeverScrollableScrollPhysics(),
+                                  physics: const NeverScrollableScrollPhysics(),
                                   crossAxisCount: 4,
                                   mainAxisSpacing: 8,
                                   crossAxisSpacing: 8,
@@ -389,10 +383,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPromotionBanner(
-    AppLocalizations l10n,
-    HomeProvider viewModel,
-  ) {
+  Widget _buildPromotionBanner(AppLocalizations l10n, HomeProvider viewModel) {
     return Container(
       width: double.infinity,
       height: 150,
@@ -422,23 +413,14 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                ElevatedButton(
+                AppButton(
+                  label: l10n.bookAppointment,
                   onPressed: viewModel.onBookAppointmentTap,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF00796B),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                  ),
-                  child: AppText(
-                    l10n.bookAppointment,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                  ),
+                  color: AppColors.whiteColor,
+                  textColor: const Color(0xFF00796B),
+                  fontSize: 12,
+                  height: 36,
+                  radius: 20,
                 ),
               ],
             ),

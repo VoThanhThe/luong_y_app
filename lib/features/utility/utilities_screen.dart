@@ -1,21 +1,19 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:luong_y_app/features/auth/change_password_screen.dart';
 
 import '../../core/localization/l10n_extension.dart';
+import '../../core/router/app_routes.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/sample_data.dart';
 import '../../shared/cubit/locale_cubit.dart';
-import '../../core/utils/toast_enums.dart';
-import '../../core/utils/toast_utils.dart';
 import '../../shared/widgets/app_popup.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/app_modal.dart';
 import '../../shared/widgets/app_text.dart';
-import 'app_info_screen.dart';
-import 'f_a_q_screen.dart';
+import '../../shared/widgets/toast.dart';
 import 'widgets/custom_list_tile.dart';
 
 class UtilitiesScreen extends StatelessWidget {
@@ -151,10 +149,8 @@ class UtilitiesScreen extends StatelessWidget {
                           },
                         ),
                       ],
-                      onConfirm: () async {
-                        final localeCubit = context.read<LocaleCubit>();
-                        Navigator.pop(context);
-                        await localeCubit.change(selectedLanguage);
+                      onConfirm: () {
+                        context.read<LocaleCubit>().change(selectedLanguage);
                       },
                     );
                   },
@@ -165,12 +161,7 @@ class UtilitiesScreen extends StatelessWidget {
                   title: l10n.loginSecurity,
                   onTap: () {
                     // Xử lý đổi ngôn ngữ
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ChangePasswordScreen(),
-                      ),
-                    );
+                    context.push(AppRoutes.changePassword);
                   },
                 ),
                 CustomListTile(
@@ -178,12 +169,7 @@ class UtilitiesScreen extends StatelessWidget {
                   iconColor: AppColors.orangeColor,
                   title: l10n.faq,
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const FAQScreen(),
-                      ),
-                    );
+                    context.push(AppRoutes.faq);
                   },
                 ),
                 CustomListTile(
@@ -277,10 +263,9 @@ class UtilitiesScreen extends StatelessWidget {
                                           },
                                           onPositivePressed: () {
                                             Navigator.pop(context);
-                                            ToastUtils.show(
-                                              context: context,
-                                              status: ToastStatus.success,
-                                              title: l10n.feedbackSent,
+                                            Toast.show.success(
+                                              context,
+                                              l10n.feedbackSent,
                                             );
                                           },
                                         );
@@ -326,10 +311,9 @@ class UtilitiesScreen extends StatelessWidget {
                                           },
                                           onPositivePressed: () {
                                             Navigator.pop(context);
-                                            ToastUtils.show(
-                                              context: context,
-                                              status: ToastStatus.success,
-                                              title: l10n.feedbackSent,
+                                            Toast.show.success(
+                                              context,
+                                              l10n.feedbackSent,
                                             );
                                           },
                                         );
@@ -374,12 +358,7 @@ class UtilitiesScreen extends StatelessWidget {
                   iconColor: AppColors.primaryColor,
                   title: l10n.appInformation,
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const AppInfoScreen(),
-                      ),
-                    );
+                    context.push(AppRoutes.appInfo);
                   },
                 ),
               ],

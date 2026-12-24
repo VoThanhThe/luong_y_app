@@ -208,6 +208,12 @@ abstract class AppLocalizations {
   /// **'Bỏ qua'**
   String get skip;
 
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhấn quay lại lần nữa để thoát'**
+  String get pressBackAgainToExit;
+
   /// No description provided for @verify.
   ///
   /// In vi, this message translates to:

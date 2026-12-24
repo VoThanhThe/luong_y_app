@@ -67,6 +67,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get skip => '跳过';
 
   @override
+  String get pressBackAgainToExit => '再按一次返回键退出';
+
+  @override
   String get verify => '验证';
 
   @override

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/localization/l10n_extension.dart';
+import '../../core/router/app_routes.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
 import '../../shared/widgets/app_text.dart';
-import 'verify_otp_screen.dart'; // Import màn hình OTP tiếp theo
+import '../../shared/widgets/app_button.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -45,7 +47,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText(l10n.forgotPasswordSubtitle,
+                AppText(
+                  l10n.forgotPasswordSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
@@ -71,37 +74,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: 30),
 
                 // Nút Tiếp tục -> Chuyển sang màn hình VerifyOtpScreen
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        // Chuyển sang màn hình xác thực OTP và truyền kèm số điện thoại
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => VerifyOtpScreen(
-                              phoneNumber: _phoneController.text.trim(),
-                            ),
-                          ),
-                        );
-                      }
-                    },
-                    child: AppText(l10n.continueAction,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                AppButton(
+                  label: l10n.continueAction,
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      // Chuyển sang màn hình xác thực OTP và truyền kèm số điện thoại
+                      context.push(
+                        AppRoutes.verifyOtp,
+                        extra: _phoneController.text.trim(),
+                      );
+                    }
+                  },
                 ),
               ],
             ),

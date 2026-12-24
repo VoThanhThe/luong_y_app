@@ -20,7 +20,7 @@ Repo **đang chuyển** từ Provider sang kiến trúc trên. Các mục ghi "�
 | Gỡ GetX | Đã gỡ khỏi code và `pubspec.yaml` | Không dùng GetX | ☑ |
 | State | `provider` + `ChangeNotifier` (trừ `LocaleCubit`) | `flutter_bloc` (Cubit) | ☐ |
 | DI | Khởi tạo tay trong `main.dart` | `get_it` | ☐ |
-| Điều hướng | `Navigator.push`, `AuthGate` | `go_router` | ☐ |
+| Điều hướng | `go_router` (`core/router/`) | `go_router` | ☑ |
 | HTTP | `http`, URL viết cứng trong datasource | `dio` + `AppConfig` | ☐ |
 | Xử lý lỗi | `throw AuthException` lên tận UI | `Either<Failure, T>` (dartz) | ☐ |
 
@@ -68,6 +68,16 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 - UI vẽ bằng `BlocBuilder`/`BlocSelector`; điều hướng, toast, snackbar nằm trong `BlocListener`.
 - State cục bộ của widget (ẩn/hiện mật khẩu, focus, controller) giữ `setState`, không cần cubit.
 
+### Điều hướng
+
+- Path khai báo ở `AppRoutes`, route ở `app_router.dart`. Không dùng `Navigator.push` hay `MaterialPageRoute`.
+- `context.push` để mở màn có nút quay lại, `context.go` để chuyển hẳn sang luồng khác.
+- Việc ai được vào màn nào chỉ quyết định ở `resolveRedirect`. Đăng nhập, đăng xuất chỉ cần đổi trạng thái auth, màn hình không tự điều hướng.
+- Màn con của tab cần che thanh dưới thì khai báo bằng `fullScreen(...)`.
+- Màn gốc (onboarding, đăng nhập, khung 5 tab) bọc `DoubleBackToExit` trong route và không có nút quay lại.
+- Dữ liệu cá nhân (số điện thoại...) truyền qua `extra`, không đưa vào path hay query.
+- Modal và dialog mở trên navigator gốc, đóng bằng `Navigator.pop` với `context` **bên trong** modal.
+
 ### Đa ngôn ngữ (l10n)
 
 - Ba ngôn ngữ: `vi` (mặc định, template), `en`, `zh`. Thêm key phải thêm **đủ cả ba** file `.arb`.
@@ -87,7 +97,8 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 
 ### UI
 
-- Dùng lại widget có sẵn trong `lib/shared/widgets/`: `AppScaffold`, `AppText`, `CustomTextField`, `FCoreImage`, `AppModal`, `AppPopup`; toast qua `ToastUtils`.
+- Dùng lại widget có sẵn trong `lib/shared/widgets/`: `AppScaffold`, `AppText`, `CustomTextField`, `FCoreImage`, `AppModal`, `AppPopup`; toast qua `Toast.show.success/error/warning/info(context, ...)` (`.exit` dành cho xác nhận thoát), không dùng `SnackBar`.
+- Nút bấm dùng `AppButton` / `.outlined` / `.text`; trạng thái chờ dùng `isLoading` hoặc `AppLoading`; kéo để tải lại dùng `AppRefreshIndicator`.
 - Màu lấy từ `AppColors`/`AppGradients`, ảnh từ `AppImages`/`AppIcons`.
 - Dùng `.withValues(alpha: ...)`, không dùng `withOpacity` (đã deprecated).
 
@@ -96,7 +107,6 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 Đây là feature duy nhất đã có `domain/` và `data/`, dùng làm mẫu sau khi chuyển đổi xong.
 
 - Khởi động: chưa xem onboarding → `OnboardingScreen`; còn phiên → `MainNavigation`; ngược lại → `LoginScreen`.
-- `AuthGate` luôn là route gốc và tự đổi màn theo trạng thái. Không thay nó bằng `pushAndRemoveUntil`; muốn về đăng nhập thì `popUntil` route đầu.
 - Đăng nhập: `POST https://apis-dev.xheroapp.com/users/authenticate`, body `{username, password, fromPlatform: "app"}`. Màn hình nhập số điện thoại và gửi vào `username`.
 - Thành công khi HTTP 2xx **và** `status == true` hoặc `success == true`; dữ liệu ở `data.token`, `data.user`. Câu lỗi lấy từ `message`, rồi tới `msg`; nếu server không trả thì UI dịch theo `AuthErrorType`.
 - Token và user lưu ở `flutter_secure_storage` (`auth.access_token`, `auth.user`). Khi mở app, token JWT quá hạn thì xoá phiên.

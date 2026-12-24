@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import 'app_text.dart';
+import 'app_button.dart';
 
 class AppPopup {
   static void showRatingDialog({
@@ -86,52 +87,22 @@ class AppPopup {
                       Row(
                         children: [
                           Expanded(
-                            child: OutlinedButton(
-                              style: OutlinedButton.styleFrom(
-                                side: const BorderSide(
-                                  color: Color(0xFF00796B),
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                              ),
+                            child: AppButton.outlined(
+                              label: textNegativePressed,
                               onPressed: onNegativePressed,
-                              child: AppText(
-                                textNegativePressed,
-                                uppercase: true,
-                                style: TextStyle(
-                                  color: AppColors.primaryColor,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                              uppercase: true,
+                              fontSize: 12,
+                              height: 44,
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primaryColor,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                              ),
+                            child: AppButton(
+                              label: textPositivePressed,
                               onPressed: onPositivePressed,
-                              child: AppText(
-                                textPositivePressed,
-                                uppercase: true,
-                                style: TextStyle(
-                                  color: AppColors.whiteColor,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                              uppercase: true,
+                              fontSize: 12,
+                              height: 44,
                             ),
                           ),
                         ],

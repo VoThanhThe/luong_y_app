@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/custom_text_field.dart';
 import '../../shared/widgets/app_text.dart';
+import '../../shared/widgets/app_button.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -14,7 +15,7 @@ class ChangePasswordScreen extends StatefulWidget {
 
 class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  
+
   final _oldPasswordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
@@ -75,11 +76,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppText(l10n.changePasswordSubtitle,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: AppColors.grayColor,
-                  ),
+                AppText(
+                  l10n.changePasswordSubtitle,
+                  style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
                 const SizedBox(height: 24),
 
@@ -180,7 +179,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      AppText(l10n.newPasswordRequirements,
+                      AppText(
+                        l10n.newPasswordRequirements,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -189,10 +189,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      _buildRequirementRow(
-                        l10n.passwordRuleLength,
-                        _hasLength,
-                      ),
+                      _buildRequirementRow(l10n.passwordRuleLength, _hasLength),
                       _buildRequirementRow(
                         l10n.passwordRuleUppercase,
                         _hasUpperCase,
@@ -211,30 +208,14 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 const SizedBox(height: 30),
 
                 // Nút Cập nhật mật khẩu
-                SizedBox(
-                  height: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        // Xử lý gọi API đổi mật khẩu thành công tại đây
-                        Navigator.pop(context);
-                      }
-                    },
-                    child: AppText(l10n.updatePassword,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: 'Itim',
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
+                AppButton(
+                  label: l10n.updatePassword,
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      // Xử lý gọi API đổi mật khẩu thành công tại đây
+                      Navigator.pop(context);
+                    }
+                  },
                 ),
               ],
             ),

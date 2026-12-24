@@ -67,7 +67,10 @@ class HomeCustomAppBar extends StatelessWidget {
                           children: [
                             AppText(
                               l10n.goodMorning,
-                              style: TextStyle(color: Colors.white, fontSize: 16),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                              ),
                             ),
                             const AppText(
                               SampleData.userName,

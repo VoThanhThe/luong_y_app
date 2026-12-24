@@ -1,49 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_gradients.dart';
 import '../../core/constants/app_icons.dart';
 import '../../shared/widgets/f_core_image.dart';
-import '../appointment/appointment_screen.dart';
-import '../home/home_screen.dart';
-import '../notification/notification_screen.dart';
-import '../profile/profile_screen.dart';
-import '../utility/utilities_screen.dart';
 
-class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+class MainNavigation extends StatelessWidget {
+  const MainNavigation({super.key, required this.navigationShell});
 
-  @override
-  State<MainNavigation> createState() => _MainNavigationState();
-}
-
-class _MainNavigationState extends State<MainNavigation> {
-  // 1. Khai báo chỉ số tab đang chọn (Mặc định là 2: Trang chủ)
-  int _selectedIndex = 2;
-
-  // 2. Danh sách các màn hình tương ứng với từng tab trên thanh navigation
-  final List<Widget> _screens = [
-    const ProfileScreen(), // Tab 0: Hồ sơ
-    const NotificationScreen(), // Tab 1: Thông báo
-    const HomeScreen(), // Tab 2: Trang chủ
-    const AppointmentScreen(), // Tab 3: Lịch hẹn
-    const UtilitiesScreen(), // Tab 4: Tiện ích
-  ];
+  /// Giữ trạng thái từng tab; thứ tự tab khai báo ở app_router.dart.
+  final StatefulNavigationShell navigationShell;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      // IndexedStack giúp giữ nguyên trạng thái (State) của các màn hình khi chuyển tab
-      body: IndexedStack(index: _selectedIndex, children: _screens),
+      body: navigationShell,
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-        },
+        currentIndex: navigationShell.currentIndex,
+        onTap: navigationShell.goBranch,
         backgroundColor: AppColors.whiteColor,
 
         type: BottomNavigationBarType.fixed,

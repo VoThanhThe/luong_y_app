@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'app_loading.dart';
 
 class FCoreImage extends StatelessWidget {
   /// Đường dẫn ảnh: Có thể là URL (http/https), Asset Path, hoặc File Path nội bộ
@@ -136,11 +137,7 @@ class FCoreImage extends StatelessWidget {
           width: width,
           height: height,
           child: const Center(
-            child: SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
+            child: AppLoading(size: 20),
           ),
         );
   }
