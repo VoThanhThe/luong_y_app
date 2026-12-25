@@ -492,4 +492,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get faqAccountFee => '3. Lương Y 应用收费吗？';
+
+  @override
+  String get scanTitle => '扫码';
+
+  @override
+  String get scanHint => '将二维码或条形码放入框内扫描';
+
+  @override
+  String get scanSuccess => '扫描成功';
+
+  @override
+  String get scanNoCodeInImage => '图片中未找到二维码或条形码';
+
+  @override
+  String get scanImageCanceled => '已取消选择图片';
+
+  @override
+  String get scanImageFailed => '无法读取图片，请重试！';
+
+  @override
+  String get scanGallery => '相册';
+
+  @override
+  String get scanFlash => '闪光灯';
+
+  @override
+  String get scanSwitchCamera => '切换摄像头';
+
+  @override
+  String get scanCameraDenied => '扫码需要相机权限，请在设置中开启。';
+
+  @override
+  String get scanCameraError => '无法打开相机，请重试！';
+
+  @override
+  String get openSettings => '打开设置';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get zoomIn => '放大';
+
+  @override
+  String get zoomOut => '缩小';
+
+  @override
+  String get changeLanguageSuccess => '语言已切换';
 }

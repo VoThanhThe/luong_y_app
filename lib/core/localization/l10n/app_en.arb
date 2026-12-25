@@ -158,5 +158,21 @@
   "faqAccountTitle": "Account",
   "faqAccountForgotPassword": "1. What should I do if I forget my password?",
   "faqAccountRelatives": "2. Can I use one Lương Y account to view my relatives' records?",
-  "faqAccountFee": "3. Is the Lương Y app free of charge?"
+  "faqAccountFee": "3. Is the Lương Y app free of charge?",
+  "scanTitle": "Scan code",
+  "scanHint": "Place a QR code or barcode inside the frame",
+  "scanSuccess": "Scanned successfully",
+  "scanNoCodeInImage": "No code found in this photo",
+  "scanImageCanceled": "Photo selection canceled",
+  "scanImageFailed": "Could not read the photo. Please try again!",
+  "scanGallery": "Gallery",
+  "scanFlash": "Flash",
+  "scanSwitchCamera": "Switch camera",
+  "scanCameraDenied": "Camera access is needed to scan codes. Please enable it in Settings.",
+  "scanCameraError": "Could not open the camera. Please try again!",
+  "openSettings": "Open Settings",
+  "retry": "Try again",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "changeLanguageSuccess": "Language switched"
 }

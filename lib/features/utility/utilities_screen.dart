@@ -152,6 +152,10 @@ class UtilitiesScreen extends StatelessWidget {
                       ],
                       onConfirm: () {
                         context.read<LocaleCubit>().change(selectedLanguage);
+                        Toast.show.success(
+                          context,
+                          context.l10n.changeLanguageSuccess,
+                        );
                       },
                     );
                   },

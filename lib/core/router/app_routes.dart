@@ -17,6 +17,8 @@ class AppRoutes {
   static const appointments = '/appointments';
   static const utilities = '/utilities';
 
+  static const barcodeScan = '$home/scan';
+
   static const changePassword = '$utilities/change-password';
   static const faq = '$utilities/faq';
   static const appInfo = '$utilities/app-info';

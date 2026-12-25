@@ -11,16 +11,19 @@ import 'package:luong_y_app/features/auth/providers/auth_provider.dart';
 import 'package:luong_y_app/features/auth/presentation/pages/register_screen.dart';
 import 'package:luong_y_app/features/auth/presentation/pages/reset_password_screen.dart';
 import 'package:luong_y_app/features/auth/presentation/pages/verify_otp_screen.dart';
+import 'package:luong_y_app/features/home/presentation/pages/barcode_scan_screen.dart';
 import 'package:luong_y_app/features/home/presentation/pages/home_screen.dart';
 import 'package:luong_y_app/features/onboarding/onboarding_screen.dart';
 import 'package:luong_y_app/features/utility/app_info_screen.dart';
 import 'package:luong_y_app/features/utility/f_a_q_screen.dart';
 import 'package:luong_y_app/features/utility/utilities_screen.dart';
 import 'package:luong_y_app/main.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 
+import '../helpers/fake_scanner.dart';
 import '../helpers/test_helpers.dart';
 
 void main() {
@@ -394,6 +397,26 @@ void main() {
         expect(find.byType(screen), findsNothing);
         expect(find.byType(UtilitiesScreen), findsOneWidget);
       }
+    });
+
+    testWidgets('mở màn quét mã từ Trang chủ rồi quay lại', (tester) async {
+      MobileScannerPlatform.instance = FakeScanner();
+      await openLoggedIn(tester);
+      // Thanh trên có nút quét chỉ hiện sau khi cuộn xuống.
+      await tester.drag(
+        find.byType(SingleChildScrollView).first,
+        const Offset(0, -400),
+      );
+      await settle(tester);
+      await tester.tap(find.byIcon(Icons.qr_code_scanner));
+      await settle(tester);
+      expect(find.byType(BarcodeScanScreen), findsOneWidget);
+      expect(find.byType(BottomNavigationBar), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await settle(tester);
+      expect(find.byType(BarcodeScanScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
 
     testWidgets('đổi mật khẩu xong thì báo thành công và về Tiện ích', (

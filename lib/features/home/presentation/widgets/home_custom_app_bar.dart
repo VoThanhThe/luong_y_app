@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/sample_data.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/constants/app_gradients.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../shared/widgets/app_text.dart';
 
 class HomeCustomAppBar extends StatelessWidget {
@@ -92,7 +94,8 @@ class HomeCustomAppBar extends StatelessWidget {
                       color: Colors.white,
                       size: 28,
                     ),
-                    onPressed: () {},
+                    tooltip: l10n.scanTitle,
+                    onPressed: () => context.push(AppRoutes.barcodeScan),
                   ),
                 ],
               ),

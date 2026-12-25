@@ -9,6 +9,7 @@ import '../../features/auth/providers/auth_provider.dart';
 import '../../features/auth/presentation/pages/register_screen.dart';
 import '../../features/auth/presentation/pages/reset_password_screen.dart';
 import '../../features/auth/presentation/pages/verify_otp_screen.dart';
+import '../../features/home/presentation/pages/barcode_scan_screen.dart';
 import '../../features/home/presentation/pages/home_screen.dart';
 import '../../features/navigation/main_navigation.dart';
 import '../../features/notification/notification_screen.dart';
@@ -130,7 +131,9 @@ GoRouter createAppRouter({
         branches: [
           tab(AppRoutes.profile, const ProfileScreen()),
           tab(AppRoutes.notifications, const NotificationScreen()),
-          tab(AppRoutes.home, const HomeScreen()),
+          tab(AppRoutes.home, const HomeScreen(), [
+            fullScreen('scan', const BarcodeScanScreen()),
+          ]),
           tab(AppRoutes.appointments, const AppointmentScreen()),
           tab(AppRoutes.utilities, const UtilitiesScreen(), [
             fullScreen('change-password', const ChangePasswordScreen()),

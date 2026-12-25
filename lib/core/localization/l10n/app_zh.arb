@@ -158,5 +158,21 @@
   "faqAccountTitle": "账户",
   "faqAccountForgotPassword": "1. 忘记密码该怎么办？",
   "faqAccountRelatives": "2. 我可以用同一个 Lương Y 账户查看亲属的档案吗？",
-  "faqAccountFee": "3. Lương Y 应用收费吗？"
+  "faqAccountFee": "3. Lương Y 应用收费吗？",
+  "scanTitle": "扫码",
+  "scanHint": "将二维码或条形码放入框内扫描",
+  "scanSuccess": "扫描成功",
+  "scanNoCodeInImage": "图片中未找到二维码或条形码",
+  "scanImageCanceled": "已取消选择图片",
+  "scanImageFailed": "无法读取图片，请重试！",
+  "scanGallery": "相册",
+  "scanFlash": "闪光灯",
+  "scanSwitchCamera": "切换摄像头",
+  "scanCameraDenied": "扫码需要相机权限，请在设置中开启。",
+  "scanCameraError": "无法打开相机，请重试！",
+  "openSettings": "打开设置",
+  "retry": "重试",
+  "zoomIn": "放大",
+  "zoomOut": "缩小",
+  "changeLanguageSuccess": "语言已切换"
 }

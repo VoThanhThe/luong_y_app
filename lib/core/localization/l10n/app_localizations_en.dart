@@ -515,4 +515,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqAccountFee => '3. Is the Lương Y app free of charge?';
+
+  @override
+  String get scanTitle => 'Scan code';
+
+  @override
+  String get scanHint => 'Place a QR code or barcode inside the frame';
+
+  @override
+  String get scanSuccess => 'Scanned successfully';
+
+  @override
+  String get scanNoCodeInImage => 'No code found in this photo';
+
+  @override
+  String get scanImageCanceled => 'Photo selection canceled';
+
+  @override
+  String get scanImageFailed => 'Could not read the photo. Please try again!';
+
+  @override
+  String get scanGallery => 'Gallery';
+
+  @override
+  String get scanFlash => 'Flash';
+
+  @override
+  String get scanSwitchCamera => 'Switch camera';
+
+  @override
+  String get scanCameraDenied =>
+      'Camera access is needed to scan codes. Please enable it in Settings.';
+
+  @override
+  String get scanCameraError => 'Could not open the camera. Please try again!';
+
+  @override
+  String get openSettings => 'Open Settings';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get changeLanguageSuccess => 'Language switched';
 }

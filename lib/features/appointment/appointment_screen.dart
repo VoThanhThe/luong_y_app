@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/app_colors.dart';
 import '../../core/localization/l10n_extension.dart';
 import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/app_text.dart';
@@ -17,6 +18,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
     final l10n = context.l10n;
     return AppScaffold(
       title: l10n.appointments,
+      backgroundColor: AppColors.whiteColor,
       action: IconButton(
         icon: const Icon(Icons.add_circle, color: Colors.white, size: 36),
         onPressed: () {

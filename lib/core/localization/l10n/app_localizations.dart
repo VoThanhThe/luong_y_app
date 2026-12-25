@@ -1053,6 +1053,102 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'3. Ứng dụng Lương Y có thu phí không?'**
   String get faqAccountFee;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét mã'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa mã QR hoặc mã vạch vào khung để quét'**
+  String get scanHint;
+
+  /// No description provided for @scanSuccess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét thành công'**
+  String get scanSuccess;
+
+  /// No description provided for @scanNoCodeInImage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy mã trong ảnh này'**
+  String get scanNoCodeInImage;
+
+  /// No description provided for @scanImageCanceled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã huỷ chọn ảnh'**
+  String get scanImageCanceled;
+
+  /// No description provided for @scanImageFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được ảnh. Vui lòng thử lại!'**
+  String get scanImageFailed;
+
+  /// No description provided for @scanGallery.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư viện'**
+  String get scanGallery;
+
+  /// No description provided for @scanFlash.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đèn flash'**
+  String get scanFlash;
+
+  /// No description provided for @scanSwitchCamera.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi camera'**
+  String get scanSwitchCamera;
+
+  /// No description provided for @scanCameraDenied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ứng dụng cần quyền camera để quét mã. Vui lòng bật trong Cài đặt.'**
+  String get scanCameraDenied;
+
+  /// No description provided for @scanCameraError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được camera. Vui lòng thử lại!'**
+  String get scanCameraError;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Cài đặt'**
+  String get openSettings;
+
+  /// No description provided for @retry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get retry;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phóng to'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu nhỏ'**
+  String get zoomOut;
+
+  /// No description provided for @changeLanguageSuccess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển sang ngôn ngữ mới'**
+  String get changeLanguageSuccess;
 }
 
 class _AppLocalizationsDelegate

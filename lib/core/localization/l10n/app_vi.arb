@@ -186,5 +186,21 @@
   "faqAccountTitle": "Tài khoản",
   "faqAccountForgotPassword": "1. Tôi quên mật khẩu thì phải làm sao?",
   "faqAccountRelatives": "2. Tôi có thể dùng cùng một tài khoản Lương Y để xem hồ sơ của người thân không?",
-  "faqAccountFee": "3. Ứng dụng Lương Y có thu phí không?"
+  "faqAccountFee": "3. Ứng dụng Lương Y có thu phí không?",
+  "scanTitle": "Quét mã",
+  "scanHint": "Đưa mã QR hoặc mã vạch vào khung để quét",
+  "scanSuccess": "Quét thành công",
+  "scanNoCodeInImage": "Không tìm thấy mã trong ảnh này",
+  "scanImageCanceled": "Đã huỷ chọn ảnh",
+  "scanImageFailed": "Không đọc được ảnh. Vui lòng thử lại!",
+  "scanGallery": "Thư viện",
+  "scanFlash": "Đèn flash",
+  "scanSwitchCamera": "Đổi camera",
+  "scanCameraDenied": "Ứng dụng cần quyền camera để quét mã. Vui lòng bật trong Cài đặt.",
+  "scanCameraError": "Không mở được camera. Vui lòng thử lại!",
+  "openSettings": "Mở Cài đặt",
+  "retry": "Thử lại",
+  "zoomIn": "Phóng to",
+  "zoomOut": "Thu nhỏ",
+  "changeLanguageSuccess": "Đã chuyển sang ngôn ngữ mới"
 }

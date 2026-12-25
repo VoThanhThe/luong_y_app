@@ -58,6 +58,8 @@ dependencies:
   pin_code_fields: ^10.1.2
   material_ui: ^1.14.0
   get_it: ^9.3.0
+  mobile_scanner: ^7.5.1
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:

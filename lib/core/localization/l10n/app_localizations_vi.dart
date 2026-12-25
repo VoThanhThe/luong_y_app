@@ -518,4 +518,53 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get faqAccountFee => '3. Ứng dụng Lương Y có thu phí không?';
+
+  @override
+  String get scanTitle => 'Quét mã';
+
+  @override
+  String get scanHint => 'Đưa mã QR hoặc mã vạch vào khung để quét';
+
+  @override
+  String get scanSuccess => 'Quét thành công';
+
+  @override
+  String get scanNoCodeInImage => 'Không tìm thấy mã trong ảnh này';
+
+  @override
+  String get scanImageCanceled => 'Đã huỷ chọn ảnh';
+
+  @override
+  String get scanImageFailed => 'Không đọc được ảnh. Vui lòng thử lại!';
+
+  @override
+  String get scanGallery => 'Thư viện';
+
+  @override
+  String get scanFlash => 'Đèn flash';
+
+  @override
+  String get scanSwitchCamera => 'Đổi camera';
+
+  @override
+  String get scanCameraDenied =>
+      'Ứng dụng cần quyền camera để quét mã. Vui lòng bật trong Cài đặt.';
+
+  @override
+  String get scanCameraError => 'Không mở được camera. Vui lòng thử lại!';
+
+  @override
+  String get openSettings => 'Mở Cài đặt';
+
+  @override
+  String get retry => 'Thử lại';
+
+  @override
+  String get zoomIn => 'Phóng to';
+
+  @override
+  String get zoomOut => 'Thu nhỏ';
+
+  @override
+  String get changeLanguageSuccess => 'Đã chuyển sang ngôn ngữ mới';
 }

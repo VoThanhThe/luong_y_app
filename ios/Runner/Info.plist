@@ -66,6 +66,10 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
+		<key>NSCameraUsageDescription</key>
+		<string>Lương Y cần dùng camera để quét mã QR và mã vạch.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Lương Y cần truy cập thư viện ảnh để đọc mã QR và mã vạch trong ảnh.</string>
 		<!-- url_launcher -->
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
