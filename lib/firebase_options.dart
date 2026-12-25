@@ -21,15 +21,9 @@ class DefaultFirebaseOptions {
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for android - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
@@ -58,11 +52,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyCvNLER7TgiaLJ5uAaR9bpFq2ZrdhAm7iE',
-    appId: '1:1000032214975:ios:99b7273bb497cb843dcb0a',
+    appId: '1:1000032214975:ios:adb2f03e078db4953dcb0a',
     messagingSenderId: '1000032214975',
     projectId: 'luong-y-app',
     storageBucket: 'luong-y-app.firebasestorage.app',
-    iosBundleId: 'com.example.luongYApp',
+    iosBundleId: 'vn.luongy.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
@@ -73,5 +67,21 @@ class DefaultFirebaseOptions {
     authDomain: 'luong-y-app.firebaseapp.com',
     storageBucket: 'luong-y-app.firebasestorage.app',
     measurementId: 'G-WNL86W4G8R',
+  );
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyCvNLER7TgiaLJ5uAaR9bpFq2ZrdhAm7iE',
+    appId: '1:1000032214975:ios:adb2f03e078db4953dcb0a',
+    messagingSenderId: '1000032214975',
+    projectId: 'luong-y-app',
+    storageBucket: 'luong-y-app.firebasestorage.app',
+    iosBundleId: 'vn.luongy.app',
+  );
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyC9wxwss7rTXTDCKdYrCOzr8vifoeKmgBM',
+    appId: '1:1000032214975:android:f18c6b497f9a82153dcb0a',
+    messagingSenderId: '1000032214975',
+    projectId: 'luong-y-app',
+    storageBucket: 'luong-y-app.firebasestorage.app',
   );
 }

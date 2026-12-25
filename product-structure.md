@@ -37,7 +37,7 @@
 | State management | `provider`, `flutter_bloc` (`LocaleCubit`) | `flutter_bloc` + `equatable` |
 | Đa ngôn ngữ | `flutter_localizations` + `intl` (`gen-l10n`) | Giữ nguyên |
 | Điều hướng | `go_router` | Giữ nguyên |
-| Dependency injection | Khởi tạo tay | `get_it` |
+| Dependency injection | `get_it` | Giữ nguyên |
 | REST client | `http` | `dio` |
 | Xử lý lỗi | `throw` | `dartz` (`Either`) |
 | Lưu phiên đăng nhập | `flutter_secure_storage` | Giữ nguyên |
@@ -320,7 +320,7 @@ Mỗi giai đoạn là một thay đổi riêng, app vẫn chạy được và t
 |---|---|---|---|
 | 1 ✅ | l10n + `LocaleCubit` | Tạo `.arb`, thay `.tr` và chuỗi viết cứng, viết lại `AppText`, bỏ `core/lang/`, gỡ `get`, thêm unit test | Không còn GetX; đổi được cả 3 ngôn ngữ |
 | 2 ✅ | Điều hướng | `go_router`, bỏ `AuthGate` và `MaterialPageRoute` | Mọi màn đi qua router |
-| 3 | Nền tảng auth | `get_it`, `dio`, `Failure`, `Either`, tách model khỏi entity | Gỡ được `http` |
+| 3 | Nền tảng auth | `get_it` (đã xong), `dio`, `Failure`, `Either`, tách model khỏi entity | Gỡ được `http` |
 | 4 | Cubit | Thay 3 provider bằng cubit, nối nút Đăng xuất | Gỡ được `provider` |
 | 5 | Dọn dẹp | Xếp file vào `presentation/`, chuyển theme, gỡ package thừa, cập nhật `README.md` | Analyze sạch, test qua |
 

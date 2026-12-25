@@ -8,13 +8,13 @@ import 'package:provider/provider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/constants/app_colors.dart';
+import 'core/di/injector.dart';
 import 'core/localization/l10n_extension.dart';
 import 'core/router/app_router.dart';
 import 'core/storage/app_preferences.dart';
 import 'features/auth/data/datasources/auth_local_data_source.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
-import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/providers/auth_provider.dart';
 import 'features/home/providers/home_provider.dart';
 import 'features/profile/providers/profile_provider.dart';
@@ -24,34 +24,26 @@ void main() async {
   Logger.level = kReleaseMode ? Level.off : Level.debug;
   final binding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: binding);
-  final preferences = AppPreferences(await SharedPreferences.getInstance());
-  final authRepository = AuthRepositoryImpl(
-    AuthRemoteDataSource(http.Client()),
-    AuthLocalDataSource(const FlutterSecureStorage()),
+  configureDependencies(
+    preferences: AppPreferences(await SharedPreferences.getInstance()),
+    authRepository: AuthRepositoryImpl(
+      AuthRemoteDataSource(http.Client()),
+      AuthLocalDataSource(const FlutterSecureStorage()),
+    ),
   );
-  runApp(MyApp(preferences: preferences, authRepository: authRepository));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({
-    super.key,
-    required this.preferences,
-    required this.authRepository,
-  });
-
-  final AppPreferences preferences;
-  final AuthRepository authRepository;
+  const MyApp({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();
 }
 
 class _MyAppState extends State<MyApp> {
-  late final _auth = AuthProvider(widget.authRepository);
-  late final _router = createAppRouter(
-    auth: _auth,
-    preferences: widget.preferences,
-  );
+  final _auth = sl<AuthProvider>();
+  late final _router = createAppRouter(auth: _auth, preferences: sl());
 
   @override
   void initState() {
@@ -74,7 +66,7 @@ class _MyAppState extends State<MyApp> {
       ChangeNotifierProvider(create: (_) => HomeProvider()),
       ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ChangeNotifierProvider.value(value: _auth),
-      BlocProvider(create: (_) => LocaleCubit(widget.preferences)),
+      BlocProvider(create: (_) => sl<LocaleCubit>()),
     ],
     child: BlocBuilder<LocaleCubit, Locale>(
       builder: (context, locale) => MaterialApp.router(

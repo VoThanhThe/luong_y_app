@@ -8,6 +8,8 @@ App Flutter `luong_y_app`, tên hiển thị **Lương Y**: ứng dụng chăm s
 
 Kiến trúc **Clean Architecture + feature-first**, state bằng **Cubit/Bloc**, đa ngôn ngữ bằng **l10n (`gen-l10n`)**. Chi tiết ở [`product-structure.md`](product-structure.md), đọc file đó trước khi thêm feature mới.
 
+ID ứng dụng: `vn.luongy.app` (mọi nền tảng).
+
 Brand color: `AppColors.primaryColor` (`#16A6AF`). Font: `NotoSans`.
 
 ## Trạng thái chuyển đổi
@@ -19,7 +21,7 @@ Repo **đang chuyển** từ Provider sang kiến trúc trên. Các mục ghi "�
 | Đa ngôn ngữ | `gen-l10n`, file `.arb`, `LocaleCubit` | `gen-l10n`, file `.arb` | ☑ |
 | Gỡ GetX | Đã gỡ khỏi code và `pubspec.yaml` | Không dùng GetX | ☑ |
 | State | `provider` + `ChangeNotifier` (trừ `LocaleCubit`) | `flutter_bloc` (Cubit) | ☐ |
-| DI | Khởi tạo tay trong `main.dart` | `get_it` | ☐ |
+| DI | `get_it` (`core/di/injector.dart`) | `get_it` | ☑ |
 | Điều hướng | `go_router` (`core/router/`) | `go_router` | ☑ |
 | HTTP | `http`, URL viết cứng trong datasource | `dio` + `AppConfig` | ☐ |
 | Xử lý lỗi | `throw AuthException` lên tận UI | `Either<Failure, T>` (dartz) | ☐ |

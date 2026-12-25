@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1000032214975:android:2a087d838a1715453dcb0a",
+        "mobilesdk_app_id": "1:1000032214975:android:f18c6b497f9a82153dcb0a",
         "android_client_info": {
-          "package_name": "com.example.luong_y_app"
+          "package_name": "vn.luongy.app"
         }
       },
       "oauth_client": [],

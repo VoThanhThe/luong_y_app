@@ -61,9 +61,8 @@ void main() {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      MyApp(preferences: preferences, authRepository: repository),
-    );
+    await setUpDependencies(preferences: preferences, repository: repository);
+    await tester.pumpWidget(const MyApp());
     await settle(tester);
   }
 

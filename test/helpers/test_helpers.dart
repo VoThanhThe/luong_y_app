@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:luong_y_app/core/di/injector.dart';
 import 'package:luong_y_app/core/localization/l10n_extension.dart';
 import 'package:luong_y_app/core/storage/app_preferences.dart';
 import 'package:luong_y_app/features/auth/domain/entities/auth_session.dart';
@@ -35,6 +36,15 @@ Future<AppPreferences> createPreferences([
 ]) async {
   SharedPreferences.setMockInitialValues(values);
   return AppPreferences(await SharedPreferences.getInstance());
+}
+
+/// Đăng ký lại toàn bộ DI với bản giả.
+Future<void> setUpDependencies({
+  required AppPreferences preferences,
+  required AuthRepository repository,
+}) async {
+  await sl.reset();
+  configureDependencies(preferences: preferences, authRepository: repository);
 }
 
 Widget localizedApp(Widget child, {Locale locale = const Locale('vi')}) =>
