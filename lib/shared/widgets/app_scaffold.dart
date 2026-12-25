@@ -31,7 +31,7 @@ class _AppScaffoldState extends State<AppScaffold> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: widget.backgroundColor ?? AppColors.grayLightColor,
+      backgroundColor: widget.backgroundColor ?? AppColors.whiteColor,
       body: Column(
         children: [
           Container(

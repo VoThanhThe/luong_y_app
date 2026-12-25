@@ -109,6 +109,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createAccount => '创建新账户';
 
   @override
+  String get registerSuccess => '账户注册成功！';
+
+  @override
   String get registerSubtitle => '注册账户后，您可以使用 Hoàn Mỹ 医院的全部功能\n您的个人信息将受到保护';
 
   @override

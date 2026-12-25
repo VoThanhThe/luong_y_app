@@ -1,33 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/localization/l10n_extension.dart';
-import '../../core/router/app_routes.dart';
-import '../../core/constants/app_colors.dart';
-import '../../shared/widgets/app_scaffold.dart';
-import '../../shared/widgets/custom_text_field.dart';
-import '../../shared/widgets/app_text.dart';
-import '../../shared/widgets/app_button.dart';
-import '../../shared/widgets/toast.dart';
+import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/constants/app_colors.dart';
+import '../../../../shared/widgets/app_scaffold.dart';
+import '../../../../shared/widgets/custom_text_field.dart';
+import '../../../../shared/widgets/app_text.dart';
+import '../../../../shared/widgets/app_button.dart';
+import '../../../../shared/widgets/toast.dart';
 
-class ResetPasswordScreen extends StatefulWidget {
-  const ResetPasswordScreen({super.key});
+class ChangePasswordScreen extends StatefulWidget {
+  const ChangePasswordScreen({super.key});
 
   @override
-  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+  State<ChangePasswordScreen> createState() => _ChangePasswordScreenState();
 }
 
-class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
+class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _passwordController = TextEditingController();
+
+  final _oldPasswordController = TextEditingController();
+  final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
-  final _passwordFocusNode = FocusNode();
+  final _oldPasswordFocusNode = FocusNode();
+  final _newPasswordFocusNode = FocusNode();
   final _confirmPasswordFocusNode = FocusNode();
 
-  bool _obscurePassword = true;
+  bool _obscureOldPassword = true;
+  bool _obscureNewPassword = true;
   bool _obscureConfirmPassword = true;
 
-  // Trạng thái kiểm tra tiêu chí bảo mật mật khẩu
+  // Trạng thái kiểm tra tiêu chí bảo mật mật khẩu mới
   bool _hasLength = false;
   bool _hasUpperCase = false;
   bool _hasLowerCase = false;
@@ -44,15 +47,18 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
   @override
   void dispose() {
-    _passwordController.dispose();
+    _oldPasswordController.dispose();
+    _newPasswordController.dispose();
     _confirmPasswordController.dispose();
-    _passwordFocusNode.dispose();
+    _oldPasswordFocusNode.dispose();
+    _newPasswordFocusNode.dispose();
     _confirmPasswordFocusNode.dispose();
     super.dispose();
   }
 
   void _unFocusAll() {
-    _passwordFocusNode.unfocus();
+    _oldPasswordFocusNode.unfocus();
+    _newPasswordFocusNode.unfocus();
     _confirmPasswordFocusNode.unfocus();
   }
 
@@ -62,9 +68,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return GestureDetector(
       onTap: _unFocusAll,
       child: AppScaffold(
-        title: l10n.resetPassword,
+        title: l10n.changePassword,
         isShowBackButton: true,
-        backgroundColor: AppColors.whiteColor,
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
           child: Form(
@@ -73,23 +78,44 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AppText(
-                  l10n.resetPasswordSubtitle,
-                  textAlign: TextAlign.center,
+                  l10n.changePasswordSubtitle,
                   style: TextStyle(fontSize: 14, color: AppColors.grayColor),
                 ),
                 const SizedBox(height: 24),
 
-                // Ô nhập Mật khẩu mới
+                // 1. Mật khẩu hiện tại
                 CustomTextField(
-                  label: l10n.newPassword,
-                  hintText: l10n.passwordCreateHint,
-                  controller: _passwordController,
-                  focusNode: _passwordFocusNode,
-                  obscureText: _obscurePassword,
+                  label: l10n.currentPassword,
+                  hintText: l10n.currentPasswordHint,
+                  controller: _oldPasswordController,
+                  focusNode: _oldPasswordFocusNode,
+                  obscureText: _obscureOldPassword,
                   isPassword: true,
                   onTogglePassword: () {
                     setState(() {
-                      _obscurePassword = !_obscurePassword;
+                      _obscureOldPassword = !_obscureOldPassword;
+                    });
+                  },
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return l10n.currentPasswordRequired;
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 16),
+
+                // 2. Mật khẩu mới
+                CustomTextField(
+                  label: l10n.newPassword,
+                  hintText: l10n.newPasswordHint,
+                  controller: _newPasswordController,
+                  focusNode: _newPasswordFocusNode,
+                  obscureText: _obscureNewPassword,
+                  isPassword: true,
+                  onTogglePassword: () {
+                    setState(() {
+                      _obscureNewPassword = !_obscureNewPassword;
                     });
                   },
                   onChanged: _validatePasswordCriteria,
@@ -101,16 +127,19 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         !_hasUpperCase ||
                         !_hasLowerCase ||
                         !_hasSpecialChar) {
-                      return l10n.passwordTooWeak;
+                      return l10n.newPasswordTooWeak;
+                    }
+                    if (value == _oldPasswordController.text) {
+                      return l10n.newPasswordSameAsCurrent;
                     }
                     return null;
                   },
                 ),
                 const SizedBox(height: 16),
 
-                // Ô nhập Xác nhận mật khẩu mới
+                // 3. Xác nhận mật khẩu mới
                 CustomTextField(
-                  label: l10n.confirmPassword,
+                  label: l10n.confirmNewPassword,
                   hintText: l10n.confirmNewPasswordHint,
                   controller: _confirmPasswordController,
                   focusNode: _confirmPasswordFocusNode,
@@ -123,26 +152,41 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return l10n.confirmPasswordRequired;
+                      return l10n.confirmNewPasswordRequired;
                     }
-                    if (value.trim() != _passwordController.text.trim()) {
-                      return l10n.confirmPasswordMismatch;
+                    if (value.trim() != _newPasswordController.text.trim()) {
+                      return l10n.confirmNewPasswordMismatch;
                     }
                     return null;
                   },
+                  onSubmit:
+                      _oldPasswordController.text.trim().isEmpty ||
+                          _newPasswordController.text.trim().isEmpty ||
+                          _confirmPasswordController.text.trim().isEmpty
+                      ? null
+                      : (value) {
+                          if (_formKey.currentState!.validate()) {
+                            Toast.show.success(
+                              context,
+                              l10n.changePasswordSuccess,
+                            );
+                            context.pop();
+                          }
+                        },
                 ),
                 const SizedBox(height: 12),
 
-                // Khối hiển thị thời gian thực các tiêu chí bảo mật mật khẩu
+                // Khối hiển thị tiêu chí bảo mật mật khẩu mới thời gian thực
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AppText(
-                      l10n.passwordRequirements,
+                      l10n.newPasswordRequirements,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Colors.black54,
+                        fontFamily: 'Itim',
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -163,14 +207,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
                 const SizedBox(height: 30),
 
-                // Nút Hoàn tất
+                // Nút Cập nhật mật khẩu
                 AppButton(
-                  label: l10n.done,
+                  label: l10n.updatePassword,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
-                      // Thông báo thành công và quay về màn hình Login
+                      // TODO: gọi API đổi mật khẩu, chỉ báo và đóng khi thành công.
                       Toast.show.success(context, l10n.changePasswordSuccess);
-                      context.go(AppRoutes.login);
+                      context.pop();
                     }
                   },
                 ),
@@ -197,7 +241,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             text,
             style: TextStyle(
               fontSize: 12,
-
+              fontFamily: 'Itim',
               color: isMet ? AppColors.primaryColor : Colors.grey.shade600,
               fontWeight: isMet ? FontWeight.w500 : FontWeight.normal,
             ),

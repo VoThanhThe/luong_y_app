@@ -109,6 +109,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createAccount => 'Create a new account';
 
   @override
+  String get registerSuccess => 'Account created successfully!';
+
+  @override
   String get registerSubtitle =>
       'Creating an account gives you access to all Hoan My hospital features\nYour personal information is kept confidential';
 

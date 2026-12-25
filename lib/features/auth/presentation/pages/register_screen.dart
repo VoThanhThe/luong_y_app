@@ -1,11 +1,14 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import '../../core/localization/l10n_extension.dart';
-import '../../core/constants/app_colors.dart';
-import '../../shared/widgets/app_scaffold.dart';
-import '../../shared/widgets/custom_text_field.dart';
-import '../../shared/widgets/app_text.dart';
-import '../../shared/widgets/app_button.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/router/app_routes.dart';
+import '../../../../shared/widgets/app_scaffold.dart';
+import '../../../../shared/widgets/custom_text_field.dart';
+import '../../../../shared/widgets/app_text.dart';
+import '../../../../shared/widgets/app_button.dart';
+import 'verify_otp_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -67,7 +70,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
       child: AppScaffold(
         title: l10n.createAccount,
         isShowBackButton: true,
-        backgroundColor: AppColors.grayLightColor,
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
           child: Form(
@@ -156,63 +158,66 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     }
                     return null;
                   },
+                  onSubmit:
+                      _phoneController.text.trim().isEmpty ||
+                          _passwordController.text.trim().isEmpty ||
+                          _confirmPasswordController.text.trim().isEmpty
+                      ? null
+                      : (value) {
+                          if (_formKey.currentState!.validate()) {
+                            // Xử lý logic đăng ký tài khoản thành công
+                            context.push(
+                              AppRoutes.verifyOtp,
+                              extra: VerifyOtpArgs(
+                                phoneNumber: _phoneController.text.trim(),
+                                purpose: OtpPurpose.register,
+                              ),
+                            );
+                          }
+                        },
                 ),
                 const SizedBox(height: 12),
 
                 // Khối hiển thị thời gian thực các tiêu chí bảo mật mật khẩu
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.whiteColor,
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withValues(alpha: 0.2),
-                        spreadRadius: 1,
-                        blurRadius: 5,
-                        offset: const Offset(0, 3),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppText(
+                      l10n.passwordRequirements,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black54,
+                        fontFamily: 'Itim',
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppText(
-                        l10n.passwordRequirements,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black54,
-                          fontFamily: 'Itim',
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      _buildRequirementRow(l10n.passwordRuleLength, _hasLength),
-                      _buildRequirementRow(
-                        l10n.passwordRuleUppercase,
-                        _hasUpperCase,
-                      ),
-                      _buildRequirementRow(
-                        l10n.passwordRuleLowercase,
-                        _hasLowerCase,
-                      ),
-                      _buildRequirementRow(
-                        l10n.passwordRuleSpecial,
-                        _hasSpecialChar,
-                      ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 6),
+                    _buildRequirementRow(l10n.passwordRuleLength, _hasLength),
+                    _buildRequirementRow(
+                      l10n.passwordRuleUppercase,
+                      _hasUpperCase,
+                    ),
+                    _buildRequirementRow(
+                      l10n.passwordRuleLowercase,
+                      _hasLowerCase,
+                    ),
+                    _buildRequirementRow(
+                      l10n.passwordRuleSpecial,
+                      _hasSpecialChar,
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 24),
                 RichText(
                   textAlign: TextAlign.center,
                   text: TextSpan(
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                      color: AppColors.blackColor,
+                    ),
                     children: [
-                      TextSpan(
-                        text: l10n.termsPrefix,
-                        style: TextStyle(color: AppColors.grayColor),
-                      ),
+                      TextSpan(text: l10n.termsPrefix),
                       TextSpan(
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
@@ -220,14 +225,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           },
                         text: l10n.termsAndConditions,
                         style: TextStyle(
-                          color: AppColors.blackColor,
-                          decoration: TextDecoration.underline,
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                      TextSpan(
-                        text: l10n.termsConjunction,
-                        style: TextStyle(color: AppColors.grayColor),
-                      ),
+                      TextSpan(text: l10n.termsConjunction),
                       TextSpan(
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
@@ -235,8 +237,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           },
                         text: l10n.privacyPolicy,
                         style: TextStyle(
-                          color: AppColors.blackColor,
-                          decoration: TextDecoration.underline,
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
@@ -255,6 +257,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       : () {
                           if (_formKey.currentState!.validate()) {
                             // Xử lý logic đăng ký tài khoản thành công
+                            context.push(
+                              AppRoutes.verifyOtp,
+                              extra: VerifyOtpArgs(
+                                phoneNumber: _phoneController.text.trim(),
+                                purpose: OtpPurpose.register,
+                              ),
+                            );
                           }
                         },
                 ),

@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:luong_y_app/shared/widgets/custom_text_field.dart';
-import 'data/datasources/auth_remote_data_source.dart';
-import '../../core/localization/l10n_extension.dart';
-import '../../core/router/app_routes.dart';
-import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_images.dart';
-import '../../shared/widgets/app_scaffold.dart';
-import '../../shared/widgets/f_core_image.dart';
-import '../../shared/widgets/app_text.dart';
-import 'providers/auth_provider.dart';
-import '../../shared/widgets/app_button.dart';
-import '../../shared/widgets/toast.dart';
+import '../../data/datasources/auth_remote_data_source.dart';
+import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/router/app_routes.dart';
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_images.dart';
+import '../../../../shared/widgets/app_scaffold.dart';
+import '../../../../shared/widgets/f_core_image.dart';
+import '../../../../shared/widgets/app_text.dart';
+import '../../providers/auth_provider.dart';
+import '../../../../shared/widgets/app_button.dart';
+import '../../../../shared/widgets/toast.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -62,7 +62,6 @@ class _LoginScreenState extends State<LoginScreen> {
       onTap: () => _onFocusAll(),
       child: AppScaffold(
         title: l10n.signIn,
-        backgroundColor: AppColors.grayLightColor,
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
           child: Form(
@@ -74,16 +73,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 10),
                 AppText(
                   l10n.welcomeBack,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.grayDarkColor,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 AppText(
                   l10n.signInSubtitle,
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.grayDarkColor,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -110,27 +108,45 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 16),
 
                 // Ô nhập Mật khẩu
-                CustomTextField(
-                  label: l10n.password,
-                  hintText: l10n.passwordHint,
-                  controller: _passwordController,
-                  focusNode: _passwordFocusNode,
-                  obscureText: _obscurePassword,
-                  isPassword: true,
-                  onTogglePassword: () {
-                    setState(() {
-                      _obscurePassword = !_obscurePassword;
-                    });
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return l10n.passwordRequired;
-                    }
-                    return null;
-                  },
-                  onChanged: (t) {
-                    setState(() => {});
-                  },
+                Consumer<AuthProvider>(
+                  builder: (context, auth, _) => CustomTextField(
+                    label: l10n.password,
+                    hintText: l10n.passwordHint,
+                    controller: _passwordController,
+                    focusNode: _passwordFocusNode,
+                    obscureText: _obscurePassword,
+                    isPassword: true,
+                    onTogglePassword: () {
+                      setState(() {
+                        _obscurePassword = !_obscurePassword;
+                      });
+                    },
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return l10n.passwordRequired;
+                      }
+                      return null;
+                    },
+                    onChanged: (t) {
+                      setState(() => {});
+                    },
+                    onSubmit:
+                        _phoneController.text.trim().isEmpty ||
+                            _passwordController.text.trim().isEmpty
+                        ? null
+                        : (value) async {
+                            if (!_formKey.currentState!.validate()) return;
+                            final success = await auth.onLogin(
+                              username: _phoneController.text,
+                              password: _passwordController.text,
+                            );
+                            if (!context.mounted || success) return;
+                            Toast.show.error(
+                              context,
+                              _errorText(l10n, auth.error),
+                            );
+                          },
+                  ),
                 ),
                 const SizedBox(height: 30),
 

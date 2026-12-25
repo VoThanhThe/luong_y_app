@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/appointment/appointment_screen.dart';
-import '../../features/auth/change_password_screen.dart';
-import '../../features/auth/forgot_password_screen.dart';
-import '../../features/auth/login_screen.dart';
+import '../../features/auth/presentation/pages/change_password_screen.dart';
+import '../../features/auth/presentation/pages/forgot_password_screen.dart';
+import '../../features/auth/presentation/pages/login_screen.dart';
 import '../../features/auth/providers/auth_provider.dart';
-import '../../features/auth/register_screen.dart';
-import '../../features/auth/reset_password_screen.dart';
-import '../../features/auth/verify_otp_screen.dart';
-import '../../features/home/home_screen.dart';
+import '../../features/auth/presentation/pages/register_screen.dart';
+import '../../features/auth/presentation/pages/reset_password_screen.dart';
+import '../../features/auth/presentation/pages/verify_otp_screen.dart';
+import '../../features/home/presentation/pages/home_screen.dart';
 import '../../features/navigation/main_navigation.dart';
 import '../../features/notification/notification_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -108,9 +108,14 @@ GoRouter createAppRouter({
             path: 'verify-otp',
             // Số điện thoại truyền qua `extra` để không lộ trên đường dẫn.
             redirect: (_, state) =>
-                state.extra is String ? null : AppRoutes.forgotPassword,
-            builder: (_, state) =>
-                VerifyOtpScreen(phoneNumber: state.extra! as String),
+                state.extra is VerifyOtpArgs ? null : AppRoutes.forgotPassword,
+            builder: (_, state) {
+              final args = state.extra! as VerifyOtpArgs;
+              return VerifyOtpScreen(
+                phoneNumber: args.phoneNumber,
+                purpose: args.purpose,
+              );
+            },
           ),
           GoRoute(
             path: 'reset-password',

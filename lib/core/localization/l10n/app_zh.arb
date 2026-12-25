@@ -32,6 +32,7 @@
   "invalidServerResponse": "服务器返回的数据无效。",
   "connectionFailed": "无法连接，请重试。",
   "createAccount": "创建新账户",
+  "registerSuccess": "账户注册成功！",
   "registerSubtitle": "注册账户后，您可以使用 Hoàn Mỹ 医院的全部功能\n您的个人信息将受到保护",
   "phoneNumber": "手机号码",
   "phoneNumberHint": "请输入您的手机号码",

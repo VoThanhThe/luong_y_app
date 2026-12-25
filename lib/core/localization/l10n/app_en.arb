@@ -32,6 +32,7 @@
   "invalidServerResponse": "The server returned invalid data.",
   "connectionFailed": "Unable to connect. Please try again.",
   "createAccount": "Create a new account",
+  "registerSuccess": "Account created successfully!",
   "registerSubtitle": "Creating an account gives you access to all Hoan My hospital features\nYour personal information is kept confidential",
   "phoneNumber": "Phone number",
   "phoneNumberHint": "Enter your phone number",

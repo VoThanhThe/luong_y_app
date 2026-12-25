@@ -75,9 +75,9 @@ class _MyAppState extends State<MyApp> {
         locale: locale,
         theme: ThemeData(
           fontFamily: 'NotoSans',
-          scaffoldBackgroundColor: AppColors.grayLightColor,
+          scaffoldBackgroundColor: AppColors.whiteColor,
           primarySwatch: Colors.blue,
-          textTheme: const TextTheme(bodyMedium: TextStyle(fontSize: 16)),
+          textTheme: TextTheme(bodyMedium: TextStyle(fontSize: 16, color: AppColors.blackColor)),
           textSelectionTheme: TextSelectionThemeData(
             selectionColor: AppColors.primaryColor.withValues(alpha: 0.5),
             cursorColor: AppColors.primaryColor,

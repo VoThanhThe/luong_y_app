@@ -46,6 +46,7 @@
   "invalidServerResponse": "Máy chủ trả về dữ liệu không hợp lệ.",
   "connectionFailed": "Không thể kết nối. Vui lòng thử lại.",
   "createAccount": "Tạo tài khoản mới",
+  "registerSuccess": "Đăng ký tài khoản thành công!",
   "registerSubtitle": "Đăng ký tài khoản sẽ giúp quý khách sử dụng được đầy đủ các tính năng của bệnh viện Hoàn Mỹ\nThông tin cá nhân của quý khách được bảo mật",
   "phoneNumber": "Số điện thoại",
   "phoneNumberHint": "Nhập số điện thoại của bạn",

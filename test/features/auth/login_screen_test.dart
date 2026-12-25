@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:luong_y_app/features/auth/data/datasources/auth_remote_data_source.dart';
-import 'package:luong_y_app/features/auth/login_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/login_screen.dart';
 import 'package:luong_y_app/features/auth/providers/auth_provider.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:provider/provider.dart';

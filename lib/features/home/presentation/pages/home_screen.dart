@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:luong_y_app/features/home/providers/home_provider.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/constants/sample_data.dart';
-import '../../core/localization/l10n_extension.dart';
-import '../../core/constants/app_colors.dart' show AppColors;
-import '../../core/constants/app_gradients.dart';
-import '../../core/constants/app_images.dart';
-import '../../shared/widgets/app_text.dart';
-import '../../shared/widgets/f_core_image.dart';
-import 'widgets/home_custom_app_bar.dart';
-import '../../shared/widgets/app_button.dart';
+import '../../../../core/constants/sample_data.dart';
+import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/constants/app_colors.dart' show AppColors;
+import '../../../../core/constants/app_gradients.dart';
+import '../../../../core/constants/app_images.dart';
+import '../../../../shared/widgets/app_text.dart';
+import '../../../../shared/widgets/f_core_image.dart';
+import '../widgets/home_custom_app_bar.dart';
+import '../../../../shared/widgets/app_button.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

@@ -17,7 +17,6 @@ class AppInfoScreen extends StatelessWidget {
     return AppScaffold(
       title: l10n.appInformation,
       isShowBackButton: true,
-      backgroundColor: AppColors.grayLightColor,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(

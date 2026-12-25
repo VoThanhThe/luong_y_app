@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/constants/sample_data.dart';
-import '../../../core/localization/l10n_extension.dart';
-import '../../../core/constants/app_gradients.dart';
-import '../../../shared/widgets/app_text.dart';
+import '../../../../core/constants/sample_data.dart';
+import '../../../../core/localization/l10n_extension.dart';
+import '../../../../core/constants/app_gradients.dart';
+import '../../../../shared/widgets/app_text.dart';
 
 class HomeCustomAppBar extends StatelessWidget {
   final bool show;

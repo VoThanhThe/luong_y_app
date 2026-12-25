@@ -56,6 +56,7 @@ dependencies:
   firebase_messaging: ^17.2.0
   firebase_auth: ^7.2.0
   pin_code_fields: ^10.1.2
+  material_ui: ^1.14.0
   get_it: ^9.3.0
 
 dev_dependencies:

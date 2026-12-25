@@ -292,6 +292,12 @@ abstract class AppLocalizations {
   /// **'Tạo tài khoản mới'**
   String get createAccount;
 
+  /// No description provided for @registerSuccess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng ký tài khoản thành công!'**
+  String get registerSuccess;
+
   /// No description provided for @registerSubtitle.
   ///
   /// In vi, this message translates to:

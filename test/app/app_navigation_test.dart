@@ -4,20 +4,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:luong_y_app/core/router/app_routes.dart';
 import 'package:luong_y_app/core/storage/app_preferences.dart';
-import 'package:luong_y_app/features/auth/change_password_screen.dart';
-import 'package:luong_y_app/features/auth/forgot_password_screen.dart';
-import 'package:luong_y_app/features/auth/login_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/change_password_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/forgot_password_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/login_screen.dart';
 import 'package:luong_y_app/features/auth/providers/auth_provider.dart';
-import 'package:luong_y_app/features/auth/register_screen.dart';
-import 'package:luong_y_app/features/auth/reset_password_screen.dart';
-import 'package:luong_y_app/features/auth/verify_otp_screen.dart';
-import 'package:luong_y_app/features/home/home_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/register_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/reset_password_screen.dart';
+import 'package:luong_y_app/features/auth/presentation/pages/verify_otp_screen.dart';
+import 'package:luong_y_app/features/home/presentation/pages/home_screen.dart';
 import 'package:luong_y_app/features/onboarding/onboarding_screen.dart';
 import 'package:luong_y_app/features/utility/app_info_screen.dart';
 import 'package:luong_y_app/features/utility/f_a_q_screen.dart';
 import 'package:luong_y_app/features/utility/utilities_screen.dart';
 import 'package:luong_y_app/main.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:provider/provider.dart';
 
 import '../helpers/test_helpers.dart';
@@ -148,6 +149,7 @@ void main() {
       await openApp(tester);
       await tapAndSettle(tester, find.text('Quên mật khẩu'));
       await tester.enterText(find.byType(TextFormField), '0911222333');
+      await tester.pump(); // có số thì nút Tiếp tục mới bật
       await tapAndSettle(tester, find.text('TIẾP TỤC'));
       expect(find.byType(VerifyOtpScreen), findsOneWidget);
       expect(find.textContaining('0911222333'), findsOneWidget);
@@ -169,20 +171,103 @@ void main() {
       expect(find.byType(HomeScreen), findsOneWidget);
     });
 
-    testWidgets('OTP sai thì báo toast lỗi và ở lại', (tester) async {
+    testWidgets('back từ đặt lại mật khẩu về nhập số, không về OTP', (
+      tester,
+    ) async {
       await openApp(tester);
       await tapAndSettle(tester, find.text('Quên mật khẩu'));
       await tester.enterText(find.byType(TextFormField), '0911222333');
+      await tester.pump();
+      await tapAndSettle(tester, find.text('TIẾP TỤC'));
+      await settle(tester);
+      await tapAndSettle(tester, find.text('Điền nhanh'));
+      expect(find.byType(ResetPasswordScreen), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // toast OTP tự đóng
+      await settle(tester);
+
+      await tapAndSettle(tester, find.byIcon(Icons.arrow_back));
+      expect(find.byType(VerifyOtpScreen), findsNothing);
+      expect(find.byType(ForgotPasswordScreen), findsOneWidget);
+      expect(find.text('0911222333'), findsOneWidget);
+    });
+
+    testWidgets('đăng ký → OTP → báo thành công và về đăng nhập', (
+      tester,
+    ) async {
+      await openApp(tester);
+      await tapAndSettle(tester, find.text('Đăng ký'));
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), '0911222333');
+      await tester.enterText(fields.at(1), 'Abcdef@1');
+      await tester.enterText(fields.at(2), 'Abcdef@1');
+      await tester.pump();
+      await tapAndSettle(tester, find.byType(ElevatedButton));
+      expect(find.byType(VerifyOtpScreen), findsOneWidget);
+
+      await settle(tester); // đợi toast OTP trượt xuống xong
+      await tapAndSettle(tester, find.text('Điền nhanh'));
+      expect(find.byType(ResetPasswordScreen), findsNothing);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(RegisterScreen), findsNothing);
+      expect(find.text('Đăng ký tài khoản thành công!'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // toast tự đóng
+      await settle(tester);
+    });
+
+    testWidgets('OTP sai thì báo toast lỗi và ở lại', (tester) async {
+      await openApp(tester);
+      // Máy hẹp: 6 ô phải tự thu nhỏ, không tràn.
+      tester.view.physicalSize = const Size(360, 800);
+      await settle(tester);
+      await tapAndSettle(tester, find.text('Quên mật khẩu'));
+      await tester.enterText(find.byType(TextFormField), '0911222333');
+      await tester.pump(); // có số thì nút Tiếp tục mới bật
       await tapAndSettle(tester, find.text('TIẾP TỤC'));
 
+      await tapAndSettle(tester, find.text('XÁC THỰC'));
+      expect(find.text('Vui lòng nhập mã OTP'), findsOneWidget);
+
       // Mã thật luôn từ 100000 trở lên nên mã này chắc chắn sai.
-      await tester.enterText(find.byType(TextFormField), '000000');
+      final otpInput = find.descendant(
+        of: find.byType(VerifyOtpScreen),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(otpInput, '000000');
       await settle(tester);
       expect(
         find.text('Mã OTP không chính xác. Vui lòng thử lại!'),
         findsOneWidget,
       );
       expect(find.byType(VerifyOtpScreen), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // toast tự đóng
+      await settle(tester);
+
+      // Chạm vào ô sau khi sai mã thì về trạng thái trống, sẵn sàng nhập lại.
+      final pinField = find.byType(MaterialPinFormField);
+      final controller = tester
+          .widget<MaterialPinFormField>(pinField)
+          .pinController!;
+      expect(controller.text, '000000');
+      expect(controller.hasError, isTrue);
+      await tapAndSettle(tester, pinField);
+      expect(controller.text, isEmpty);
+      expect(controller.hasError, isFalse);
+      expect(controller.hasFocus, isTrue);
+      expect(find.text('Vui lòng nhập mã OTP'), findsNothing);
+
+      // Đang nhập dở mà chạm vào thì không bị xoá.
+      await tester.enterText(otpInput, '123');
+      await tapAndSettle(tester, pinField);
+      expect(controller.text, '123');
+
+      // Đang có mã sai mà gửi lại rồi điền nhanh thì vẫn tự xác thực.
+      await tester.enterText(otpInput, '000000');
+      await tester.pump(const Duration(seconds: 5)); // toast lỗi tự đóng
+      await settle(tester);
+      await tapAndSettle(tester, find.text('Gửi lại'));
+      await tapAndSettle(tester, find.text('Điền nhanh'));
+      expect(find.byType(ResetPasswordScreen), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // toast OTP tự đóng
     });
 
     testWidgets('vào thẳng OTP mà thiếu số điện thoại thì về quên mật khẩu', (
@@ -311,6 +396,25 @@ void main() {
       }
     });
 
+    testWidgets('đổi mật khẩu xong thì báo thành công và về Tiện ích', (
+      tester,
+    ) async {
+      await openLoggedIn(tester);
+      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Đăng nhập và bảo mật'));
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'Oldpass@1');
+      await tester.enterText(fields.at(1), 'Abcdef@1');
+      await tester.enterText(fields.at(2), 'Abcdef@1');
+      await tester.pump();
+      await tapAndSettle(tester, find.byType(ElevatedButton));
+      expect(find.byType(ChangePasswordScreen), findsNothing);
+      expect(find.byType(UtilitiesScreen), findsOneWidget);
+      expect(find.text('Đổi mật khẩu thành công!'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 5)); // toast tự đóng
+      await settle(tester);
+    });
+
     testWidgets('modal ngôn ngữ che thanh dưới, xác nhận xong vẫn ở Tiện ích', (
       tester,
     ) async {
@@ -346,6 +450,15 @@ void main() {
       expect(find.text('Góp ý thành công'), findsOneWidget);
       await tester.pump(const Duration(seconds: 4));
       await settle(tester);
+    });
+
+    testWidgets('bấm Đăng xuất thì xoá phiên và về đăng nhập', (tester) async {
+      await openLoggedIn(tester);
+      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Đăng xuất'));
+      verify(() => repository.logout()).called(1);
+      expect(find.byType(LoginScreen), findsOneWidget);
+      expect(find.byType(UtilitiesScreen), findsNothing);
     });
 
     testWidgets('mất phiên thì bị đưa về đăng nhập', (tester) async {

@@ -9,6 +9,7 @@ class CustomTextField extends StatefulWidget {
   final TextInputType keyboardType;
   final bool obscureText;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmit;
   final FocusNode focusNode;
   final int maxLines;
   final bool autoFocus;
@@ -32,6 +33,7 @@ class CustomTextField extends StatefulWidget {
     this.validator,
     this.isPassword = false,
     this.onTogglePassword,
+    this.onSubmit
   });
 
   @override
@@ -80,8 +82,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 16,
-              fontFamily: 'Itim',
-              color: AppColors.grayDarkColor,
+              color: AppColors.blackColor,
             ),
             children: [
               TextSpan(
@@ -89,7 +90,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 style: TextStyle(
                   color: AppColors.redColor,
                   fontSize: 16,
-                  fontFamily: 'Itim',
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -111,21 +111,19 @@ class _CustomTextFieldState extends State<CustomTextField> {
           obscureText: widget.obscureText,
           autofocus: widget.autoFocus,
           onChanged: widget.onChanged,
+          onFieldSubmitted: widget.onSubmit,
           cursorColor: AppColors.grayDarkColor,
           focusNode: widget.focusNode,
           maxLines: widget.maxLines,
           style: TextStyle(
             fontSize: 16,
-            fontFamily: 'Itim',
-            color: AppColors.grayDarkColor,
           ),
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.all(12),
             hintText: widget.hintText,
             hintStyle: TextStyle(
               fontSize: 16,
-              fontFamily: 'Itim',
-              color: AppColors.grayDarkColor.withAlpha((0.34 * 255).round()),
+              color: AppColors.grayDarkColor.withAlpha((0.5 * 255).round()),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(6),
@@ -144,7 +142,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderSide: BorderSide(color: AppColors.redColor, width: 1.5),
             ),
             errorStyle: TextStyle(
-              fontFamily: 'Itim',
               color: AppColors.redColor,
             ),
             // Xử lý suffixIcon thông minh: Nếu là mật khẩu ưu tiên hiển thị nút ẩn/hiện, ngược lại hiển thị nút xóa nhanh

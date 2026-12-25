@@ -20,7 +20,6 @@ class _FAQScreenState extends State<FAQScreen> {
     return AppScaffold(
       title: l10n.faq,
       isShowBackButton: true,
-      backgroundColor: AppColors.grayLightColor,
       // Tận dụng subHeader để làm thanh tìm kiếm đi kèm gradient của AppBar
       subHeader: Container(
         height: 45,

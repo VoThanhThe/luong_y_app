@@ -111,6 +111,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createAccount => 'Tạo tài khoản mới';
 
   @override
+  String get registerSuccess => 'Đăng ký tài khoản thành công!';
+
+  @override
   String get registerSubtitle =>
       'Đăng ký tài khoản sẽ giúp quý khách sử dụng được đầy đủ các tính năng của bệnh viện Hoàn Mỹ\nThông tin cá nhân của quý khách được bảo mật';
 

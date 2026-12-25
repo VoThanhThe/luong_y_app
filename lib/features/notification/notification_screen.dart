@@ -20,7 +20,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
     final l10n = context.l10n;
     return AppScaffold(
       title: l10n.notifications,
-      backgroundColor: AppColors.whiteColor,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,

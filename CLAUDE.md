@@ -119,7 +119,6 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 
 - Đăng ký, quên mật khẩu, đặt lại và đổi mật khẩu mới có UI, chưa gọi API.
 - `VerifyOtpScreen` **tự sinh OTP ở máy** và hiện lên toast để demo. Không được phát hành bản này.
-- Nút Đăng xuất ở `UtilitiesScreen` chưa gọi `onLogout()`.
 - Trang chủ, Hồ sơ, Tiện ích dùng dữ liệu mẫu; Lịch hẹn và Thông báo mới là màn tạm.
 
 `README.md` đánh dấu hoàn thành nhiều tính năng chưa có trong code. Khi hai bên khác nhau, tin code.

@@ -14,6 +14,7 @@ import '../../shared/widgets/app_scaffold.dart';
 import '../../shared/widgets/app_modal.dart';
 import '../../shared/widgets/app_text.dart';
 import '../../shared/widgets/toast.dart';
+import '../auth/providers/auth_provider.dart';
 import 'widgets/custom_list_tile.dart';
 
 class UtilitiesScreen extends StatelessWidget {
@@ -372,7 +373,8 @@ class UtilitiesScreen extends StatelessWidget {
               iconColor: AppColors.redColor,
               title: l10n.logOut,
               onTap: () {
-                // Xử lý đổi ngôn ngữ
+                // Đăng xuất
+                context.read<AuthProvider>().onLogout();
               },
             ),
           ),
