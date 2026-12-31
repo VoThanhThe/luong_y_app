@@ -180,7 +180,12 @@ class _AppointmentList extends StatelessWidget {
     onRefresh: context.read<AppointmentListCubit>().load,
     child: ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        16 + MediaQuery.paddingOf(context).bottom,
+      ),
       itemCount: items.isEmpty ? 1 : items.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) {

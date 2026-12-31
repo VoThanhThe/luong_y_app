@@ -16,6 +16,7 @@ import 'package:luong_y_app/features/appointment/presentation/widgets/choice_til
 import 'package:luong_y_app/features/appointment/presentation/widgets/ticket_paper.dart';
 import 'package:luong_y_app/features/appointment/presentation/widgets/ticket_printer.dart';
 import 'package:luong_y_app/features/appointment/presentation/widgets/week_date_picker.dart';
+import 'package:luong_y_app/features/navigation/widgets/app_bottom_bar.dart';
 import 'package:luong_y_app/main.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -72,7 +73,7 @@ void main() {
     await tap(
       tester,
       find.descendant(
-        of: find.byType(BottomNavigationBar),
+        of: find.byType(AppBottomBar),
         matching: find.text(label),
       ),
     );

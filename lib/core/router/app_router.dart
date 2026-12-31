@@ -158,13 +158,13 @@ GoRouter createAppRouter({
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) =>
             DoubleBackToExit(child: MainNavigation(navigationShell: shell)),
-        // Thứ tự nhánh phải khớp với các mục của BottomNavigationBar.
+        // Thứ tự nhánh phải khớp với các mục trong MainNavigation.
         branches: [
-          tab(AppRoutes.profile, const ProfileScreen()),
-          tab(AppRoutes.notifications, const NotificationScreen()),
           tab(AppRoutes.home, const HomeScreen(), [
             fullScreen('scan', const BarcodeScanScreen()),
+            fullScreen('notifications', const NotificationScreen()),
           ]),
+          tab(AppRoutes.profile, const ProfileScreen()),
           tab(AppRoutes.appointments, const AppointmentScreen(), [
             // Đứng trước `:id` để "booking" không bị hiểu là mã lịch.
             GoRoute(

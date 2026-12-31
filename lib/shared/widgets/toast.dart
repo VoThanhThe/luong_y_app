@@ -539,8 +539,8 @@ class _ToastBannerState extends State<_ToastBanner>
 
     return Positioned(
       top: _isExit ? null : padding.top + AppDimensions.spaceSm,
-      // Nếu cần pill nổi hẳn phía trên BottomNavigationBar thì tăng thêm ở đây.
-      bottom: _isExit ? padding.bottom + AppDimensions.spaceLg : null,
+      // Cộng thêm để nằm trên AppBottomBar (cao 64, cách đáy 12).
+      bottom: _isExit ? padding.bottom + 76 + AppDimensions.spaceLg : null,
       left: AppDimensions.spaceMd,
       right: AppDimensions.spaceMd,
       child: SlideTransition(position: _slide, child: content),

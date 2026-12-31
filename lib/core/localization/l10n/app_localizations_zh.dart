@@ -43,7 +43,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appointments => '预约';
 
   @override
-  String get utilities => '实用工具';
+  String get settings => '设置';
 
   @override
   String get confirm => '确认';

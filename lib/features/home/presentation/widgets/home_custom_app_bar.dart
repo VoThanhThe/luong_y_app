@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../core/constants/sample_data.dart';
 import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/constants/app_gradients.dart';
-import '../../../../core/router/app_routes.dart';
 import '../../../../shared/widgets/app_text.dart';
+import 'home_header_actions.dart';
 
 class HomeCustomAppBar extends StatelessWidget {
   final bool show;
@@ -64,39 +63,37 @@ class HomeCustomAppBar extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AppText(
-                              l10n.goodMorning,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppText(
+                                l10n.goodMorning,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                ),
                               ),
-                            ),
-                            const AppText(
-                              SampleData.userName,
-                              uppercase: true,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                              const AppText(
+                                SampleData.userName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                uppercase: true,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.qr_code_scanner,
-                      color: Colors.white,
-                      size: 28,
-                    ),
-                    tooltip: l10n.scanTitle,
-                    onPressed: () => context.push(AppRoutes.barcodeScan),
-                  ),
+                  const HomeHeaderActions(),
                 ],
               ),
             ),

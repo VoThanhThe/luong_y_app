@@ -160,11 +160,11 @@ abstract class AppLocalizations {
   /// **'Lịch hẹn'**
   String get appointments;
 
-  /// No description provided for @utilities.
+  /// No description provided for @settings.
   ///
   /// In vi, this message translates to:
-  /// **'Tiện ích'**
-  String get utilities;
+  /// **'Cài đặt'**
+  String get settings;
 
   /// No description provided for @confirm.
   ///

@@ -43,7 +43,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appointments => 'Lịch hẹn';
 
   @override
-  String get utilities => 'Tiện ích';
+  String get settings => 'Cài đặt';
 
   @override
   String get confirm => 'XÁC NHẬN';

@@ -13,6 +13,8 @@ import 'package:luong_y_app/features/auth/presentation/pages/reset_password_scre
 import 'package:luong_y_app/features/auth/presentation/pages/verify_otp_screen.dart';
 import 'package:luong_y_app/features/home/presentation/pages/barcode_scan_screen.dart';
 import 'package:luong_y_app/features/home/presentation/pages/home_screen.dart';
+import 'package:luong_y_app/features/navigation/widgets/app_bottom_bar.dart';
+import 'package:luong_y_app/features/notification/notification_screen.dart';
 import 'package:luong_y_app/features/onboarding/onboarding_screen.dart';
 import 'package:luong_y_app/features/utility/app_info_screen.dart';
 import 'package:luong_y_app/features/utility/f_a_q_screen.dart';
@@ -344,7 +346,7 @@ void main() {
       tester,
     ) async {
       await openLoggedIn(tester);
-      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Cài đặt'));
 
       await tapAndSettle(tester, find.text('Ngôn ngữ'));
       await pressBack(tester);
@@ -360,16 +362,15 @@ void main() {
   });
 
   group('đã đăng nhập', () {
-    testWidgets('đủ 5 tab, đúng thứ tự', (tester) async {
+    testWidgets('đủ 4 tab, đúng thứ tự', (tester) async {
       await openLoggedIn(tester);
-      final bar = find.byType(BottomNavigationBar);
+      final bar = find.byType(AppBottomBar);
       final router = GoRouter.of(tester.element(bar));
 
       for (final (label, path) in [
         ('Hồ sơ', AppRoutes.profile),
-        ('Thông báo', AppRoutes.notifications),
         ('Lịch hẹn', AppRoutes.appointments),
-        ('Tiện ích', AppRoutes.utilities),
+        ('Cài đặt', AppRoutes.utilities),
         ('Trang chủ', AppRoutes.home),
       ]) {
         await tester.tap(find.descendant(of: bar, matching: find.text(label)));
@@ -378,11 +379,11 @@ void main() {
       }
     });
 
-    testWidgets('màn con của Tiện ích che thanh dưới và quay lại đúng tab', (
+    testWidgets('màn con của Cài đặt che thanh dưới và quay lại đúng tab', (
       tester,
     ) async {
       await openLoggedIn(tester);
-      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Cài đặt'));
 
       for (final (label, screen) in [
         ('Đăng nhập và bảo mật', ChangePasswordScreen),
@@ -391,12 +392,28 @@ void main() {
       ]) {
         await tapAndSettle(tester, find.text(label));
         expect(find.byType(screen), findsOneWidget);
-        expect(find.byType(BottomNavigationBar), findsNothing);
+        expect(find.byType(AppBottomBar), findsNothing);
 
         await tapAndSettle(tester, find.byIcon(Icons.arrow_back));
         expect(find.byType(screen), findsNothing);
         expect(find.byType(UtilitiesScreen), findsOneWidget);
       }
+    });
+
+    testWidgets('mở Thông báo từ nút bên phải nút quét mã', (tester) async {
+      await openLoggedIn(tester);
+      final bell = find.byIcon(Icons.notifications_outlined).hitTestable();
+      final scan = find.byIcon(Icons.qr_code_scanner).hitTestable();
+      expect(tester.getCenter(bell).dx, greaterThan(tester.getCenter(scan).dx));
+      await tester.tap(bell);
+      await settle(tester);
+      expect(find.byType(NotificationScreen), findsOneWidget);
+      expect(find.byType(AppBottomBar), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.arrow_back));
+      await settle(tester);
+      expect(find.byType(NotificationScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
 
     testWidgets('mở màn quét mã từ Trang chủ rồi quay lại', (tester) async {
@@ -412,7 +429,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.qr_code_scanner).hitTestable().first);
       await settle(tester);
       expect(find.byType(BarcodeScanScreen), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsNothing);
+      expect(find.byType(AppBottomBar), findsNothing);
 
       await tester.tap(find.byIcon(Icons.arrow_back));
       await settle(tester);
@@ -420,11 +437,11 @@ void main() {
       expect(find.byType(HomeScreen), findsOneWidget);
     });
 
-    testWidgets('đổi mật khẩu xong thì báo thành công và về Tiện ích', (
+    testWidgets('đổi mật khẩu xong thì báo thành công và về Cài đặt', (
       tester,
     ) async {
       await openLoggedIn(tester);
-      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Cài đặt'));
       await tapAndSettle(tester, find.text('Đăng nhập và bảo mật'));
       final fields = find.byType(TextFormField);
       await tester.enterText(fields.at(0), 'Oldpass@1');
@@ -439,11 +456,11 @@ void main() {
       await settle(tester);
     });
 
-    testWidgets('modal ngôn ngữ che thanh dưới, xác nhận xong vẫn ở Tiện ích', (
+    testWidgets('modal ngôn ngữ che thanh dưới, xác nhận xong vẫn ở Cài đặt', (
       tester,
     ) async {
       await openLoggedIn(tester);
-      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Cài đặt'));
       await tapAndSettle(tester, find.text('Ngôn ngữ'));
       final screen = tester.getRect(find.byType(MaterialApp));
       expect(tester.getRect(find.byType(BottomSheet)).bottom, screen.bottom);
@@ -458,7 +475,7 @@ void main() {
 
     testWidgets('gửi góp ý xong hiện toast', (tester) async {
       await openLoggedIn(tester);
-      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Cài đặt'));
       await tapAndSettle(tester, find.text('Góp ý dịch vụ'));
       await tapAndSettle(
         tester,
@@ -478,7 +495,7 @@ void main() {
 
     testWidgets('bấm Đăng xuất thì xoá phiên và về đăng nhập', (tester) async {
       await openLoggedIn(tester);
-      await tapAndSettle(tester, find.text('Tiện ích'));
+      await tapAndSettle(tester, find.text('Cài đặt'));
       await tapAndSettle(tester, find.text('Đăng xuất'));
       verify(() => repository.logout()).called(1);
       expect(find.byType(LoginScreen), findsOneWidget);

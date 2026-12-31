@@ -26,7 +26,7 @@ Lương Y App giúp người dùng:
 
 - [x] Onboarding hiển thị 1 lần duy nhất
 - [x] Đăng nhập / Đăng ký tài khoản
-- [x] Bottom navigation 5 tab: Hồ sơ, Thông báo, Trang chủ, Lịch hẹn, Tiện ích
+- [x] Bottom navigation 4 tab: Trang chủ, Hồ sơ, Lịch hẹn, Cài đặt
 - [x] Đặt lịch khám (chọn chi nhánh → chuyên khoa → bác sĩ → khung giờ)
 - [x] Quản lý hồ sơ khám chữa bệnh, kết quả XN & CLS
 - [x] Quản lý lịch hẹn theo trạng thái: Chờ duyệt / Chờ tiếp nhận / Hoàn tất
@@ -43,11 +43,10 @@ Splash
  └─ Onboarding (chỉ hiện lần đầu)
      └─ Đăng nhập / Đăng ký / Bỏ qua
          └─ Main Shell (Bottom Navigation)
+             ├─ Trang chủ (nút quét mã và Thông báo ở góc phải)
              ├─ Hồ sơ
-             ├─ Thông báo
-             ├─ Trang chủ (tab trung tâm, icon nổi trên bottom bar)
              ├─ Lịch hẹn
-             └─ Tiện ích
+             └─ Cài đặt
 ```
 
 ## Chi tiết chức năng
@@ -67,12 +66,12 @@ Hiển thị đúng 1 lần ở lần mở app đầu tiên (lưu cờ bằng `S
 Header avatar + họ tên. Danh sách: Thông tin tài khoản, Chỉ số sức khoẻ, Hồ sơ khám chữa bệnh, Khám sức khoẻ định kỳ, Kết quả XN & CLS, Hồ sơ giấy tờ ra viện, Quản lý chia sẻ hồ sơ, Tài liệu tải lên, Hàng đợi khám bệnh. Cuối trang hiển thị "Lịch hẹn đã đặt gần đây".
 
 ### 4. Thông báo
-Danh sách thông báo (nhắc lịch, kết quả có sẵn, tin tức, khuyến mãi). Có empty state "Chưa có dữ liệu" khi trống.
+Mở từ biểu tượng chuông ở Trang chủ. Danh sách thông báo (nhắc lịch, kết quả có sẵn, tin tức, khuyến mãi). Có empty state "Chưa có dữ liệu" khi trống.
 
 ### 5. Lịch hẹn
 Nút "+" tạo lịch hẹn. 4 tab trạng thái: Chờ duyệt, Chờ tiếp nhận, Hoàn tất, Đã hủy. Quy tắc chi tiết: [`docs/appointment-rules.md`](docs/appointment-rules.md).
 
-### 6. Tiện ích
+### 6. Cài đặt
 Header avatar + tên + SĐT. Danh sách: Ngôn ngữ/Language, Đăng nhập và bảo mật, Các vấn đề thường gặp, Góp ý dịch vụ, Thông tin ứng dụng, Đăng xuất.
 
 ### 7. Mạng lưới chi nhánh (Xem thêm)
@@ -130,7 +129,7 @@ flutter run
 
 | Giai đoạn | Nội dung |
 |---|---|
-| Phase 1 — MVP | Onboarding, Auth, Trang chủ, Hồ sơ cơ bản, Lịch hẹn, Tiện ích, Mạng lưới |
+| Phase 1 — MVP | Onboarding, Auth, Trang chủ, Hồ sơ cơ bản, Lịch hẹn, Cài đặt, Mạng lưới |
 | Phase 2 | Đặt lịch khám end-to-end, Push notification, Tin tức |
 | Phase 3 | Kết quả XN & CLS (PDF viewer), Chia sẻ hồ sơ, Hàng đợi khám realtime |
 | Phase 4 | Đa ngôn ngữ, Tối ưu hiệu năng, Góp ý dịch vụ, Tích hợp mạng xã hội |

@@ -94,7 +94,7 @@ lib/
 │   │       ├── screens/               # login, register, forgot/reset/change_password, verify_otp
 │   │       └── widgets/
 │   ├── onboarding/presentation/
-│   ├── navigation/presentation/       # main_navigation: khung 5 tab
+│   ├── navigation/presentation/       # main_navigation: khung 4 tab
 │   ├── home/presentation/
 │   ├── profile/presentation/
 │   ├── notification/presentation/

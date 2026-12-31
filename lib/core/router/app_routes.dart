@@ -12,12 +12,12 @@ class AppRoutes {
   static const resetPassword = '$login/reset-password';
 
   static const profile = '/profile';
-  static const notifications = '/notifications';
   static const home = '/home';
   static const appointments = '/appointments';
   static const utilities = '/utilities';
 
   static const barcodeScan = '$home/scan';
+  static const notifications = '$home/notifications';
 
   static const booking = '$appointments/booking';
   static const bookingClinic = '$booking/clinic';

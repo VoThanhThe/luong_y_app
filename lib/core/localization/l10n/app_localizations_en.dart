@@ -43,7 +43,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointments => 'Appointments';
 
   @override
-  String get utilities => 'Utilities';
+  String get settings => 'Settings';
 
   @override
   String get confirm => 'CONFIRM';

@@ -180,7 +180,9 @@ class ProfileScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 100),
+                        SizedBox(
+                          height: 16 + MediaQuery.paddingOf(context).bottom,
+                        ),
                       ],
                     ),
                   ),

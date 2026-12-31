@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:luong_y_app/features/home/providers/home_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -10,10 +9,10 @@ import '../../../../core/localization/l10n_extension.dart';
 import '../../../../core/constants/app_colors.dart' show AppColors;
 import '../../../../core/constants/app_gradients.dart';
 import '../../../../core/constants/app_images.dart';
-import '../../../../core/router/app_routes.dart';
 import '../../../../shared/widgets/app_text.dart';
 import '../../../../shared/widgets/f_core_image.dart';
 import '../widgets/home_custom_app_bar.dart';
+import '../widgets/home_header_actions.dart';
 import '../../../../shared/widgets/app_button.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -58,54 +57,52 @@ class HomeScreen extends StatelessWidget {
                             ),
                             child: Row(
                               children: [
-                                Row(
-                                  children: [
-                                    const CircleAvatar(
-                                      radius: 24,
-                                      backgroundColor: Colors.white24,
-                                      child: Icon(
-                                        Icons.person,
-                                        color: Colors.white,
-                                        size: 28,
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      const CircleAvatar(
+                                        radius: 24,
+                                        backgroundColor: Colors.white24,
+                                        child: Icon(
+                                          Icons.person,
+                                          color: Colors.white,
+                                          size: 28,
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        AppText(
-                                          l10n.goodMorning,
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            AppText(
+                                              l10n.goodMorning,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            const AppText(
+                                              SampleData.userName,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              uppercase: true,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        const AppText(
-                                          SampleData.userName,
-                                          uppercase: true,
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                                Spacer(),
-                                IconButton(
-                                  icon: Icon(
-                                    Icons.qr_code_scanner,
-                                    color: Colors.white,
-                                    size: 28,
+                                      ),
+                                    ],
                                   ),
-                                  tooltip: l10n.scanTitle,
-                                  onPressed: () =>
-                                      context.push(AppRoutes.barcodeScan),
                                 ),
+                                const HomeHeaderActions(),
                               ],
                             ),
                           ),
@@ -223,12 +220,14 @@ class HomeScreen extends StatelessWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    AppText(
-                                      l10n.newsMedia,
-                                      style: TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppColors.primaryDarkColor,
+                                    Expanded(
+                                      child: AppText(
+                                        l10n.newsMedia,
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.primaryDarkColor,
+                                        ),
                                       ),
                                     ),
                                     AppButton.text(
@@ -303,7 +302,9 @@ class HomeScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 80),
+                          SizedBox(
+                            height: 16 + MediaQuery.paddingOf(context).bottom,
+                          ),
                         ],
                       ),
                     ),

@@ -76,8 +76,9 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 - `context.push` để mở màn có nút quay lại, `context.go` để chuyển hẳn sang luồng khác.
 - Việc ai được vào màn nào chỉ quyết định ở `resolveRedirect`. Đăng nhập, đăng xuất chỉ cần đổi trạng thái auth, màn hình không tự điều hướng.
 - Màn con của tab cần che thanh dưới thì khai báo bằng `fullScreen(...)`.
-- Màn gốc (onboarding, đăng nhập, khung 5 tab) bọc `DoubleBackToExit` trong route và không có nút quay lại.
+- Màn gốc (onboarding, đăng nhập, khung 4 tab) bọc `DoubleBackToExit` trong route và không có nút quay lại.
 - Dữ liệu cá nhân (số điện thoại...) truyền qua `extra`, không đưa vào path hay query.
+- Thanh dưới (`AppBottomBar`) nổi trên nội dung: phần cuộn của màn tab phải chừa đáy `MediaQuery.paddingOf(context).bottom`.
 - Modal và dialog mở trên navigator gốc, đóng bằng `Navigator.pop` với `context` **bên trong** modal.
 
 ### Đa ngôn ngữ (l10n)
@@ -119,7 +120,7 @@ Dùng làm mẫu sau khi chuyển đổi xong. Feature `appointment` cũng đã 
 
 - Đăng ký, quên mật khẩu, đặt lại và đổi mật khẩu mới có UI, chưa gọi API.
 - `VerifyOtpScreen` **tự sinh OTP ở máy** và hiện lên toast để demo. Không được phát hành bản này.
-- Trang chủ, Hồ sơ, Tiện ích dùng dữ liệu mẫu; Thông báo mới là màn tạm.
+- Trang chủ, Hồ sơ, Cài đặt dùng dữ liệu mẫu; Thông báo mới là màn tạm.
 - Lịch hẹn chạy trọn luồng bằng `LocalAppointmentRepository` (dữ liệu mẫu trong bộ nhớ, QR và phiếu PDF mẫu, tự coi như đã nhận tiền). Không được phát hành bản này. Có API thì viết bản cài đặt mới và đổi một dòng ở `injector.dart`.
 
 `README.md` đánh dấu hoàn thành nhiều tính năng chưa có trong code. Khi hai bên khác nhau, tin code.
