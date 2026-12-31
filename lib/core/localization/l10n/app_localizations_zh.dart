@@ -368,9 +368,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noNotificationsYet => '暂无通知';
 
   @override
-  String get appointmentsPlaceholder => '预约页面';
-
-  @override
   String get language => '语言';
 
   @override
@@ -540,4 +537,464 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get changeLanguageSuccess => '语言已切换';
+
+  @override
+  String get appointmentTabPending => '待审核';
+
+  @override
+  String get appointmentTabConfirmed => '待接诊';
+
+  @override
+  String get appointmentTabCompleted => '已完成';
+
+  @override
+  String get appointmentTabCancelled => '已取消';
+
+  @override
+  String get appointmentUnpaid => '未付款';
+
+  @override
+  String get appointmentPaid => '已付款';
+
+  @override
+  String get appointmentToday => '今天';
+
+  @override
+  String get appointmentTomorrow => '明天';
+
+  @override
+  String appointmentDaysLeft(String days) {
+    return '还有$days天';
+  }
+
+  @override
+  String get appointmentHasResult => '已有结果';
+
+  @override
+  String get appointmentWaitingResult => '等待结果';
+
+  @override
+  String get cancelledByPatient => '您已取消';
+
+  @override
+  String get cancelledByClinic => '诊所已拒绝';
+
+  @override
+  String get cancelledByExpiry => '付款超时';
+
+  @override
+  String get cancelledByNoShow => '未到诊';
+
+  @override
+  String get appointmentNoteAwaitingPayment => '付款后即可确认预约。';
+
+  @override
+  String get appointmentNotePending => '诊所正在为您安排医生。';
+
+  @override
+  String get appointmentNoteConfirmed => '请提前15分钟到达，并在前台出示就诊单。';
+
+  @override
+  String appointmentPatient(String name) {
+    return '就诊人：$name';
+  }
+
+  @override
+  String get appointmentEmpty => '暂无预约';
+
+  @override
+  String get appointmentLoadFailed => '无法加载预约，请重试。';
+
+  @override
+  String get appointmentBookNew => '预约挂号';
+
+  @override
+  String get appointmentCancel => '取消预约';
+
+  @override
+  String get appointmentPay => '付款';
+
+  @override
+  String get appointmentReschedule => '改期';
+
+  @override
+  String get appointmentTicket => '就诊单';
+
+  @override
+  String get appointmentRebook => '重新预约';
+
+  @override
+  String get appointmentViewResult => '查看结果';
+
+  @override
+  String get appointmentDetail => '预约详情';
+
+  @override
+  String get appointmentInformation => '就诊信息';
+
+  @override
+  String get appointmentCode => '单号';
+
+  @override
+  String get appointmentPatientLabel => '就诊人';
+
+  @override
+  String get appointmentDepartment => '科室';
+
+  @override
+  String get appointmentDoctor => '医生';
+
+  @override
+  String get appointmentAnyDoctor => '由诊所安排医生';
+
+  @override
+  String get appointmentClinic => '医院/诊所';
+
+  @override
+  String get appointmentTime => '时间';
+
+  @override
+  String get appointmentSymptoms => '病情描述';
+
+  @override
+  String get appointmentFee => '诊费';
+
+  @override
+  String get appointmentResult => '就诊结果';
+
+  @override
+  String get appointmentRefunded => '诊费将退还。';
+
+  @override
+  String get appointmentNotRefunded => '诊费事宜请联系诊所。';
+
+  @override
+  String get gender => '性别';
+
+  @override
+  String get genderMale => '男';
+
+  @override
+  String get genderFemale => '女';
+
+  @override
+  String get bookingStepInformation => '信息';
+
+  @override
+  String get bookingStepSchedule => '时间';
+
+  @override
+  String get bookingStepReview => '核对';
+
+  @override
+  String get bookingStepPayment => '付款';
+
+  @override
+  String get bookingStepTicket => '就诊单';
+
+  @override
+  String get bookingFor => '为谁预约？';
+
+  @override
+  String get bookingForMe => '本人';
+
+  @override
+  String get bookingForOther => '其他人';
+
+  @override
+  String get bookingFullName => '姓名';
+
+  @override
+  String get bookingFullNameHint => '请输入就诊人姓名';
+
+  @override
+  String get bookingFullNameRequired => '请输入姓名';
+
+  @override
+  String get bookingBirthDate => '出生日期';
+
+  @override
+  String get bookingBirthDateHint => '选择日期';
+
+  @override
+  String get bookingBirthDateRequired => '请选择出生日期';
+
+  @override
+  String get bookingSymptomsHint => '例如：颈肩疼痛约一周';
+
+  @override
+  String get bookingSymptomsRequired => '请描述病情';
+
+  @override
+  String get bookingSymptomsTooLong => '最多500个字符';
+
+  @override
+  String get bookingChoose => '请选择';
+
+  @override
+  String get bookingClinicRequired => '请选择医院或诊所';
+
+  @override
+  String get bookingNextSchedule => '下一步：选择时间';
+
+  @override
+  String get bookingNextReview => '下一步：核对信息';
+
+  @override
+  String get bookingConfirmAndPay => '确认并付款';
+
+  @override
+  String get bookingDate => '就诊日期';
+
+  @override
+  String get bookingHour => '就诊时间';
+
+  @override
+  String get bookingMorning => '上午';
+
+  @override
+  String get bookingAfternoon => '下午';
+
+  @override
+  String get bookingFullSlotHint => '划线时间已约满。';
+
+  @override
+  String get bookingNoSlots => '当天无可预约时间，请选择其他日期。';
+
+  @override
+  String get bookingSelectedTime => '已选时间';
+
+  @override
+  String get bookingEdit => '修改';
+
+  @override
+  String get bookingCost => '费用';
+
+  @override
+  String get bookingInsuranceNote => '就诊时请携带医保卡或身份证，医保部分在前台结算。';
+
+  @override
+  String get bookingConsent => '我同意诊所将以上健康信息用于诊疗。';
+
+  @override
+  String get bookingSlotTaken => '该时间刚被预约，请选择其他时间。';
+
+  @override
+  String paymentHoldLeft(String time) {
+    return '保留时间剩余 $time';
+  }
+
+  @override
+  String get paymentScan => '扫描 VietQR 付款';
+
+  @override
+  String get paymentSampleQr => '示例二维码，不可付款';
+
+  @override
+  String get paymentSaveQr => '保存二维码';
+
+  @override
+  String get paymentQrSaved => '二维码已保存到相册';
+
+  @override
+  String get paymentQrSaveFailed => '无法保存二维码，请检查相册权限。';
+
+  @override
+  String get paymentBank => '银行';
+
+  @override
+  String get paymentAccount => '账号';
+
+  @override
+  String get paymentContent => '附言';
+
+  @override
+  String get paymentCopy => '复制';
+
+  @override
+  String get paymentCopied => '已复制';
+
+  @override
+  String get paymentHint => '请勿修改转账附言，以便自动确认。';
+
+  @override
+  String get paymentCheck => '查询付款';
+
+  @override
+  String get paymentNotReceived => '尚未收到付款，请稍后重试。';
+
+  @override
+  String get paymentExpired => '保留时间已过，请重新预约。';
+
+  @override
+  String get ticketTitle => '就诊单';
+
+  @override
+  String get ticketSample => '示例，无效';
+
+  @override
+  String get ticketPaidStamp => '已付款';
+
+  @override
+  String get ticketShare => '保存或分享 PDF';
+
+  @override
+  String get ticketShareFailed => '无法打开就诊单，请重试。';
+
+  @override
+  String get ticketConfirmed => '预约已确认';
+
+  @override
+  String get ticketPending => '已付款，正在安排医生';
+
+  @override
+  String get ticketPendingHint => '诊所确认后即可查看就诊单。';
+
+  @override
+  String get ticketBackToList => '返回预约列表';
+
+  @override
+  String get cancelTitle => '取消此预约？';
+
+  @override
+  String get cancelReasonLabel => '取消原因';
+
+  @override
+  String get cancelReasonBusy => '临时有事';
+
+  @override
+  String get cancelReasonSchedule => '想更换日期或医生';
+
+  @override
+  String get cancelReasonRecovered => '已康复';
+
+  @override
+  String get cancelReasonOther => '其他原因';
+
+  @override
+  String get cancelWillRefund => '您提前24小时以上取消，将获全额退款。';
+
+  @override
+  String get cancelNoRefund => '距就诊不足24小时，不会自动退款，请联系诊所。';
+
+  @override
+  String get cancelKeep => '保留预约';
+
+  @override
+  String get cancelSuccess => '预约已取消';
+
+  @override
+  String get rescheduleHint => '可改期一次，且须提前至少24小时。';
+
+  @override
+  String get rescheduleCurrent => '当前时间';
+
+  @override
+  String get rescheduleConfirm => '确认改期';
+
+  @override
+  String get rescheduleSuccess => '改期成功';
+
+  @override
+  String get appointmentNotFound => '未找到预约';
+
+  @override
+  String get appointmentNotAllowed => '此预约已无法执行该操作。';
+
+  @override
+  String get appointmentInsurance => '医疗保险';
+
+  @override
+  String get insuranceYes => '有';
+
+  @override
+  String get insuranceNo => '无';
+
+  @override
+  String get bookingInsuranceRequired => '请选择有或无';
+
+  @override
+  String get weekPrevious => '上一周';
+
+  @override
+  String get weekNext => '下一周';
+
+  @override
+  String bookingDayCount(String count) {
+    return '已预约 $count 次';
+  }
+
+  @override
+  String get bookingDayCountHint => '圆圈中的数字表示您当天已有的预约数。';
+
+  @override
+  String get ticketScanHint => '请在接待处出示此码';
+
+  @override
+  String get cancelExplainExpiry => '保留时段内未收到付款。';
+
+  @override
+  String get cancelExplainNoShow => '您未按预约时间到诊。';
+
+  @override
+  String get cancelExplainUnknown => '暂无取消原因，请联系诊所。';
+
+  @override
+  String get clinicSearchHint => '按名称或地区搜索';
+
+  @override
+  String get departmentSearchHint => '搜索科室';
+
+  @override
+  String get searchNoResult => '未找到匹配结果';
+
+  @override
+  String get searchClear => '清除搜索';
+
+  @override
+  String get symptomCheck => '症状自查';
+
+  @override
+  String get symptomCheckHint => '不确定挂哪个科？选择症状即可获得建议。';
+
+  @override
+  String get symptomSearchHint => '搜索症状';
+
+  @override
+  String symptomSelectedCount(String count) {
+    return '已选 $count 项';
+  }
+
+  @override
+  String get symptomClearAll => '全部清除';
+
+  @override
+  String get symptomConfirm => '查看匹配科室';
+
+  @override
+  String get symptomUrgent => '您选择了可能危险的症状。如症状严重或突然出现，请立即拨打115或前往急诊，不要等待预约。';
+
+  @override
+  String get symptomResultTitle => '建议就诊科室';
+
+  @override
+  String get symptomBestMatch => '最匹配';
+
+  @override
+  String get symptomNoMatch => '暂无法推荐科室，请联系诊所。';
+
+  @override
+  String get symptomDisclaimer => '建议仅用于选择科室，不能代替医生诊断。';
+
+  @override
+  String get symptomUseDepartment => '选择此科室';
+
+  @override
+  String get doctorAnyHint => '诊所安排医生后即可获得就诊单。';
+
+  @override
+  String get doctorChosenHint => '付款后立即获得就诊单。';
+
+  @override
+  String get doctorConfirm => '确认医生';
 }

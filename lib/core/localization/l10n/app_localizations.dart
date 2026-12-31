@@ -802,12 +802,6 @@ abstract class AppLocalizations {
   /// **'Chưa có thông báo nào'**
   String get noNotificationsYet;
 
-  /// No description provided for @appointmentsPlaceholder.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn hình Lịch hẹn'**
-  String get appointmentsPlaceholder;
-
   /// No description provided for @language.
   ///
   /// In vi, this message translates to:
@@ -1149,6 +1143,906 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã chuyển sang ngôn ngữ mới'**
   String get changeLanguageSuccess;
+
+  /// No description provided for @appointmentTabPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ duyệt'**
+  String get appointmentTabPending;
+
+  /// No description provided for @appointmentTabConfirmed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ tiếp nhận'**
+  String get appointmentTabConfirmed;
+
+  /// No description provided for @appointmentTabCompleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tất'**
+  String get appointmentTabCompleted;
+
+  /// No description provided for @appointmentTabCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy'**
+  String get appointmentTabCancelled;
+
+  /// No description provided for @appointmentUnpaid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thanh toán'**
+  String get appointmentUnpaid;
+
+  /// No description provided for @appointmentPaid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thanh toán'**
+  String get appointmentPaid;
+
+  /// No description provided for @appointmentToday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get appointmentToday;
+
+  /// No description provided for @appointmentTomorrow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày mai'**
+  String get appointmentTomorrow;
+
+  /// No description provided for @appointmentDaysLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {days} ngày'**
+  String appointmentDaysLeft(String days);
+
+  /// No description provided for @appointmentHasResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có kết quả'**
+  String get appointmentHasResult;
+
+  /// No description provided for @appointmentWaitingResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ kết quả'**
+  String get appointmentWaitingResult;
+
+  /// No description provided for @cancelledByPatient.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã hủy'**
+  String get cancelledByPatient;
+
+  /// No description provided for @cancelledByClinic.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phòng khám từ chối'**
+  String get cancelledByClinic;
+
+  /// No description provided for @cancelledByExpiry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết hạn thanh toán'**
+  String get cancelledByExpiry;
+
+  /// No description provided for @cancelledByNoShow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đến'**
+  String get cancelledByNoShow;
+
+  /// No description provided for @appointmentNoteAwaitingPayment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán để xác nhận lịch.'**
+  String get appointmentNoteAwaitingPayment;
+
+  /// No description provided for @appointmentNotePending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phòng khám đang xếp bác sĩ cho bạn.'**
+  String get appointmentNotePending;
+
+  /// No description provided for @appointmentNoteConfirmed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến trước 15 phút, đưa phiếu khám tại quầy.'**
+  String get appointmentNoteConfirmed;
+
+  /// No description provided for @appointmentPatient.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người khám: {name}'**
+  String appointmentPatient(String name);
+
+  /// No description provided for @appointmentEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có lịch hẹn nào'**
+  String get appointmentEmpty;
+
+  /// No description provided for @appointmentLoadFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được lịch hẹn. Vui lòng thử lại.'**
+  String get appointmentLoadFailed;
+
+  /// No description provided for @appointmentBookNew.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lịch khám'**
+  String get appointmentBookNew;
+
+  /// No description provided for @appointmentCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy lịch'**
+  String get appointmentCancel;
+
+  /// No description provided for @appointmentPay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán'**
+  String get appointmentPay;
+
+  /// No description provided for @appointmentReschedule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi lịch'**
+  String get appointmentReschedule;
+
+  /// No description provided for @appointmentTicket.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu khám'**
+  String get appointmentTicket;
+
+  /// No description provided for @appointmentRebook.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lại'**
+  String get appointmentRebook;
+
+  /// No description provided for @appointmentViewResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem kết quả'**
+  String get appointmentViewResult;
+
+  /// No description provided for @appointmentDetail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tiết lịch hẹn'**
+  String get appointmentDetail;
+
+  /// No description provided for @appointmentInformation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin khám'**
+  String get appointmentInformation;
+
+  /// No description provided for @appointmentCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã phiếu'**
+  String get appointmentCode;
+
+  /// No description provided for @appointmentPatientLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người khám'**
+  String get appointmentPatientLabel;
+
+  /// No description provided for @appointmentDepartment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyên khoa'**
+  String get appointmentDepartment;
+
+  /// No description provided for @appointmentDoctor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bác sĩ'**
+  String get appointmentDoctor;
+
+  /// No description provided for @appointmentAnyDoctor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phòng khám sắp xếp bác sĩ'**
+  String get appointmentAnyDoctor;
+
+  /// No description provided for @appointmentClinic.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bệnh viện/Phòng khám'**
+  String get appointmentClinic;
+
+  /// No description provided for @appointmentTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian'**
+  String get appointmentTime;
+
+  /// No description provided for @appointmentSymptoms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tình trạng bệnh'**
+  String get appointmentSymptoms;
+
+  /// No description provided for @appointmentFee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phí khám'**
+  String get appointmentFee;
+
+  /// No description provided for @appointmentResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả khám'**
+  String get appointmentResult;
+
+  /// No description provided for @appointmentRefunded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiền khám được hoàn lại.'**
+  String get appointmentRefunded;
+
+  /// No description provided for @appointmentNotRefunded.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui lòng liên hệ phòng khám về tiền khám.'**
+  String get appointmentNotRefunded;
+
+  /// No description provided for @gender.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giới tính'**
+  String get gender;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nam'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nữ'**
+  String get genderFemale;
+
+  /// No description provided for @bookingStepInformation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin'**
+  String get bookingStepInformation;
+
+  /// No description provided for @bookingStepSchedule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn lịch'**
+  String get bookingStepSchedule;
+
+  /// No description provided for @bookingStepReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra'**
+  String get bookingStepReview;
+
+  /// No description provided for @bookingStepPayment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán'**
+  String get bookingStepPayment;
+
+  /// No description provided for @bookingStepTicket.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu khám'**
+  String get bookingStepTicket;
+
+  /// No description provided for @bookingFor.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt cho ai?'**
+  String get bookingFor;
+
+  /// No description provided for @bookingForMe.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi'**
+  String get bookingForMe;
+
+  /// No description provided for @bookingForOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người khác'**
+  String get bookingForOther;
+
+  /// No description provided for @bookingFullName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Họ và tên'**
+  String get bookingFullName;
+
+  /// No description provided for @bookingFullNameHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập họ và tên người khám'**
+  String get bookingFullNameHint;
+
+  /// No description provided for @bookingFullNameRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui lòng nhập họ và tên'**
+  String get bookingFullNameRequired;
+
+  /// No description provided for @bookingBirthDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày sinh'**
+  String get bookingBirthDate;
+
+  /// No description provided for @bookingBirthDateHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngày'**
+  String get bookingBirthDateHint;
+
+  /// No description provided for @bookingBirthDateRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngày sinh'**
+  String get bookingBirthDateRequired;
+
+  /// No description provided for @bookingSymptomsHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ: đau vai gáy khoảng một tuần'**
+  String get bookingSymptomsHint;
+
+  /// No description provided for @bookingSymptomsRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui lòng mô tả tình trạng bệnh'**
+  String get bookingSymptomsRequired;
+
+  /// No description provided for @bookingSymptomsTooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối đa 500 ký tự'**
+  String get bookingSymptomsTooLong;
+
+  /// No description provided for @bookingChoose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn'**
+  String get bookingChoose;
+
+  /// No description provided for @bookingClinicRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui lòng chọn bệnh viện hoặc phòng khám'**
+  String get bookingClinicRequired;
+
+  /// No description provided for @bookingNextSchedule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục chọn lịch'**
+  String get bookingNextSchedule;
+
+  /// No description provided for @bookingNextReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục kiểm tra'**
+  String get bookingNextReview;
+
+  /// No description provided for @bookingConfirmAndPay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận và thanh toán'**
+  String get bookingConfirmAndPay;
+
+  /// No description provided for @bookingDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày khám'**
+  String get bookingDate;
+
+  /// No description provided for @bookingHour.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ khám'**
+  String get bookingHour;
+
+  /// No description provided for @bookingMorning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Buổi sáng'**
+  String get bookingMorning;
+
+  /// No description provided for @bookingAfternoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Buổi chiều'**
+  String get bookingAfternoon;
+
+  /// No description provided for @bookingFullSlotHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ gạch ngang là đã kín chỗ.'**
+  String get bookingFullSlotHint;
+
+  /// No description provided for @bookingNoSlots.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày này không có giờ khám. Vui lòng chọn ngày khác.'**
+  String get bookingNoSlots;
+
+  /// No description provided for @bookingSelectedTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch đã chọn'**
+  String get bookingSelectedTime;
+
+  /// No description provided for @bookingEdit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa'**
+  String get bookingEdit;
+
+  /// No description provided for @bookingCost.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi phí'**
+  String get bookingCost;
+
+  /// No description provided for @bookingInsuranceNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mang thẻ BHYT hoặc CCCD khi đến khám. Phần BHYT chi trả được tính tại quầy.'**
+  String get bookingInsuranceNote;
+
+  /// No description provided for @bookingConsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đồng ý cho phòng khám sử dụng thông tin sức khỏe này để khám bệnh.'**
+  String get bookingConsent;
+
+  /// No description provided for @bookingSlotTaken.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ này vừa có người đặt. Vui lòng chọn giờ khác.'**
+  String get bookingSlotTaken;
+
+  /// No description provided for @paymentHoldLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ chỗ còn {time}'**
+  String paymentHoldLeft(String time);
+
+  /// No description provided for @paymentScan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quét VietQR để thanh toán'**
+  String get paymentScan;
+
+  /// No description provided for @paymentSampleQr.
+  ///
+  /// In vi, this message translates to:
+  /// **'QR mẫu, không dùng để thanh toán'**
+  String get paymentSampleQr;
+
+  /// No description provided for @paymentSaveQr.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải mã QR về máy'**
+  String get paymentSaveQr;
+
+  /// No description provided for @paymentQrSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu mã QR vào thư viện ảnh'**
+  String get paymentQrSaved;
+
+  /// No description provided for @paymentQrSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lưu được mã QR. Hãy kiểm tra quyền truy cập ảnh.'**
+  String get paymentQrSaveFailed;
+
+  /// No description provided for @paymentBank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngân hàng'**
+  String get paymentBank;
+
+  /// No description provided for @paymentAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số tài khoản'**
+  String get paymentAccount;
+
+  /// No description provided for @paymentContent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung'**
+  String get paymentContent;
+
+  /// No description provided for @paymentCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chép'**
+  String get paymentCopy;
+
+  /// No description provided for @paymentCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chép'**
+  String get paymentCopied;
+
+  /// No description provided for @paymentHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ đúng nội dung chuyển khoản để được xác nhận tự động.'**
+  String get paymentHint;
+
+  /// No description provided for @paymentCheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra thanh toán'**
+  String get paymentCheck;
+
+  /// No description provided for @paymentNotReceived.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nhận được tiền. Vui lòng thử lại sau ít phút.'**
+  String get paymentNotReceived;
+
+  /// No description provided for @paymentExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hết thời gian giữ chỗ. Vui lòng đặt lại.'**
+  String get paymentExpired;
+
+  /// No description provided for @ticketTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'PHIẾU KHÁM BỆNH'**
+  String get ticketTitle;
+
+  /// No description provided for @ticketSample.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản mẫu, không có giá trị sử dụng'**
+  String get ticketSample;
+
+  /// No description provided for @ticketPaidStamp.
+  ///
+  /// In vi, this message translates to:
+  /// **'ĐÃ THANH TOÁN'**
+  String get ticketPaidStamp;
+
+  /// No description provided for @ticketShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải hoặc chia sẻ PDF'**
+  String get ticketShare;
+
+  /// No description provided for @ticketShareFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được phiếu khám. Vui lòng thử lại.'**
+  String get ticketShareFailed;
+
+  /// No description provided for @ticketConfirmed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch khám đã được xác nhận'**
+  String get ticketConfirmed;
+
+  /// No description provided for @ticketPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thanh toán, đang chờ xếp bác sĩ'**
+  String get ticketPending;
+
+  /// No description provided for @ticketPendingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu khám sẽ có khi phòng khám xác nhận lịch.'**
+  String get ticketPendingHint;
+
+  /// No description provided for @ticketBackToList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Về danh sách lịch hẹn'**
+  String get ticketBackToList;
+
+  /// No description provided for @cancelTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy lịch hẹn này?'**
+  String get cancelTitle;
+
+  /// No description provided for @cancelReasonLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lý do hủy'**
+  String get cancelReasonLabel;
+
+  /// No description provided for @cancelReasonBusy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bận việc đột xuất'**
+  String get cancelReasonBusy;
+
+  /// No description provided for @cancelReasonSchedule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Muốn đổi ngày hoặc bác sĩ'**
+  String get cancelReasonSchedule;
+
+  /// No description provided for @cancelReasonRecovered.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã khỏi bệnh'**
+  String get cancelReasonRecovered;
+
+  /// No description provided for @cancelReasonOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lý do khác'**
+  String get cancelReasonOther;
+
+  /// No description provided for @cancelWillRefund.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy trước giờ khám ít nhất 24 giờ nên bạn được hoàn toàn bộ.'**
+  String get cancelWillRefund;
+
+  /// No description provided for @cancelNoRefund.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn dưới 24 giờ tới giờ khám nên không tự động hoàn tiền. Vui lòng liên hệ phòng khám.'**
+  String get cancelNoRefund;
+
+  /// No description provided for @cancelKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lịch'**
+  String get cancelKeep;
+
+  /// No description provided for @cancelSuccess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy lịch hẹn'**
+  String get cancelSuccess;
+
+  /// No description provided for @rescheduleHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn được đổi lịch 1 lần, trước giờ khám ít nhất 24 giờ.'**
+  String get rescheduleHint;
+
+  /// No description provided for @rescheduleCurrent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch hiện tại'**
+  String get rescheduleCurrent;
+
+  /// No description provided for @rescheduleConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận đổi lịch'**
+  String get rescheduleConfirm;
+
+  /// No description provided for @rescheduleSuccess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đổi lịch hẹn'**
+  String get rescheduleSuccess;
+
+  /// No description provided for @appointmentNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy lịch hẹn'**
+  String get appointmentNotFound;
+
+  /// No description provided for @appointmentNotAllowed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch hẹn này không còn thực hiện được thao tác đó.'**
+  String get appointmentNotAllowed;
+
+  /// No description provided for @appointmentInsurance.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảo hiểm y tế'**
+  String get appointmentInsurance;
+
+  /// No description provided for @insuranceYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có'**
+  String get insuranceYes;
+
+  /// No description provided for @insuranceNo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không'**
+  String get insuranceNo;
+
+  /// No description provided for @bookingInsuranceRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui lòng chọn có hoặc không'**
+  String get bookingInsuranceRequired;
+
+  /// No description provided for @weekPrevious.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuần trước'**
+  String get weekPrevious;
+
+  /// No description provided for @weekNext.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuần sau'**
+  String get weekNext;
+
+  /// No description provided for @bookingDayCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đặt {count} lịch'**
+  String bookingDayCount(String count);
+
+  /// No description provided for @bookingDayCountHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số trong vòng tròn là số lịch bạn đã đặt ngày đó.'**
+  String get bookingDayCountHint;
+
+  /// No description provided for @ticketScanHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa mã này tại quầy tiếp nhận'**
+  String get ticketScanHint;
+
+  /// No description provided for @cancelExplainExpiry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nhận được thanh toán trong thời gian giữ chỗ.'**
+  String get cancelExplainExpiry;
+
+  /// No description provided for @cancelExplainNoShow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không đến khám theo lịch hẹn.'**
+  String get cancelExplainNoShow;
+
+  /// No description provided for @cancelExplainUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thông tin lý do. Vui lòng liên hệ phòng khám.'**
+  String get cancelExplainUnknown;
+
+  /// No description provided for @clinicSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm tên hoặc khu vực'**
+  String get clinicSearchHint;
+
+  /// No description provided for @departmentSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm chuyên khoa'**
+  String get departmentSearchHint;
+
+  /// No description provided for @searchNoResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy kết quả phù hợp'**
+  String get searchNoResult;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa từ khóa'**
+  String get searchClear;
+
+  /// No description provided for @symptomCheck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra triệu chứng'**
+  String get symptomCheck;
+
+  /// No description provided for @symptomCheckHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa biết khám khoa nào? Chọn triệu chứng để được gợi ý.'**
+  String get symptomCheckHint;
+
+  /// No description provided for @symptomSearchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm triệu chứng'**
+  String get symptomSearchHint;
+
+  /// No description provided for @symptomSelectedCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chọn {count} triệu chứng'**
+  String symptomSelectedCount(String count);
+
+  /// No description provided for @symptomClearAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ chọn hết'**
+  String get symptomClearAll;
+
+  /// No description provided for @symptomConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem chuyên khoa phù hợp'**
+  String get symptomConfirm;
+
+  /// No description provided for @symptomUrgent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chọn dấu hiệu có thể nguy hiểm. Nếu đang nặng hoặc đến đột ngột, hãy gọi 115 hoặc tới cấp cứu ngay, đừng chờ lịch hẹn.'**
+  String get symptomUrgent;
+
+  /// No description provided for @symptomResultTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chuyên khoa nên khám'**
+  String get symptomResultTitle;
+
+  /// No description provided for @symptomBestMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phù hợp nhất'**
+  String get symptomBestMatch;
+
+  /// No description provided for @symptomNoMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa gợi ý được chuyên khoa. Vui lòng liên hệ phòng khám.'**
+  String get symptomNoMatch;
+
+  /// No description provided for @symptomDisclaimer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý chỉ giúp chọn chuyên khoa, không thay cho chẩn đoán của bác sĩ.'**
+  String get symptomDisclaimer;
+
+  /// No description provided for @symptomUseDepartment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn chuyên khoa này'**
+  String get symptomUseDepartment;
+
+  /// No description provided for @doctorAnyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiếu khám có sau khi phòng khám xếp xong bác sĩ.'**
+  String get doctorAnyHint;
+
+  /// No description provided for @doctorChosenHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có phiếu khám ngay sau khi thanh toán.'**
+  String get doctorChosenHint;
+
+  /// No description provided for @doctorConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận bác sĩ'**
+  String get doctorConfirm;
 }
 
 class _AppLocalizationsDelegate

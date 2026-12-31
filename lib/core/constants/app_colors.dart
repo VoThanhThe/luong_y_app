@@ -16,4 +16,14 @@ class AppColors {
   static Color yellowColor = const Color(0xffFFD700);
   static Color blueColor = const Color(0xff30AFFF);
   static Color orangeColor = const Color(0xffFF9D50);
+
+  // Khung trạng thái lịch hẹn: nền nhạt và chữ đậm cùng tông.
+  static Color pendingTintColor = const Color(0xffFFE8D3);
+  static Color pendingInkColor = const Color(0xff8A4300);
+  static Color confirmedTintColor = const Color(0xffD3F0F2);
+  static Color confirmedInkColor = const Color(0xff07626C);
+  static Color completedTintColor = const Color(0xffD9F3E0);
+  static Color completedInkColor = const Color(0xff1C6632);
+  static Color cancelledTintColor = const Color(0xffFDE0E0);
+  static Color cancelledInkColor = const Color(0xffA61B1B);
 }

@@ -51,7 +51,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: Column(
               children: [
                 Expanded(
-                  child: Image.asset(AppImages.doctor, fit: BoxFit.fitHeight),
+                  child: Image.asset(AppImages.doctor, fit: BoxFit.contain),
                 ),
                 Padding(
                   padding: const EdgeInsets.only(

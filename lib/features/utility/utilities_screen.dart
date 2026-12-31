@@ -36,13 +36,19 @@ class UtilitiesScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(30),
-                      child: CachedNetworkImage(
-                        imageUrl:
-                            'https://i.pinimg.com/736x/a4/81/63/a481639243e8b1cc2579be1e480f2dec.jpg',
-                        width: 60,
-                        height: 60,
+                    Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.primaryDarkColor, width: 2.5),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(30),
+                        child: CachedNetworkImage(
+                          imageUrl:
+                              'https://i.pinimg.com/736x/55/52/80/5552805b6263fc626e8cea195b98e00a.jpg',
+                          width: 60,
+                          height: 60,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 16),

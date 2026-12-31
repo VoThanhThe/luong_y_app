@@ -378,9 +378,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noNotificationsYet => 'No notifications yet';
 
   @override
-  String get appointmentsPlaceholder => 'Appointments screen';
-
-  @override
   String get language => 'Language';
 
   @override
@@ -564,4 +561,489 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeLanguageSuccess => 'Language switched';
+
+  @override
+  String get appointmentTabPending => 'Pending';
+
+  @override
+  String get appointmentTabConfirmed => 'Upcoming';
+
+  @override
+  String get appointmentTabCompleted => 'Completed';
+
+  @override
+  String get appointmentTabCancelled => 'Cancelled';
+
+  @override
+  String get appointmentUnpaid => 'Unpaid';
+
+  @override
+  String get appointmentPaid => 'Paid';
+
+  @override
+  String get appointmentToday => 'Today';
+
+  @override
+  String get appointmentTomorrow => 'Tomorrow';
+
+  @override
+  String appointmentDaysLeft(String days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get appointmentHasResult => 'Results ready';
+
+  @override
+  String get appointmentWaitingResult => 'Results pending';
+
+  @override
+  String get cancelledByPatient => 'Cancelled by you';
+
+  @override
+  String get cancelledByClinic => 'Declined by clinic';
+
+  @override
+  String get cancelledByExpiry => 'Payment expired';
+
+  @override
+  String get cancelledByNoShow => 'No show';
+
+  @override
+  String get appointmentNoteAwaitingPayment =>
+      'Pay to confirm this appointment.';
+
+  @override
+  String get appointmentNotePending =>
+      'The clinic is assigning a doctor for you.';
+
+  @override
+  String get appointmentNoteConfirmed =>
+      'Arrive 15 minutes early and show your ticket at the desk.';
+
+  @override
+  String appointmentPatient(String name) {
+    return 'Patient: $name';
+  }
+
+  @override
+  String get appointmentEmpty => 'No appointments yet';
+
+  @override
+  String get appointmentLoadFailed =>
+      'Could not load appointments. Please try again.';
+
+  @override
+  String get appointmentBookNew => 'Book an appointment';
+
+  @override
+  String get appointmentCancel => 'Cancel';
+
+  @override
+  String get appointmentPay => 'Pay';
+
+  @override
+  String get appointmentReschedule => 'Reschedule';
+
+  @override
+  String get appointmentTicket => 'Ticket';
+
+  @override
+  String get appointmentRebook => 'Book again';
+
+  @override
+  String get appointmentViewResult => 'View results';
+
+  @override
+  String get appointmentDetail => 'Appointment details';
+
+  @override
+  String get appointmentInformation => 'Visit information';
+
+  @override
+  String get appointmentCode => 'Ticket code';
+
+  @override
+  String get appointmentPatientLabel => 'Patient';
+
+  @override
+  String get appointmentDepartment => 'Specialty';
+
+  @override
+  String get appointmentDoctor => 'Doctor';
+
+  @override
+  String get appointmentAnyDoctor => 'Assigned by the clinic';
+
+  @override
+  String get appointmentClinic => 'Hospital/Clinic';
+
+  @override
+  String get appointmentTime => 'Time';
+
+  @override
+  String get appointmentSymptoms => 'Symptoms';
+
+  @override
+  String get appointmentFee => 'Consultation fee';
+
+  @override
+  String get appointmentResult => 'Results';
+
+  @override
+  String get appointmentRefunded => 'Your fee will be refunded.';
+
+  @override
+  String get appointmentNotRefunded =>
+      'Please contact the clinic about your fee.';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get bookingStepInformation => 'Details';
+
+  @override
+  String get bookingStepSchedule => 'Schedule';
+
+  @override
+  String get bookingStepReview => 'Review';
+
+  @override
+  String get bookingStepPayment => 'Payment';
+
+  @override
+  String get bookingStepTicket => 'Ticket';
+
+  @override
+  String get bookingFor => 'Who is this for?';
+
+  @override
+  String get bookingForMe => 'Me';
+
+  @override
+  String get bookingForOther => 'Someone else';
+
+  @override
+  String get bookingFullName => 'Full name';
+
+  @override
+  String get bookingFullNameHint => 'Enter the patient\'s full name';
+
+  @override
+  String get bookingFullNameRequired => 'Please enter the full name';
+
+  @override
+  String get bookingBirthDate => 'Date of birth';
+
+  @override
+  String get bookingBirthDateHint => 'Pick a date';
+
+  @override
+  String get bookingBirthDateRequired => 'Pick a date of birth';
+
+  @override
+  String get bookingSymptomsHint => 'E.g. neck pain for about a week';
+
+  @override
+  String get bookingSymptomsRequired => 'Please describe the symptoms';
+
+  @override
+  String get bookingSymptomsTooLong => '500 characters at most';
+
+  @override
+  String get bookingChoose => 'Choose';
+
+  @override
+  String get bookingClinicRequired => 'Please choose a hospital or clinic';
+
+  @override
+  String get bookingNextSchedule => 'Continue to schedule';
+
+  @override
+  String get bookingNextReview => 'Continue to review';
+
+  @override
+  String get bookingConfirmAndPay => 'Confirm and pay';
+
+  @override
+  String get bookingDate => 'Date';
+
+  @override
+  String get bookingHour => 'Time';
+
+  @override
+  String get bookingMorning => 'Morning';
+
+  @override
+  String get bookingAfternoon => 'Afternoon';
+
+  @override
+  String get bookingFullSlotHint => 'Crossed-out times are fully booked.';
+
+  @override
+  String get bookingNoSlots => 'No times on this day. Please pick another day.';
+
+  @override
+  String get bookingSelectedTime => 'Selected time';
+
+  @override
+  String get bookingEdit => 'Edit';
+
+  @override
+  String get bookingCost => 'Cost';
+
+  @override
+  String get bookingInsuranceNote =>
+      'Bring your insurance or ID card. Insurance coverage is settled at the desk.';
+
+  @override
+  String get bookingConsent =>
+      'I agree that the clinic may use this health information for my care.';
+
+  @override
+  String get bookingSlotTaken =>
+      'This time was just taken. Please pick another.';
+
+  @override
+  String paymentHoldLeft(String time) {
+    return 'Held for $time';
+  }
+
+  @override
+  String get paymentScan => 'Scan VietQR to pay';
+
+  @override
+  String get paymentSampleQr => 'Sample QR, not for payment';
+
+  @override
+  String get paymentSaveQr => 'Save QR code';
+
+  @override
+  String get paymentQrSaved => 'QR code saved to your photos';
+
+  @override
+  String get paymentQrSaveFailed =>
+      'Could not save the QR code. Check photo access.';
+
+  @override
+  String get paymentBank => 'Bank';
+
+  @override
+  String get paymentAccount => 'Account number';
+
+  @override
+  String get paymentContent => 'Reference';
+
+  @override
+  String get paymentCopy => 'Copy';
+
+  @override
+  String get paymentCopied => 'Copied';
+
+  @override
+  String get paymentHint =>
+      'Keep the reference unchanged so the payment is matched automatically.';
+
+  @override
+  String get paymentCheck => 'Check payment';
+
+  @override
+  String get paymentNotReceived =>
+      'Payment not received yet. Please try again in a few minutes.';
+
+  @override
+  String get paymentExpired => 'The hold has expired. Please book again.';
+
+  @override
+  String get ticketTitle => 'MEDICAL VISIT TICKET';
+
+  @override
+  String get ticketSample => 'Sample only, not valid';
+
+  @override
+  String get ticketPaidStamp => 'PAID';
+
+  @override
+  String get ticketShare => 'Save or share PDF';
+
+  @override
+  String get ticketShareFailed =>
+      'Could not open the ticket. Please try again.';
+
+  @override
+  String get ticketConfirmed => 'Your appointment is confirmed';
+
+  @override
+  String get ticketPending => 'Paid, waiting for a doctor';
+
+  @override
+  String get ticketPendingHint =>
+      'Your ticket will be available once the clinic confirms.';
+
+  @override
+  String get ticketBackToList => 'Back to appointments';
+
+  @override
+  String get cancelTitle => 'Cancel this appointment?';
+
+  @override
+  String get cancelReasonLabel => 'Reason';
+
+  @override
+  String get cancelReasonBusy => 'Something came up';
+
+  @override
+  String get cancelReasonSchedule => 'Want another date or doctor';
+
+  @override
+  String get cancelReasonRecovered => 'Feeling better';
+
+  @override
+  String get cancelReasonOther => 'Other';
+
+  @override
+  String get cancelWillRefund =>
+      'You are cancelling at least 24 hours ahead, so you get a full refund.';
+
+  @override
+  String get cancelNoRefund =>
+      'Less than 24 hours remain, so there is no automatic refund. Please contact the clinic.';
+
+  @override
+  String get cancelKeep => 'Keep';
+
+  @override
+  String get cancelSuccess => 'Appointment cancelled';
+
+  @override
+  String get rescheduleHint =>
+      'You can reschedule once, at least 24 hours ahead.';
+
+  @override
+  String get rescheduleCurrent => 'Current time';
+
+  @override
+  String get rescheduleConfirm => 'Confirm new time';
+
+  @override
+  String get rescheduleSuccess => 'Appointment rescheduled';
+
+  @override
+  String get appointmentNotFound => 'Appointment not found';
+
+  @override
+  String get appointmentNotAllowed =>
+      'That action is no longer available for this appointment.';
+
+  @override
+  String get appointmentInsurance => 'Health insurance';
+
+  @override
+  String get insuranceYes => 'Yes';
+
+  @override
+  String get insuranceNo => 'No';
+
+  @override
+  String get bookingInsuranceRequired => 'Please choose yes or no';
+
+  @override
+  String get weekPrevious => 'Previous week';
+
+  @override
+  String get weekNext => 'Next week';
+
+  @override
+  String bookingDayCount(String count) {
+    return 'Already booked: $count';
+  }
+
+  @override
+  String get bookingDayCountHint =>
+      'Circled numbers show how many appointments you have that day.';
+
+  @override
+  String get ticketScanHint => 'Show this code at the reception desk';
+
+  @override
+  String get cancelExplainExpiry =>
+      'Payment was not received while the slot was on hold.';
+
+  @override
+  String get cancelExplainNoShow => 'You did not attend the appointment.';
+
+  @override
+  String get cancelExplainUnknown =>
+      'No reason was given. Please contact the clinic.';
+
+  @override
+  String get clinicSearchHint => 'Search by name or area';
+
+  @override
+  String get departmentSearchHint => 'Search specialties';
+
+  @override
+  String get searchNoResult => 'No matching results';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get symptomCheck => 'Check symptoms';
+
+  @override
+  String get symptomCheckHint =>
+      'Not sure which specialty? Pick your symptoms for a suggestion.';
+
+  @override
+  String get symptomSearchHint => 'Search symptoms';
+
+  @override
+  String symptomSelectedCount(String count) {
+    return '$count selected';
+  }
+
+  @override
+  String get symptomClearAll => 'Clear all';
+
+  @override
+  String get symptomConfirm => 'See matching specialties';
+
+  @override
+  String get symptomUrgent =>
+      'You picked a possible danger sign. If it is severe or came on suddenly, call 115 or go to an emergency room now. Do not wait for an appointment.';
+
+  @override
+  String get symptomResultTitle => 'Suggested specialties';
+
+  @override
+  String get symptomBestMatch => 'Best match';
+
+  @override
+  String get symptomNoMatch =>
+      'No specialty could be suggested. Please contact the clinic.';
+
+  @override
+  String get symptomDisclaimer =>
+      'This only helps you choose a specialty. It does not replace a doctor’s diagnosis.';
+
+  @override
+  String get symptomUseDepartment => 'Choose this specialty';
+
+  @override
+  String get doctorAnyHint =>
+      'Your ticket is ready once the clinic assigns a doctor.';
+
+  @override
+  String get doctorChosenHint => 'Your ticket is ready right after payment.';
+
+  @override
+  String get doctorConfirm => 'Confirm doctor';
 }

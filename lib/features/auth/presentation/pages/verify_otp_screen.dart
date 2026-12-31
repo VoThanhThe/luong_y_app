@@ -122,52 +122,49 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return GestureDetector(
-      onTap: () => _otpController.unfocus(),
-      child: AppScaffold(
-        title: l10n.verifyOtp,
-        isShowBackButton: true,
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppText(
-                  l10n.otpSentToPhone(widget.phoneNumber),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 14),
-                ),
-                const SizedBox(height: 24),
+    return AppScaffold(
+      title: l10n.verifyOtp,
+      isShowBackButton: true,
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(20.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AppText(
+                l10n.otpSentToPhone(widget.phoneNumber),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14),
+              ),
+              const SizedBox(height: 24),
 
-                // Ô nhập mã OTP
-                _buildOtpField(),
-                const SizedBox(height: 16),
+              // Ô nhập mã OTP
+              _buildOtpField(),
+              const SizedBox(height: 16),
 
-                // Gửi lại mã
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AppText(
-                      l10n.otpNotReceived,
-                      style: TextStyle(color: Colors.grey),
-                    ),
-                    AppButton.text(
-                      label: l10n.resend,
-                      onPressed: _sendNewOtpAndShowToast,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      height: 0,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 30),
+              // Gửi lại mã
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppText(
+                    l10n.otpNotReceived,
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                  AppButton.text(
+                    label: l10n.resend,
+                    onPressed: _sendNewOtpAndShowToast,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    height: 0,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 30),
 
-                // Nút Xác thực
-                AppButton(label: l10n.verify, onPressed: _verifyAndNavigate),
-              ],
-            ),
+              // Nút Xác thực
+              AppButton(label: l10n.verify, onPressed: _verifyAndNavigate),
+            ],
           ),
         ),
       ),

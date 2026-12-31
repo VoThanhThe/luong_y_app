@@ -408,7 +408,8 @@ void main() {
         const Offset(0, -400),
       );
       await settle(tester);
-      await tester.tap(find.byIcon(Icons.qr_code_scanner));
+      // Trang chủ có hai nút quét, nút ở thanh trên đang che nút còn lại.
+      await tester.tap(find.byIcon(Icons.qr_code_scanner).hitTestable().first);
       await settle(tester);
       expect(find.byType(BarcodeScanScreen), findsOneWidget);
       expect(find.byType(BottomNavigationBar), findsNothing);

@@ -54,7 +54,9 @@ class ProfileCustomAppBar extends StatelessWidget {
                       borderRadius: BorderRadius.circular(100),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.blackColor.withAlpha((0.05 * 255).toInt()),
+                          color: AppColors.blackColor.withAlpha(
+                            (0.05 * 255).toInt(),
+                          ),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -63,7 +65,7 @@ class ProfileCustomAppBar extends StatelessWidget {
                     child: CircleAvatar(
                       radius: 16,
                       backgroundImage: NetworkImage(
-                        'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+                        'https://i.pinimg.com/736x/55/52/80/5552805b6263fc626e8cea195b98e00a.jpg',
                       ),
                     ),
                   ),

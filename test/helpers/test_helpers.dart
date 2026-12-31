@@ -4,12 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:luong_y_app/core/di/injector.dart';
 import 'package:luong_y_app/core/localization/l10n_extension.dart';
 import 'package:luong_y_app/core/storage/app_preferences.dart';
+import 'package:luong_y_app/features/appointment/domain/repositories/appointment_repository.dart';
 import 'package:luong_y_app/features/auth/domain/entities/auth_session.dart';
 import 'package:luong_y_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
+
+class MockAppointmentRepository extends Mock implements AppointmentRepository {}
 
 const testUser = AuthUser(
   id: '1',

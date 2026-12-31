@@ -379,9 +379,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noNotificationsYet => 'Chưa có thông báo nào';
 
   @override
-  String get appointmentsPlaceholder => 'Màn hình Lịch hẹn';
-
-  @override
   String get language => 'Ngôn ngữ';
 
   @override
@@ -567,4 +564,487 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get changeLanguageSuccess => 'Đã chuyển sang ngôn ngữ mới';
+
+  @override
+  String get appointmentTabPending => 'Chờ duyệt';
+
+  @override
+  String get appointmentTabConfirmed => 'Chờ tiếp nhận';
+
+  @override
+  String get appointmentTabCompleted => 'Hoàn tất';
+
+  @override
+  String get appointmentTabCancelled => 'Đã hủy';
+
+  @override
+  String get appointmentUnpaid => 'Chưa thanh toán';
+
+  @override
+  String get appointmentPaid => 'Đã thanh toán';
+
+  @override
+  String get appointmentToday => 'Hôm nay';
+
+  @override
+  String get appointmentTomorrow => 'Ngày mai';
+
+  @override
+  String appointmentDaysLeft(String days) {
+    return 'Còn $days ngày';
+  }
+
+  @override
+  String get appointmentHasResult => 'Có kết quả';
+
+  @override
+  String get appointmentWaitingResult => 'Chờ kết quả';
+
+  @override
+  String get cancelledByPatient => 'Bạn đã hủy';
+
+  @override
+  String get cancelledByClinic => 'Phòng khám từ chối';
+
+  @override
+  String get cancelledByExpiry => 'Hết hạn thanh toán';
+
+  @override
+  String get cancelledByNoShow => 'Không đến';
+
+  @override
+  String get appointmentNoteAwaitingPayment => 'Thanh toán để xác nhận lịch.';
+
+  @override
+  String get appointmentNotePending => 'Phòng khám đang xếp bác sĩ cho bạn.';
+
+  @override
+  String get appointmentNoteConfirmed =>
+      'Đến trước 15 phút, đưa phiếu khám tại quầy.';
+
+  @override
+  String appointmentPatient(String name) {
+    return 'Người khám: $name';
+  }
+
+  @override
+  String get appointmentEmpty => 'Chưa có lịch hẹn nào';
+
+  @override
+  String get appointmentLoadFailed =>
+      'Không tải được lịch hẹn. Vui lòng thử lại.';
+
+  @override
+  String get appointmentBookNew => 'Đặt lịch khám';
+
+  @override
+  String get appointmentCancel => 'Hủy lịch';
+
+  @override
+  String get appointmentPay => 'Thanh toán';
+
+  @override
+  String get appointmentReschedule => 'Đổi lịch';
+
+  @override
+  String get appointmentTicket => 'Phiếu khám';
+
+  @override
+  String get appointmentRebook => 'Đặt lại';
+
+  @override
+  String get appointmentViewResult => 'Xem kết quả';
+
+  @override
+  String get appointmentDetail => 'Chi tiết lịch hẹn';
+
+  @override
+  String get appointmentInformation => 'Thông tin khám';
+
+  @override
+  String get appointmentCode => 'Mã phiếu';
+
+  @override
+  String get appointmentPatientLabel => 'Người khám';
+
+  @override
+  String get appointmentDepartment => 'Chuyên khoa';
+
+  @override
+  String get appointmentDoctor => 'Bác sĩ';
+
+  @override
+  String get appointmentAnyDoctor => 'Phòng khám sắp xếp bác sĩ';
+
+  @override
+  String get appointmentClinic => 'Bệnh viện/Phòng khám';
+
+  @override
+  String get appointmentTime => 'Thời gian';
+
+  @override
+  String get appointmentSymptoms => 'Tình trạng bệnh';
+
+  @override
+  String get appointmentFee => 'Phí khám';
+
+  @override
+  String get appointmentResult => 'Kết quả khám';
+
+  @override
+  String get appointmentRefunded => 'Tiền khám được hoàn lại.';
+
+  @override
+  String get appointmentNotRefunded =>
+      'Vui lòng liên hệ phòng khám về tiền khám.';
+
+  @override
+  String get gender => 'Giới tính';
+
+  @override
+  String get genderMale => 'Nam';
+
+  @override
+  String get genderFemale => 'Nữ';
+
+  @override
+  String get bookingStepInformation => 'Thông tin';
+
+  @override
+  String get bookingStepSchedule => 'Chọn lịch';
+
+  @override
+  String get bookingStepReview => 'Kiểm tra';
+
+  @override
+  String get bookingStepPayment => 'Thanh toán';
+
+  @override
+  String get bookingStepTicket => 'Phiếu khám';
+
+  @override
+  String get bookingFor => 'Đặt cho ai?';
+
+  @override
+  String get bookingForMe => 'Tôi';
+
+  @override
+  String get bookingForOther => 'Người khác';
+
+  @override
+  String get bookingFullName => 'Họ và tên';
+
+  @override
+  String get bookingFullNameHint => 'Nhập họ và tên người khám';
+
+  @override
+  String get bookingFullNameRequired => 'Vui lòng nhập họ và tên';
+
+  @override
+  String get bookingBirthDate => 'Ngày sinh';
+
+  @override
+  String get bookingBirthDateHint => 'Chọn ngày';
+
+  @override
+  String get bookingBirthDateRequired => 'Chọn ngày sinh';
+
+  @override
+  String get bookingSymptomsHint => 'Ví dụ: đau vai gáy khoảng một tuần';
+
+  @override
+  String get bookingSymptomsRequired => 'Vui lòng mô tả tình trạng bệnh';
+
+  @override
+  String get bookingSymptomsTooLong => 'Tối đa 500 ký tự';
+
+  @override
+  String get bookingChoose => 'Chọn';
+
+  @override
+  String get bookingClinicRequired => 'Vui lòng chọn bệnh viện hoặc phòng khám';
+
+  @override
+  String get bookingNextSchedule => 'Tiếp tục chọn lịch';
+
+  @override
+  String get bookingNextReview => 'Tiếp tục kiểm tra';
+
+  @override
+  String get bookingConfirmAndPay => 'Xác nhận và thanh toán';
+
+  @override
+  String get bookingDate => 'Ngày khám';
+
+  @override
+  String get bookingHour => 'Giờ khám';
+
+  @override
+  String get bookingMorning => 'Buổi sáng';
+
+  @override
+  String get bookingAfternoon => 'Buổi chiều';
+
+  @override
+  String get bookingFullSlotHint => 'Giờ gạch ngang là đã kín chỗ.';
+
+  @override
+  String get bookingNoSlots =>
+      'Ngày này không có giờ khám. Vui lòng chọn ngày khác.';
+
+  @override
+  String get bookingSelectedTime => 'Lịch đã chọn';
+
+  @override
+  String get bookingEdit => 'Sửa';
+
+  @override
+  String get bookingCost => 'Chi phí';
+
+  @override
+  String get bookingInsuranceNote =>
+      'Mang thẻ BHYT hoặc CCCD khi đến khám. Phần BHYT chi trả được tính tại quầy.';
+
+  @override
+  String get bookingConsent =>
+      'Tôi đồng ý cho phòng khám sử dụng thông tin sức khỏe này để khám bệnh.';
+
+  @override
+  String get bookingSlotTaken =>
+      'Giờ này vừa có người đặt. Vui lòng chọn giờ khác.';
+
+  @override
+  String paymentHoldLeft(String time) {
+    return 'Giữ chỗ còn $time';
+  }
+
+  @override
+  String get paymentScan => 'Quét VietQR để thanh toán';
+
+  @override
+  String get paymentSampleQr => 'QR mẫu, không dùng để thanh toán';
+
+  @override
+  String get paymentSaveQr => 'Tải mã QR về máy';
+
+  @override
+  String get paymentQrSaved => 'Đã lưu mã QR vào thư viện ảnh';
+
+  @override
+  String get paymentQrSaveFailed =>
+      'Không lưu được mã QR. Hãy kiểm tra quyền truy cập ảnh.';
+
+  @override
+  String get paymentBank => 'Ngân hàng';
+
+  @override
+  String get paymentAccount => 'Số tài khoản';
+
+  @override
+  String get paymentContent => 'Nội dung';
+
+  @override
+  String get paymentCopy => 'Chép';
+
+  @override
+  String get paymentCopied => 'Đã chép';
+
+  @override
+  String get paymentHint =>
+      'Giữ đúng nội dung chuyển khoản để được xác nhận tự động.';
+
+  @override
+  String get paymentCheck => 'Kiểm tra thanh toán';
+
+  @override
+  String get paymentNotReceived =>
+      'Chưa nhận được tiền. Vui lòng thử lại sau ít phút.';
+
+  @override
+  String get paymentExpired => 'Đã hết thời gian giữ chỗ. Vui lòng đặt lại.';
+
+  @override
+  String get ticketTitle => 'PHIẾU KHÁM BỆNH';
+
+  @override
+  String get ticketSample => 'Bản mẫu, không có giá trị sử dụng';
+
+  @override
+  String get ticketPaidStamp => 'ĐÃ THANH TOÁN';
+
+  @override
+  String get ticketShare => 'Tải hoặc chia sẻ PDF';
+
+  @override
+  String get ticketShareFailed => 'Không mở được phiếu khám. Vui lòng thử lại.';
+
+  @override
+  String get ticketConfirmed => 'Lịch khám đã được xác nhận';
+
+  @override
+  String get ticketPending => 'Đã thanh toán, đang chờ xếp bác sĩ';
+
+  @override
+  String get ticketPendingHint =>
+      'Phiếu khám sẽ có khi phòng khám xác nhận lịch.';
+
+  @override
+  String get ticketBackToList => 'Về danh sách lịch hẹn';
+
+  @override
+  String get cancelTitle => 'Hủy lịch hẹn này?';
+
+  @override
+  String get cancelReasonLabel => 'Lý do hủy';
+
+  @override
+  String get cancelReasonBusy => 'Bận việc đột xuất';
+
+  @override
+  String get cancelReasonSchedule => 'Muốn đổi ngày hoặc bác sĩ';
+
+  @override
+  String get cancelReasonRecovered => 'Đã khỏi bệnh';
+
+  @override
+  String get cancelReasonOther => 'Lý do khác';
+
+  @override
+  String get cancelWillRefund =>
+      'Hủy trước giờ khám ít nhất 24 giờ nên bạn được hoàn toàn bộ.';
+
+  @override
+  String get cancelNoRefund =>
+      'Còn dưới 24 giờ tới giờ khám nên không tự động hoàn tiền. Vui lòng liên hệ phòng khám.';
+
+  @override
+  String get cancelKeep => 'Giữ lịch';
+
+  @override
+  String get cancelSuccess => 'Đã hủy lịch hẹn';
+
+  @override
+  String get rescheduleHint =>
+      'Bạn được đổi lịch 1 lần, trước giờ khám ít nhất 24 giờ.';
+
+  @override
+  String get rescheduleCurrent => 'Lịch hiện tại';
+
+  @override
+  String get rescheduleConfirm => 'Xác nhận đổi lịch';
+
+  @override
+  String get rescheduleSuccess => 'Đã đổi lịch hẹn';
+
+  @override
+  String get appointmentNotFound => 'Không tìm thấy lịch hẹn';
+
+  @override
+  String get appointmentNotAllowed =>
+      'Lịch hẹn này không còn thực hiện được thao tác đó.';
+
+  @override
+  String get appointmentInsurance => 'Bảo hiểm y tế';
+
+  @override
+  String get insuranceYes => 'Có';
+
+  @override
+  String get insuranceNo => 'Không';
+
+  @override
+  String get bookingInsuranceRequired => 'Vui lòng chọn có hoặc không';
+
+  @override
+  String get weekPrevious => 'Tuần trước';
+
+  @override
+  String get weekNext => 'Tuần sau';
+
+  @override
+  String bookingDayCount(String count) {
+    return 'Đã đặt $count lịch';
+  }
+
+  @override
+  String get bookingDayCountHint =>
+      'Số trong vòng tròn là số lịch bạn đã đặt ngày đó.';
+
+  @override
+  String get ticketScanHint => 'Đưa mã này tại quầy tiếp nhận';
+
+  @override
+  String get cancelExplainExpiry =>
+      'Chưa nhận được thanh toán trong thời gian giữ chỗ.';
+
+  @override
+  String get cancelExplainNoShow => 'Bạn không đến khám theo lịch hẹn.';
+
+  @override
+  String get cancelExplainUnknown =>
+      'Chưa có thông tin lý do. Vui lòng liên hệ phòng khám.';
+
+  @override
+  String get clinicSearchHint => 'Tìm tên hoặc khu vực';
+
+  @override
+  String get departmentSearchHint => 'Tìm chuyên khoa';
+
+  @override
+  String get searchNoResult => 'Không tìm thấy kết quả phù hợp';
+
+  @override
+  String get searchClear => 'Xóa từ khóa';
+
+  @override
+  String get symptomCheck => 'Kiểm tra triệu chứng';
+
+  @override
+  String get symptomCheckHint =>
+      'Chưa biết khám khoa nào? Chọn triệu chứng để được gợi ý.';
+
+  @override
+  String get symptomSearchHint => 'Tìm triệu chứng';
+
+  @override
+  String symptomSelectedCount(String count) {
+    return 'Đã chọn $count triệu chứng';
+  }
+
+  @override
+  String get symptomClearAll => 'Bỏ chọn hết';
+
+  @override
+  String get symptomConfirm => 'Xem chuyên khoa phù hợp';
+
+  @override
+  String get symptomUrgent =>
+      'Bạn chọn dấu hiệu có thể nguy hiểm. Nếu đang nặng hoặc đến đột ngột, hãy gọi 115 hoặc tới cấp cứu ngay, đừng chờ lịch hẹn.';
+
+  @override
+  String get symptomResultTitle => 'Chuyên khoa nên khám';
+
+  @override
+  String get symptomBestMatch => 'Phù hợp nhất';
+
+  @override
+  String get symptomNoMatch =>
+      'Chưa gợi ý được chuyên khoa. Vui lòng liên hệ phòng khám.';
+
+  @override
+  String get symptomDisclaimer =>
+      'Gợi ý chỉ giúp chọn chuyên khoa, không thay cho chẩn đoán của bác sĩ.';
+
+  @override
+  String get symptomUseDepartment => 'Chọn chuyên khoa này';
+
+  @override
+  String get doctorAnyHint =>
+      'Phiếu khám có sau khi phòng khám xếp xong bác sĩ.';
+
+  @override
+  String get doctorChosenHint => 'Có phiếu khám ngay sau khi thanh toán.';
+
+  @override
+  String get doctorConfirm => 'Xác nhận bác sĩ';
 }

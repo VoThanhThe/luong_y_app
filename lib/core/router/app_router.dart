@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/appointment/appointment_screen.dart';
+import '../../features/appointment/domain/entities/booking.dart';
+import '../../features/appointment/presentation/screens/appointment_detail_screen.dart';
+import '../../features/appointment/presentation/screens/appointment_payment_screen.dart';
+import '../../features/appointment/presentation/screens/appointment_screen.dart';
+import '../../features/appointment/presentation/screens/appointment_ticket_screen.dart';
+import '../../features/appointment/presentation/screens/booking_screen.dart';
+import '../../features/appointment/presentation/screens/catalog_picker_screen.dart';
+import '../../features/appointment/presentation/screens/doctor_picker_screen.dart';
+import '../../features/appointment/presentation/screens/reschedule_screen.dart';
+import '../../features/appointment/presentation/screens/symptom_check_screen.dart';
 import '../../features/auth/presentation/pages/change_password_screen.dart';
 import '../../features/auth/presentation/pages/forgot_password_screen.dart';
 import '../../features/auth/presentation/pages/login_screen.dart';
@@ -60,6 +69,28 @@ GoRouter createAppRouter({
     path: path,
     parentNavigatorKey: rootKey,
     builder: (_, _) => screen,
+  );
+
+  // Màn của một lịch hẹn, `id` lấy từ đường dẫn.
+  GoRoute appointment(
+    String path,
+    Widget Function(String id, Object? extra) builder,
+  ) => GoRoute(
+    path: path,
+    parentNavigatorKey: rootKey,
+    builder: (_, state) => builder(state.pathParameters['id']!, state.extra),
+  );
+
+  // Danh sách chọn truyền qua `extra`; mở thẳng bằng đường dẫn thì về đặt lịch.
+  GoRoute catalogPicker(String path, CatalogPickerKind kind) => GoRoute(
+    path: path,
+    parentNavigatorKey: rootKey,
+    redirect: (_, state) =>
+        state.extra is CatalogPickerArgs ? null : AppRoutes.booking,
+    builder: (_, state) => CatalogPickerScreen(
+      kind: kind,
+      args: state.extra! as CatalogPickerArgs,
+    ),
   );
 
   StatefulShellBranch tab(
@@ -134,7 +165,54 @@ GoRouter createAppRouter({
           tab(AppRoutes.home, const HomeScreen(), [
             fullScreen('scan', const BarcodeScanScreen()),
           ]),
-          tab(AppRoutes.appointments, const AppointmentScreen()),
+          tab(AppRoutes.appointments, const AppointmentScreen(), [
+            // Đứng trước `:id` để "booking" không bị hiểu là mã lịch.
+            GoRoute(
+              path: 'booking',
+              parentNavigatorKey: rootKey,
+              builder: (_, state) => BookingScreen(
+                // Thông tin sức khoẻ chỉ truyền qua `extra`.
+                initialDraft: state.extra is BookingDraft
+                    ? state.extra! as BookingDraft
+                    : null,
+              ),
+            ),
+            catalogPicker('booking/clinic', CatalogPickerKind.clinic),
+            catalogPicker('booking/department', CatalogPickerKind.department),
+            GoRoute(
+              path: 'booking/doctor',
+              parentNavigatorKey: rootKey,
+              redirect: (_, state) =>
+                  state.extra is DoctorPickerArgs ? null : AppRoutes.booking,
+              builder: (_, state) =>
+                  DoctorPickerScreen(args: state.extra! as DoctorPickerArgs),
+            ),
+            GoRoute(
+              path: 'booking/symptoms',
+              parentNavigatorKey: rootKey,
+              redirect: (_, state) =>
+                  state.extra is SymptomCheckArgs ? null : AppRoutes.booking,
+              builder: (_, state) =>
+                  SymptomCheckScreen(args: state.extra! as SymptomCheckArgs),
+            ),
+            appointment(
+              ':id',
+              (id, extra) => AppointmentDetailScreen(
+                id: id,
+                startsCancelling: extra == true,
+              ),
+            ),
+            appointment(
+              ':id/payment',
+              (id, _) => AppointmentPaymentScreen(id: id),
+            ),
+            appointment(
+              ':id/ticket',
+              (id, extra) =>
+                  AppointmentTicketScreen(id: id, isNew: extra == true),
+            ),
+            appointment(':id/reschedule', (id, _) => RescheduleScreen(id: id)),
+          ]),
           tab(AppRoutes.utilities, const UtilitiesScreen(), [
             fullScreen('change-password', const ChangePasswordScreen()),
             fullScreen('faq', const FAQScreen()),

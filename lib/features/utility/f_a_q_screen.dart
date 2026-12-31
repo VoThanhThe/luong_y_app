@@ -2,17 +2,11 @@ import 'package:flutter/material.dart';
 import '../../core/localization/l10n_extension.dart';
 import '../../core/constants/app_colors.dart';
 import '../../shared/widgets/app_scaffold.dart';
+import '../../shared/widgets/app_search.dart';
 import '../../shared/widgets/app_text.dart';
 
-class FAQScreen extends StatefulWidget {
+class FAQScreen extends StatelessWidget {
   const FAQScreen({super.key});
-
-  @override
-  State<FAQScreen> createState() => _FAQScreenState();
-}
-
-class _FAQScreenState extends State<FAQScreen> {
-  final TextEditingController _searchController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -21,36 +15,7 @@ class _FAQScreenState extends State<FAQScreen> {
       title: l10n.faq,
       isShowBackButton: true,
       // Tận dụng subHeader để làm thanh tìm kiếm đi kèm gradient của AppBar
-      subHeader: Container(
-        height: 45,
-        decoration: BoxDecoration(
-          color: AppColors.whiteColor,
-          borderRadius: BorderRadius.circular(25),
-        ),
-        child: TextField(
-          controller: _searchController,
-          decoration: InputDecoration(
-            hintText: l10n.faqSearchHint,
-            hintStyle: TextStyle(color: AppColors.grayColor, fontSize: 14),
-            prefixIcon: Icon(Icons.search, color: AppColors.primaryDarkColor),
-            suffixIcon: _searchController.text.isNotEmpty
-                ? IconButton(
-                    icon: Icon(Icons.cancel, color: AppColors.grayColor),
-                    onPressed: () {
-                      setState(() {
-                        _searchController.clear();
-                      });
-                    },
-                  )
-                : null,
-            border: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-          ),
-          onChanged: (value) {
-            setState(() {}); // Cập nhật giao diện khi người dùng nhập
-          },
-        ),
-      ),
+      subHeader: AppSearch(hintText: l10n.faqSearchHint),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [

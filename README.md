@@ -70,7 +70,7 @@ Header avatar + họ tên. Danh sách: Thông tin tài khoản, Chỉ số sức
 Danh sách thông báo (nhắc lịch, kết quả có sẵn, tin tức, khuyến mãi). Có empty state "Chưa có dữ liệu" khi trống.
 
 ### 5. Lịch hẹn
-Nút "+" tạo lịch hẹn nhanh. 3 tab trạng thái: Chờ duyệt, Chờ tiếp nhận, Hoàn tất — mỗi tab có badge số lượng và empty state riêng.
+Nút "+" tạo lịch hẹn. 4 tab trạng thái: Chờ duyệt, Chờ tiếp nhận, Hoàn tất, Đã hủy. Quy tắc chi tiết: [`docs/appointment-rules.md`](docs/appointment-rules.md).
 
 ### 6. Tiện ích
 Header avatar + tên + SĐT. Danh sách: Ngôn ngữ/Language, Đăng nhập và bảo mật, Các vấn đề thường gặp, Góp ý dịch vụ, Thông tin ứng dụng, Đăng xuất.

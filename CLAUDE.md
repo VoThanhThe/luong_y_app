@@ -6,7 +6,7 @@ Hướng dẫn cho Claude Code khi làm việc trên repo này. Trả lời ngư
 
 App Flutter `luong_y_app`, tên hiển thị **Lương Y**: ứng dụng chăm sóc sức khoẻ & đặt lịch khám cho bệnh nhân (Android & iOS). Mô tả nghiệp vụ từng màn nằm ở [`README.md`](README.md).
 
-Kiến trúc **Clean Architecture + feature-first**, state bằng **Cubit/Bloc**, đa ngôn ngữ bằng **l10n (`gen-l10n`)**. Chi tiết ở [`product-structure.md`](product-structure.md), đọc file đó trước khi thêm feature mới.
+Kiến trúc **Clean Architecture + feature-first**, state bằng **Cubit/Bloc**, đa ngôn ngữ bằng **l10n (`gen-l10n`)**. Chi tiết ở [`product-structure.md`](product-structure.md), đọc file đó trước khi thêm feature mới. Quy tắc tính năng Lịch hẹn, đặt lịch khám nằm ở [`docs/appointment-rules.md`](docs/appointment-rules.md), đọc trước khi sửa feature `appointment`.
 
 ID ứng dụng: `vn.luongy.app` (mọi nền tảng).
 
@@ -99,14 +99,14 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 
 ### UI
 
-- Dùng lại widget có sẵn trong `lib/shared/widgets/`: `AppScaffold`, `AppText`, `CustomTextField`, `FCoreImage`, `AppModal`, `AppPopup`; toast qua `Toast.show.success/error/warning/info(context, ...)` (`.exit` dành cho xác nhận thoát), không dùng `SnackBar`.
+- Dùng lại widget có sẵn trong `lib/shared/widgets/`: `AppScaffold`, `AppText`, `CustomTextField`, `AppSearch`, `FCoreImage`, `AppModal`, `AppPopup`; toast qua `Toast.show.success/error/warning/info(context, ...)` (`.exit` dành cho xác nhận thoát), không dùng `SnackBar`.
 - Nút bấm dùng `AppButton` / `.outlined` / `.text`; trạng thái chờ dùng `isLoading` hoặc `AppLoading`; kéo để tải lại dùng `AppRefreshIndicator`.
 - Màu lấy từ `AppColors`/`AppGradients`, ảnh từ `AppImages`/`AppIcons`.
 - Dùng `.withValues(alpha: ...)`, không dùng `withOpacity` (đã deprecated).
 
 ## Auth
 
-Đây là feature duy nhất đã có `domain/` và `data/`, dùng làm mẫu sau khi chuyển đổi xong.
+Dùng làm mẫu sau khi chuyển đổi xong. Feature `appointment` cũng đã có `domain/` và `data/`, state bằng Cubit.
 
 - Khởi động: chưa xem onboarding → `OnboardingScreen`; còn phiên → `MainNavigation`; ngược lại → `LoginScreen`.
 - Đăng nhập: `POST https://apis-dev.xheroapp.com/users/authenticate`, body `{username, password, fromPlatform: "app"}`. Màn hình nhập số điện thoại và gửi vào `username`.
@@ -119,7 +119,8 @@ Sau khi sửa code Dart, luôn chạy `flutter analyze lib` và `flutter test`.
 
 - Đăng ký, quên mật khẩu, đặt lại và đổi mật khẩu mới có UI, chưa gọi API.
 - `VerifyOtpScreen` **tự sinh OTP ở máy** và hiện lên toast để demo. Không được phát hành bản này.
-- Trang chủ, Hồ sơ, Tiện ích dùng dữ liệu mẫu; Lịch hẹn và Thông báo mới là màn tạm.
+- Trang chủ, Hồ sơ, Tiện ích dùng dữ liệu mẫu; Thông báo mới là màn tạm.
+- Lịch hẹn chạy trọn luồng bằng `LocalAppointmentRepository` (dữ liệu mẫu trong bộ nhớ, QR và phiếu PDF mẫu, tự coi như đã nhận tiền). Không được phát hành bản này. Có API thì viết bản cài đặt mới và đổi một dòng ở `injector.dart`.
 
 `README.md` đánh dấu hoàn thành nhiều tính năng chưa có trong code. Khi hai bên khác nhau, tin code.
 
